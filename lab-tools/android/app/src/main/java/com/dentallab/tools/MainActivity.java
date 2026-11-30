@@ -11,7 +11,7 @@ import android.view.WindowInsets;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
-/** Full-screen WebView that runs the dental lab tools app bundled in assets/index.html. */
+/** Full-screen WebView that runs the dental lab game bundled in assets/index.html. */
 public class MainActivity extends Activity {
 
     private WebView webView;
@@ -21,14 +21,14 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#f3f6f9"));
+        webView.setBackgroundColor(Color.parseColor("#29366f"));
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);           // progress, language and quiz score are kept in localStorage
+        s.setDomStorageEnabled(true);           // stars, scores and language are kept in localStorage
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
