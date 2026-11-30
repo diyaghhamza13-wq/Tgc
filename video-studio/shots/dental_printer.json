@@ -1,84 +1,438 @@
 {
-  "colors": 64, "dither": 14, "outline": 0.45,
-  "hud": {"handle": "@YOUR_CHANNEL", "counter_label": "LAYER", "counter_scale": 400},
-  "music": {"notes": [72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 81, 65, 69, 72, 77],
-            "bass": [48, 43, 45, 41], "step": 0.15, "gain": 0.16},
-  "shots": [
-    {"scene": "scenes/dental_printer.py", "frames": 75,
-     "scene_args": {"cam": "hook", "p": [1, 1], "raise": [0.9, 0.9], "push": 0.08, "orbit": 6},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "title_size": 17,
-             "title": ["HOW DOES A", "DENTAL 3D PRINTER", "WORK?"], "title_colors": ["ink", "red", "ink"],
-             "sub": "400 LAYERS OF LIGHT-CURED RESIN"},
-     "audio": {"hum": 60}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 60,
-     "scene_args": {"cam": "platform", "p": [0.6, 0.6], "raise": [0.0, 0.4], "push": 0.05},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "title": "IT PRINTS UPSIDE DOWN",
-             "sub": "THE MODEL HANGS FROM A METAL PLATE",
-             "callouts": [{"text": "BUILD PLATFORM", "anchor": "platform", "off": [-40, -60], "at": 0.3},
-                          {"text": "DENTAL MODEL", "anchor": "teeth", "off": [-60, 70], "at": 0.8}]},
-     "audio": {"motor": true}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 75,
-     "scene_args": {"cam": "resin", "p": [0, 0], "raise": [0.55, 0.0], "push": 0.06},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "step": 1, "title": "A TANK OF LIQUID RESIN",
-             "sub": "IT TURNS SOLID UNDER UV LIGHT",
-             "callouts": [{"text": "LIQUID RESIN", "anchor": "resin", "off": [-10, 70], "at": 0.6},
-                          {"text": "CLEAR FILM FLOOR", "anchor": "film", "off": [-40, 90], "at": 1.3}]},
-     "audio": {"motor": true, "plops": 1}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 90,
-     "scene_args": {"cam": "projector", "p": [0.0, 0.005], "cycles": 1, "expo": 0.75, "lift": 0.08,
-                    "glow": "cycle", "cutaway": true, "push": 0.07},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "step": 2, "title": "THE LIGHT COMES FROM BELOW",
-             "sub": "A UV PROJECTOR (385 NM)",
-             "callouts": [{"text": "UV LED", "anchor": "led", "off": [-20, 60], "at": 0.3},
-                          {"text": "MIRROR CHIP", "anchor": "dmd", "off": [30, 70], "at": 0.8},
-                          {"text": "LENS", "anchor": "lens", "off": [60, -10], "at": 1.3}]}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 90,
-     "scene_args": {"cam": "under", "p": [0.1, 0.9], "cycles": 320, "glow": "flicker", "push": 0.0},
-     "hud": {"speed": "600x FASTER", "gauge": 0.75, "step": 3, "title": "ONE IMAGE = ONE LAYER",
-             "sub": "EACH LAYER IS 0.05 MM THIN",
-             "callouts": [{"text": "UV IMAGE OF THE SLICE", "anchor": "glow", "off": [-60, 160], "at": 0.6}]}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 90,
-     "scene_args": {"cam": "side", "p": [0.6, 0.605], "cycles": 1, "expo": 0.3, "lift": 0.4,
-                    "glow": "cycle", "cutaway": true, "push": 0.05},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "step": 4, "title": "LIFT, PEEL, REPEAT",
-             "sub": "UP, THEN BACK DOWN ONE LAYER HIGHER",
-             "callouts": [{"text": "PEELS OFF THE FILM", "anchor": "film", "off": [-90, 80], "at": 1.0},
-                          {"text": "RESIN FLOWS BACK", "anchor": "resin", "off": [-30, 120], "at": 1.6}]}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 75,
-     "scene_args": {"cam": "wide", "p": [0.62, 0.68], "cycles": 6, "expo": 0.4, "lift": 0.12,
-                    "glow": "cycle", "cutaway": true, "push": 0.04, "orbit": 8},
-     "hud": {"speed": "15x FASTER", "gauge": 0.35, "step": 5, "title": "LIGHT TO TOOTH",
-             "chain": ["RESIN", "UV", "SOLID", "LIFT", "REPEAT"]}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 60,
-     "scene_args": {"cam": "wide", "p": [0.68, 0.8], "cycles": 48, "glow": "flicker", "cutaway": true,
-                    "push": 0.03, "orbit": -10},
-     "hud": {"speed": "150x FASTER", "gauge": 0.6, "title": "24 LAYERS A SECOND",
-             "sub": "EVERY LAYER GETS ITS OWN FLASH"}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 45,
-     "scene_args": {"cam": "platform", "p": [0.8, 1.0], "cycles": 80, "glow": "flicker", "push": 0.06},
-     "hud": {"speed": "300x FASTER", "gauge": 0.9, "title": "53 LAYERS A SECOND",
-             "sub": "THE LAST TOOTH TIPS GO ON"}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 75,
-     "scene_args": {"cam": "finale", "p": [1, 1], "raise": [0.0, 0.75], "drips": true, "push": 0.06},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "title": "DONE: 400 LAYERS",
-             "chain": ["WASH", "UV CURE", "READY"],
-             "note": "A FULL ARCH IN UNDER AN HOUR"},
-     "audio": {"motor": true, "plops": 3}},
-
-    {"scene": "scenes/dental_printer.py", "frames": 75,
-     "scene_args": {"cam": "hook", "p": [1, 1], "raise": [0.9, 0.9], "push": 0.08, "orbit": 6},
-     "hud": {"speed": "REAL SPEED", "gauge": 0.1, "title_size": 17,
-             "title": ["HOW DOES A", "DENTAL 3D PRINTER", "WORK?"], "title_colors": ["ink", "red", "ink"],
-             "sub": "400 LAYERS OF LIGHT-CURED RESIN"},
-     "audio": {"hum": 60}}
-  ]
+ "colors": 64,
+ "dither": 14,
+ "outline": 0.45,
+ "hud": {
+  "handle": "@YOUR_CHANNEL",
+  "counter_label": "LAYER",
+  "counter_scale": 400
+ },
+ "music": {
+  "notes": [
+   72,
+   76,
+   79,
+   84,
+   71,
+   74,
+   79,
+   83,
+   69,
+   72,
+   76,
+   81,
+   65,
+   69,
+   72,
+   77
+  ],
+  "bass": [
+   48,
+   43,
+   45,
+   41
+  ],
+  "step": 0.15,
+  "gain": 0.16
+ },
+ "shots": [
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "cam": "hook",
+    "p": [
+     1,
+     1
+    ],
+    "raise": [
+     0.9,
+     0.9
+    ],
+    "push": 0.08,
+    "orbit": 6
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title_size": 17,
+    "title": [
+     "HOW DOES A",
+     "DENTAL 3D PRINTER",
+     "WORK?"
+    ],
+    "title_colors": [
+     "ink",
+     "red",
+     "ink"
+    ],
+    "sub": "400 LAYERS OF LIGHT-CURED RESIN"
+   },
+   "audio": {
+    "hum": 60
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 60,
+   "scene_args": {
+    "cam": "platform",
+    "p": [
+     0.6,
+     0.6
+    ],
+    "raise": [
+     0.0,
+     0.4
+    ],
+    "push": 0.05
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title": "IT PRINTS UPSIDE DOWN",
+    "sub": "THE MODEL HANGS FROM A METAL PLATE",
+    "callouts": [
+     {
+      "text": "BUILD PLATFORM",
+      "anchor": "platform",
+      "off": [
+       -40,
+       -60
+      ],
+      "at": 0.3
+     },
+     {
+      "text": "DENTAL MODEL",
+      "anchor": "teeth",
+      "off": [
+       -60,
+       70
+      ],
+      "at": 0.8
+     }
+    ]
+   },
+   "audio": {
+    "motor": true
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "cam": "resin",
+    "p": [
+     0,
+     0
+    ],
+    "raise": [
+     1.5,
+     0.9
+    ],
+    "push": 0.06
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "step": 1,
+    "title": "A TANK OF LIQUID RESIN",
+    "sub": "IT TURNS SOLID UNDER UV LIGHT",
+    "callouts": [
+     {
+      "text": "LIQUID RESIN",
+      "anchor": "resin",
+      "off": [
+       20,
+       110
+      ],
+      "at": 0.6
+     },
+     {
+      "text": "CLEAR FILM FLOOR",
+      "anchor": "film",
+      "off": [
+       -90,
+       130
+      ],
+      "at": 1.3
+     }
+    ]
+   },
+   "audio": {
+    "motor": true,
+    "plops": 1
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 90,
+   "scene_args": {
+    "cam": "projector",
+    "p": [
+     0.0,
+     0.005
+    ],
+    "cycles": 1,
+    "expo": 0.75,
+    "lift": 0.08,
+    "glow": "cycle",
+    "cutaway": true,
+    "push": 0.07
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "step": 2,
+    "title": "THE LIGHT COMES FROM BELOW",
+    "sub": "A UV PROJECTOR (385 NM)",
+    "callouts": [
+     {
+      "text": "UV LED",
+      "anchor": "led",
+      "off": [
+       -20,
+       60
+      ],
+      "at": 0.3
+     },
+     {
+      "text": "MIRROR CHIP",
+      "anchor": "dmd",
+      "off": [
+       30,
+       70
+      ],
+      "at": 0.8
+     },
+     {
+      "text": "LENS",
+      "anchor": "lens",
+      "off": [
+       60,
+       -10
+      ],
+      "at": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 90,
+   "scene_args": {
+    "cam": "under",
+    "p": [
+     0.1,
+     0.9
+    ],
+    "cycles": 320,
+    "glow": "flicker",
+    "push": 0.0
+   },
+   "hud": {
+    "speed": "600x FASTER",
+    "gauge": 0.75,
+    "step": 3,
+    "title": "ONE IMAGE = ONE LAYER",
+    "sub": "EACH LAYER IS 0.05 MM THIN",
+    "callouts": [
+     {
+      "text": "UV IMAGE OF THE SLICE",
+      "anchor": "glow",
+      "off": [
+       -60,
+       160
+      ],
+      "at": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 90,
+   "scene_args": {
+    "cam": "side",
+    "p": [
+     0.6,
+     0.605
+    ],
+    "cycles": 1,
+    "expo": 0.3,
+    "lift": 0.4,
+    "glow": "cycle",
+    "cutaway": true,
+    "push": 0.05
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "step": 4,
+    "title": "LIFT, PEEL, REPEAT",
+    "sub": "UP, THEN BACK DOWN ONE LAYER HIGHER",
+    "callouts": [
+     {
+      "text": "PEELS OFF THE FILM",
+      "anchor": "film",
+      "off": [
+       -90,
+       80
+      ],
+      "at": 1.0
+     },
+     {
+      "text": "RESIN FLOWS BACK",
+      "anchor": "resin",
+      "off": [
+       -30,
+       120
+      ],
+      "at": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "cam": "wide",
+    "p": [
+     0.62,
+     0.68
+    ],
+    "cycles": 6,
+    "expo": 0.4,
+    "lift": 0.12,
+    "glow": "cycle",
+    "cutaway": true,
+    "push": 0.04,
+    "orbit": 8
+   },
+   "hud": {
+    "speed": "15x FASTER",
+    "gauge": 0.35,
+    "step": 5,
+    "title": "LIGHT TO TOOTH",
+    "chain": [
+     "RESIN",
+     "UV",
+     "SOLID",
+     "LIFT",
+     "REPEAT"
+    ]
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 60,
+   "scene_args": {
+    "cam": "wide",
+    "p": [
+     0.68,
+     0.8
+    ],
+    "cycles": 48,
+    "glow": "flicker",
+    "cutaway": true,
+    "push": 0.03,
+    "orbit": -10
+   },
+   "hud": {
+    "speed": "150x FASTER",
+    "gauge": 0.6,
+    "title": "24 LAYERS A SECOND",
+    "sub": "EVERY LAYER GETS ITS OWN FLASH"
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 45,
+   "scene_args": {
+    "cam": "platform",
+    "p": [
+     0.8,
+     1.0
+    ],
+    "cycles": 80,
+    "glow": "flicker",
+    "push": 0.06
+   },
+   "hud": {
+    "speed": "300x FASTER",
+    "gauge": 0.9,
+    "title": "53 LAYERS A SECOND",
+    "sub": "THE LAST TOOTH TIPS GO ON"
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "cam": "finale",
+    "p": [
+     1,
+     1
+    ],
+    "raise": [
+     0.0,
+     0.75
+    ],
+    "drips": true,
+    "push": 0.06
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title": "DONE: 400 LAYERS",
+    "chain": [
+     "WASH",
+     "UV CURE",
+     "READY"
+    ],
+    "note": "A FULL ARCH IN UNDER AN HOUR"
+   },
+   "audio": {
+    "motor": true,
+    "plops": 3
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "cam": "hook",
+    "p": [
+     1,
+     1
+    ],
+    "raise": [
+     0.9,
+     0.9
+    ],
+    "push": 0.08,
+    "orbit": 6
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title_size": 17,
+    "title": [
+     "HOW DOES A",
+     "DENTAL 3D PRINTER",
+     "WORK?"
+    ],
+    "title_colors": [
+     "ink",
+     "red",
+     "ink"
+    ],
+    "sub": "400 LAYERS OF LIGHT-CURED RESIN"
+   },
+   "audio": {
+    "hum": 60
+   }
+  }
+ ]
 }
