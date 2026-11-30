@@ -276,8 +276,8 @@
       "text": "PEELS OFF THE FILM",
       "anchor": "film",
       "off": [
-       -90,
-       80
+       -110,
+       60
       ],
       "at": 1.0
      },
@@ -285,8 +285,8 @@
       "text": "RESIN FLOWS BACK",
       "anchor": "resin",
       "off": [
-       -30,
-       120
+       -40,
+       150
       ],
       "at": 1.6
      }

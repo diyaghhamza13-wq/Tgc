@@ -15,7 +15,8 @@ FPS = 30
 
 def render(k, shot, tmp, force=False):
     d = os.path.join(tmp, f"shot{k:02d}")
-    key = json.dumps(shot, sort_keys=True)
+    # only what affects the 3D render; HUD/audio edits just recompose
+    key = json.dumps({k: shot.get(k) for k in ("scene", "frames", "engine", "scene_args")}, sort_keys=True)
     stamp = os.path.join(d, "shot.json")
     if not force and os.path.exists(stamp) and open(stamp).read() == key \
             and len(glob.glob(d + "/f_*.png")) == shot["frames"]:
