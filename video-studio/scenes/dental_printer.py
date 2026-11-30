@@ -349,7 +349,7 @@ ARCH_MESH = arch.data
 arch.location = (0, 0, ZF)      # local z=0 at platform underside
 parent_keep(arch, plat)
 
-cured_zone = helper_box("cured_zone", -3, 3, -3, 3, ZF, 9)
+cured_zone = helper_box("cured_zone", -3, 3, -3, 3, ZF, 9, pivot=(0, 0, ZF))  # bottom = lowest printed layer
 boolean(arch, cured_zone)
 slab = helper_box("slab", -3, 3, -3, 3, ZF + 0.001, ZF + 0.028)
 glow = bpy.data.objects.new("layer_glow", ARCH_MESH.copy()); sc.collection.objects.link(glow)
@@ -375,7 +375,7 @@ cuboid("tablet_screen", 2.22, 3.38, -1.08, -0.12, 0.07, 0.075, M["tablet_screen"
 holo_root = empty("holo_root", HOLO)
 holo_root.scale = (1.15,) * 3
 scan_zone = helper_box("scan_zone", -3, 0, -3, 3, -3, 3, pivot=(0, 0, 0)); parent_keep(scan_zone, holo_root)
-hslab = helper_box("hslab", -3, 3, -3, 3, -0.012, 0.012, pivot=(0, 0, 0)); parent_keep(hslab, holo_root)
+hslab = helper_box("hslab", -3, 3, -3, 3, -0.004, 0.004, pivot=(0, 0, 0)); parent_keep(hslab, holo_root)
 holo_fill = model_copy("holo_fill", HOLO, 1.0, M["holo_fill"]); parent_keep(holo_fill, holo_root)
 holo_wire = model_copy("holo_wire", HOLO, 1.0, M["holo_wire"]); parent_keep(holo_wire, holo_root)
 holo_line = model_copy("holo_line", HOLO, 1.0, M["slice_line"]); parent_keep(holo_line, holo_root)
@@ -640,6 +640,7 @@ for f in range(FRAMES):
     pp = p if MODE == "print" else 1.0          # print progress shown by the printer itself
     rz = raise_[0] + (raise_[1] - raise_[0]) * smooth(u)
     plat.location.z = ZF + pp * PART_H + lift + rz
+    cured_zone.location.z = plat.location.z - pp * PART_H - 0.0005
     lz = lid_[0] + (lid_[1] - lid_[0]) * smooth(u)
     lid.location.z = BODY_TOP + lz
     lid.hide_render = lid_handle.hide_render = lz >= 3.5 or "under" in str(cam_spec)
