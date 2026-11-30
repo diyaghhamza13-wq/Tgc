@@ -1,8 +1,8 @@
 // Offline support: cache every file of the game, serve from cache first.
 // Bump VERSION whenever a file changes so phones pick up the new version.
-const VERSION = 'dental-lab-v1';
+const VERSION = 'dental-lab-v2';
 const FILES = [
-  './', './index.html', './style.css', './pixel.js', './icons.js', './data.js', './games.js', './app.js', './manifest.json',
+  './', './index.html', './style.css', './pixel.js', './icons.js', './data.js', './games.js', './sim.js', './app.js', './manifest.json',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './fonts/pixelify-sans-latin-400-normal.woff2', './fonts/pixelify-sans-latin-700-normal.woff2',
   './fonts/pixelify-sans-latin-ext-400-normal.woff2', './fonts/pixelify-sans-latin-ext-700-normal.woff2',

@@ -2,17 +2,17 @@
   const $app = document.getElementById('app');
   const S = {
     ar: {
-      title: 'مختبر الأسنان', sub: 'العب بأدوات المختبر!', play: 'العب', how: 'كيف تلعب؟', retry: 'أعد', next: 'التالي', home: 'القائمة',
+      title: 'مختبر الأسنان', sub: 'العب بأدوات المختبر!', training: 'التدريب', play: 'العب', how: 'كيف تلعب؟', retry: 'أعد', next: 'التالي', home: 'القائمة',
       best: 'أفضل نتيجة', fact: 'هل تعلم؟', unlocked: 'فُتحت أداة جديدة!', locked: 'اربح نجمة في المستوى السابق لفتح هذه الأداة',
       msg: ['حاول مرة أخرى!', 'جيد!', 'رائع!', 'ممتاز!'], ranks: ['متدرّب', 'تقني', 'خبير', 'معلّم المختبر'], next_rank: n => `${n} نجوم للرتبة التالية`
     },
     en: {
-      title: 'Dental Lab', sub: 'Play with the lab tools!', play: 'PLAY', how: 'How to play', retry: 'Retry', next: 'Next', home: 'Menu',
+      title: 'Dental Lab', sub: 'Play with the lab tools!', training: 'Training', play: 'PLAY', how: 'How to play', retry: 'Retry', next: 'Next', home: 'Menu',
       best: 'Best', fact: 'Did you know?', unlocked: 'New tool unlocked!', locked: 'Win a star on the previous level to unlock this tool',
       msg: ['Try again!', 'Good!', 'Great!', 'Perfect!'], ranks: ['Apprentice', 'Technician', 'Expert', 'Lab Master'], next_rank: n => `${n} stars to the next rank`
     },
     fr: {
-      title: 'Labo Dentaire', sub: 'Joue avec les outils du labo !', play: 'JOUER', how: 'Comment jouer', retry: 'Rejouer', next: 'Suivant', home: 'Menu',
+      title: 'Labo Dentaire', sub: 'Joue avec les outils du labo !', training: 'Entraînement', play: 'JOUER', how: 'Comment jouer', retry: 'Rejouer', next: 'Suivant', home: 'Menu',
       best: 'Record', fact: 'Le savais-tu ?', unlocked: 'Nouvel outil débloqué !', locked: 'Gagne une étoile au niveau précédent pour débloquer cet outil',
       msg: ['Essaie encore !', 'Bien !', 'Super !', 'Parfait !'], ranks: ['Apprenti', 'Technicien', 'Expert', 'Maître du labo'], next_rank: n => `Encore ${n} étoiles pour le rang suivant`
     }
@@ -46,7 +46,7 @@
   const scoreStars = s => (s >= 90 ? 3 : s >= 65 ? 2 : s >= 40 ? 1 : 0);
 
   function setLang(l) { lang = l; store.set('lab_lang', l); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = L().title; render(); }
-  function render() { if (view === 'intro') renderIntro(); else if (view === 'result') renderResult(); else if (view === 'game') renderGame(); else renderHome(); }
+  function render() { if (view === 'intro') renderIntro(); else if (view === 'result') renderResult(); else if (view.startsWith('sim')) Sim.render(); else if (view !== 'game') renderHome(); }
 
   // ------------------------------------------------------------------ home
   function renderHome() {
@@ -63,6 +63,8 @@
         <div class="langs">${LANGS.map(l => `<button data-l="${l}" class="${l === lang ? 'on' : ''}">${LABEL[l]}</button>`).join('')}</div>
       </div>
       <div class="title"><h1>${t.title}</h1><p>${t.sub}</p></div>
+      ${Sim.card()}
+      <h3 class="sect">🎯 ${t.training}</h3>
       <div class="panel rank">
         <img class="px" src="${TROPHY}" alt="">
         <div style="flex:1"><b>${t.ranks[r]}</b>
@@ -78,6 +80,7 @@
           ${unlocked(i) ? '' : '<span class="lock">🔒</span>'}
         </button>`).join('')}</div>`;
     $app.querySelectorAll('.langs button').forEach(b => b.onclick = () => { SFX.click(); setLang(b.dataset.l); });
+    $app.querySelector('#simcard').onclick = () => { SFX.click(); Sim.open(); };
     $app.querySelector('#mute').onclick = () => { SFX.setMuted(!SFX.muted); store.set('px_mute', SFX.muted); SFX.click(); renderHome(); };
     $app.querySelectorAll('.tile').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
@@ -113,9 +116,11 @@
   // ------------------------------------------------------------------ game
   let raf = 0, last = 0;
   function stopGame() { if (game) { game.destroy(); game = null; } cancelAnimationFrame(raf); }
-  function startGame() { view = 'game'; renderGame(); }
-  function renderGame() {
-    const x = TOOLS[current];
+  let quitGame = null;
+  function startGame() { renderGame(TOOLS[current], onGameEnd, renderIntro); }
+  // Play one mini-game; used by the training levels and by the simulator's work steps.
+  function renderGame(x, onEnd, onQuit) {
+    view = 'game'; quitGame = onQuit;
     stopGame();
     $app.innerHTML = `
       <div class="gbar"><button class="btn grey sq" id="quit">✕</button><b>${esc(x.name[lang])}</b></div>
@@ -125,8 +130,9 @@
     const availW = Math.min($app.clientWidth - 32, 520), availH = window.innerHeight - 190;
     const w = Math.max(200, Math.min(availW, availH * 0.75));
     cv.style.width = Math.round(w) + 'px'; cv.style.height = Math.round(w / 0.75) + 'px';
-    game = createGame(GAMES[x.id], cv, score => onGameEnd(score));
-    $app.querySelector('#quit').onclick = () => { SFX.click(); renderIntro(); };
+    game = createGame(GAMES[x.id], cv, score => { stopGame(); onEnd(score); });
+    window.__finishGame = sc => game && game.G.finish(sc); // used by automated tests
+    $app.querySelector('#quit').onclick = () => { SFX.click(); stopGame(); onQuit(); };
     last = performance.now();
     const loop = now => {
       if (!game) return;
@@ -145,7 +151,7 @@
     if (best[x.id] == null || score > best[x.id]) best[x.id] = score;
     store.set('px_stars', stars); store.set('px_best', best);
     lastUnlock = wasLockedNext && unlocked(current + 1) ? current + 1 : null;
-    stopGame(); renderResult(true);
+    renderResult(true);
   }
 
   // ------------------------------------------------------------------ result
@@ -175,8 +181,16 @@
   window.addEventListener('resize', () => { if (view !== 'game') render(); });
   window.__back = () => {
     if (view === 'home') return false;
-    if (view === 'game') renderIntro(); else renderHome();
+    if (view === 'game') { stopGame(); quitGame(); }
+    else if (view.startsWith('sim')) Sim.back();
+    else renderHome();
     return true;
+  };
+  // Shared helpers for the simulator (sim.js)
+  window.App = {
+    $app, store, esc, ICON, STAR_ON, STAR_OFF_URL, starRow, scoreStars,
+    lang: () => lang, setView: v => { view = v; }, home: renderHome,
+    play: (toolId, onEnd, onQuit) => renderGame(TOOLS.find(t => t.id === toolId), onEnd, onQuit)
   };
   setLang(lang);
 })();
