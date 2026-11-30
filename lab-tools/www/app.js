@@ -8,8 +8,8 @@
       quiz: 'اختبر معلوماتك', quizSub: '10 أسئلة عن الأدوات', step: (i, n) => `الخطوة ${i} من ${n}`,
       what: 'ما فائدتها؟', steps: 'كيف تعمل؟', tip: 'نصيحة وسلامة',
       qName: 'ما اسم هذه الأداة؟', qTask: t => `أي أداة تستعمل لـ${t}؟`,
-      score: 'النتيجة', best: b => `أفضل نتيجة: ${b} / 10`, again: 'أعد الاختبار', home: 'الرئيسية', next: 'التالي',
-      great: 'ممتاز! 🎉', good: 'جيد جداً 👍', keep: 'تابع التعلّم 💪', other: 'English'
+      score: 'النتيجة', best: b => `أفضل نتيجة: ${b}\u00a0/\u00a010`, again: 'أعد الاختبار', home: 'الرئيسية', next: 'التالي',
+      great: 'ممتاز! 🎉', good: 'جيد جداً 👍', keep: 'تابع التعلّم 💪'
     },
     en: {
       title: 'Dental Lab Tools', sub: 'Pick a tool and watch how it works, step by step',
@@ -18,20 +18,37 @@
       quiz: 'Test yourself', quizSub: '10 questions about the tools', step: (i, n) => `Step ${i} of ${n}`,
       what: 'What is it for?', steps: 'How does it work?', tip: 'Tip & safety',
       qName: 'What is this tool called?', qTask: t => `Which tool is used for ${t}?`,
-      score: 'Score', best: b => `Best score: ${b} / 10`, again: 'Try again', home: 'Home', next: 'Next',
-      great: 'Excellent! 🎉', good: 'Very good 👍', keep: 'Keep learning 💪', other: 'عربي'
+      score: 'Score', best: b => `Best score: ${b}\u00a0/\u00a010`, again: 'Try again', home: 'Home', next: 'Next',
+      great: 'Excellent! 🎉', good: 'Very good 👍', keep: 'Keep learning 💪'
+    },
+    fr: {
+      title: 'Outils du laboratoire dentaire', sub: 'Choisissez un outil et regardez comment il fonctionne, étape par étape',
+      all: 'Tous', machines: 'Appareils', hand: 'Instruments',
+      seen: (n, t) => `Vous avez vu ${n} outils sur ${t}`,
+      quiz: 'Testez-vous', quizSub: '10 questions sur les outils', step: (i, n) => `Étape ${i} sur ${n}`,
+      what: 'À quoi sert-il ?', steps: 'Comment fonctionne-t-il ?', tip: 'Conseil et sécurité',
+      qName: "Comment s'appelle cet outil ?", qTask: t => `Quel outil utilise-t-on pour ${t} ?`,
+      score: 'Score', best: b => `Meilleur score\u00a0: ${b}\u00a0/\u00a010`, again: 'Recommencer', home: 'Accueil', next: 'Suivant',
+      great: 'Excellent ! 🎉', good: 'Très bien 👍', keep: 'Continuez à apprendre 💪'
     }
   };
+  const LANGS = ['ar', 'en', 'fr'];
+  const LABEL = { ar: 'ع', en: 'EN', fr: 'FR' };
   const store = {
     get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
-  let lang = store.get('lab_lang', 'ar');
+  // First launch: follow the phone's language when it is French or English, otherwise Arabic.
+  const sys = (navigator.language || 'ar').slice(0, 2);
+  let lang = store.get('lab_lang', LANGS.includes(sys) ? sys : 'ar');
+  if (!LANGS.includes(lang)) lang = 'ar';
   let seen = new Set(store.get('lab_seen', []));
   let filter = 'all';
   let view = { name: 'home' };
   const L = () => S[lang];
-  const other = () => (lang === 'ar' ? 'en' : 'ar');
+  const other = () => (lang === 'ar' ? 'fr' : 'ar');
+  const nextLang = () => LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+  const langBtn = () => `<button class="icon" id="lang" aria-label="language">${LABEL[nextLang()]}</button>`;
   const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
 
   function setLang(l) {
@@ -65,7 +82,8 @@
     const list = TOOLS.filter(x => filter === 'all' || x.cat === filter);
     $app.innerHTML = `
       <header class="hero">
-        <div class="hero-top"><h1>🦷 ${t.title}</h1><button class="lang" id="lang">${t.other}</button></div>
+        <div class="hero-top"><h1>🦷 ${t.title}</h1>
+          <div class="langs">${LANGS.map(l => `<button class="lang ${l === lang ? 'on' : ''}" data-l="${l}">${LABEL[l]}</button>`).join('')}</div></div>
         <p>${t.sub}</p>
         <div class="progress"><i style="width:${(seen.size / TOOLS.length) * 100}%"></i></div>
         <div class="progress-label">${t.seen(seen.size, TOOLS.length)}</div>
@@ -76,9 +94,9 @@
         <button class="card" data-id="${x.id}">
           <canvas></canvas>
           ${seen.has(x.id) ? '<span class="seen">✓</span>' : ''}
-          <div class="nm"><b>${esc(x.name[lang])}</b><small>${esc(x.name[other()])}</small></div>
+          <div class="nm"><b>${esc(x.name[lang])}</b><small dir="auto">${esc(x.name[other()])}</small></div>
         </button>`).join('')}</div>`;
-    $app.querySelector('#lang').onclick = () => setLang(other());
+    $app.querySelectorAll('.lang').forEach(b => b.onclick = () => setLang(b.dataset.l));
     $app.querySelector('#quiz').onclick = startQuiz;
     $app.querySelectorAll('.tab').forEach(b => b.onclick = () => { filter = b.dataset.f; renderHome(); });
     $app.querySelectorAll('.card').forEach(b => {
@@ -102,8 +120,8 @@
     $app.innerHTML = `
       <div class="bar">
         <button class="icon" id="back" aria-label="back">${back}</button>
-        <div class="ttl"><b>${esc(tool.name[lang])}</b><small>${esc(tool.name[other()])} · ${anim.idx + 1}/${n}</small></div>
-        <button class="icon" id="lang">${lang === 'ar' ? 'EN' : 'ع'}</button>
+        <div class="ttl"><b>${esc(tool.name[lang])}</b><small><bdi>${esc(tool.name[other()])}</bdi> · ${anim.idx + 1}/${n}</small></div>
+        ${langBtn()}
       </div>
       <div class="stage-wrap"><canvas class="stage" id="stage"></canvas><div class="scrub" id="scrub"><i></i></div></div>
       <div class="controls">
@@ -120,7 +138,7 @@
     anim.step = -1;
     const n2 = TOOLS.length;
     $app.querySelector('#back').onclick = () => { anim = null; view = { name: 'home' }; renderHome(); };
-    $app.querySelector('#lang').onclick = () => setLang(other());
+    $app.querySelector('#lang').onclick = () => setLang(nextLang());
     $app.querySelector('#prev').onclick = () => openTool((anim.idx - 1 + n2) % n2);
     $app.querySelector('#next').onclick = () => openTool((anim.idx + 1) % n2);
     $app.querySelector('#restart').onclick = () => { anim.p = 0; anim.playing = true; syncPlay(); };
@@ -191,7 +209,7 @@
     }
     const q = quiz.qs[quiz.i];
     $app.innerHTML = `
-      <div class="bar"><button class="icon" id="back">${lang === 'ar' ? '→' : '←'}</button><div class="ttl"><b>${t.quiz}</b></div><button class="icon" id="lang">${lang === 'ar' ? 'EN' : 'ع'}</button></div>
+      <div class="bar"><button class="icon" id="back">${lang === 'ar' ? '→' : '←'}</button><div class="ttl"><b>${t.quiz}</b></div>${langBtn()}</div>
       <div class="quiz">
         <div class="qhead"><span>${quiz.i + 1} / 10</span><span>${t.score}: ${quiz.score}</span></div>
         ${q.type === 'name' ? '<canvas class="stage" id="qc"></canvas>' : ''}
@@ -200,7 +218,7 @@
       </div>`;
     if (q.type === 'name') frame(prep($app.querySelector('#qc')), q.tool, q.tool.thumb, 0.3);
     $app.querySelector('#back').onclick = () => { view = { name: 'home' }; renderHome(); };
-    $app.querySelector('#lang').onclick = () => setLang(other());
+    $app.querySelector('#lang').onclick = () => setLang(nextLang());
     let answered = false;
     $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       if (answered) return; answered = true;

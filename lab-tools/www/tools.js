@@ -4,19 +4,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 1. Ceramic furnace
 {
   id: 'furnace', cat: 'machines', dur: 10, thumb: 0.6,
-  name: { ar: 'فرن السيراميك', en: 'Ceramic furnace' },
+  name: { ar: 'فرن السيراميك', en: 'Ceramic furnace', fr: "Four à céramique" },
   desc: {
     ar: 'فرن يُذيب طبقات بودرة السيراميك ويحوّلها إلى طبقة صلبة ولامعة فوق التاج.',
-    en: 'Fuses layers of ceramic powder into a hard, glossy surface on the crown.'
+    en: 'Fuses layers of ceramic powder into a hard, glossy surface on the crown.',
+    fr: "Fait fondre les couches de poudre céramique pour obtenir une surface dure et brillante sur la couronne."
   },
-  task: { ar: 'طهي (حرق) طبقات السيراميك', en: 'firing ceramic layers' },
+  task: { ar: 'طهي (حرق) طبقات السيراميك', en: 'firing ceramic layers', fr: "cuire les couches de céramique" },
   steps: [
-    { at: 0.00, ar: 'ضع التاج على صينية الحرق', en: 'Place the crown on the firing tray' },
-    { at: 0.20, ar: 'تنغلق غرفة الفرن', en: 'The firing chamber closes' },
-    { at: 0.35, ar: 'تفريغ الهواء ورفع الحرارة حتى حوالي 930°C', en: 'Vacuum on, heat rises to ~930°C' },
-    { at: 0.75, ar: 'يبرد الفرن وينفتح: السيراميك صلب ولامع', en: 'It cools and opens: the ceramic is hard and glossy' }
+    { at: 0.00, ar: 'ضع التاج على صينية الحرق', en: 'Place the crown on the firing tray', fr: "Placer la couronne sur le support de cuisson" },
+    { at: 0.20, ar: 'تنغلق غرفة الفرن', en: 'The firing chamber closes', fr: "La chambre de cuisson se ferme" },
+    { at: 0.35, ar: 'تفريغ الهواء ورفع الحرارة حتى حوالي 930°C', en: 'Vacuum on, heat rises to ~930°C', fr: "Vide activé, la température monte jusqu'à environ 930 °C" },
+    { at: 0.75, ar: 'يبرد الفرن وينفتح: السيراميك صلب ولامع', en: 'It cools and opens: the ceramic is hard and glossy', fr: "Le four refroidit et s'ouvre : la céramique est dure et brillante" }
   ],
-  tip: { ar: 'لا تفتح الفرن وهو ساخن جداً: التبريد المفاجئ قد يشقّق السيراميك.', en: 'Never open it while very hot: sudden cooling can crack the ceramic.' },
+  tip: { ar: 'لا تفتح الفرن وهو ساخن جداً: التبريد المفاجئ قد يشقّق السيراميك.', en: 'Never open it while very hot: sudden cooling can crack the ceramic.', fr: "Ne jamais ouvrir le four trop chaud : un refroidissement brutal peut fissurer la céramique." },
   anim(c, p, t) {
     table(c);
     const heat = p < 0.35 ? 0 : p < 0.75 ? ease(seg(p, 0.35, 0.7)) : 1 - seg(p, 0.75, 0.95);
@@ -49,19 +50,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 2. Milling machine
 {
   id: 'milling', cat: 'machines', dur: 11, thumb: 0.55,
-  name: { ar: 'آلة التفريز (CAD/CAM)', en: 'Milling machine (CAD/CAM)' },
+  name: { ar: 'آلة التفريز (CAD/CAM)', en: 'Milling machine (CAD/CAM)', fr: "Usineuse (CFAO)" },
   desc: {
     ar: 'تنحت التاج من قطعة زركونيا أو شمع أو راتنج حسب التصميم المرسوم في الحاسوب.',
-    en: 'Carves the crown out of a zirconia, wax or resin block, following the computer design.'
+    en: 'Carves the crown out of a zirconia, wax or resin block, following the computer design.',
+    fr: "Taille la couronne dans un bloc de zircone, de cire ou de résine, selon le design réalisé sur ordinateur."
   },
-  task: { ar: 'نحت تاج من قرص زركونيا', en: 'carving a crown from a zirconia block' },
+  task: { ar: 'نحت تاج من قرص زركونيا', en: 'carving a crown from a zirconia block', fr: "usiner une couronne dans un disque de zircone" },
   steps: [
-    { at: 0.00, ar: 'يُرسَل التصميم من الحاسوب (CAD)', en: 'The design is sent from the computer (CAD)' },
-    { at: 0.18, ar: 'تُثبَّت القطعة الخام في الحامل', en: 'The raw block is clamped in the holder' },
-    { at: 0.28, ar: 'الأداة القاطعة تنحت الشكل طبقة بعد طبقة', en: 'The bur carves the shape layer by layer' },
-    { at: 0.86, ar: 'الزركونيا تُلبَّد في فرن خاص فتصغر قليلاً وتصبح صلبة', en: 'Zirconia is sintered: it shrinks a little and becomes hard' }
+    { at: 0.00, ar: 'يُرسَل التصميم من الحاسوب (CAD)', en: 'The design is sent from the computer (CAD)', fr: "Le design est envoyé depuis l'ordinateur (CAO)" },
+    { at: 0.18, ar: 'تُثبَّت القطعة الخام في الحامل', en: 'The raw block is clamped in the holder', fr: "Le bloc brut est fixé dans le support" },
+    { at: 0.28, ar: 'الأداة القاطعة تنحت الشكل طبقة بعد طبقة', en: 'The bur carves the shape layer by layer', fr: "La fraise usine la forme couche par couche" },
+    { at: 0.86, ar: 'الزركونيا تُلبَّد في فرن خاص فتصغر قليلاً وتصبح صلبة', en: 'Zirconia is sintered: it shrinks a little and becomes hard', fr: "La zircone est frittée : elle se rétracte un peu et devient dure" }
   ],
-  tip: { ar: 'الزركونيا تنكمش حوالي 20–25% عند التلبيد، لذلك تُنحت أكبر قليلاً.', en: 'Zirconia shrinks about 20–25% when sintered, so it is milled slightly larger.' },
+  tip: { ar: 'الزركونيا تنكمش حوالي 20–25% عند التلبيد، لذلك تُنحت أكبر قليلاً.', en: 'Zirconia shrinks about 20–25% when sintered, so it is milled slightly larger.', fr: "La zircone se rétracte d'environ 20 à 25 % au frittage, elle est donc usinée un peu plus grande." },
   anim(c, p, t) {
     table(c);
     // monitor
@@ -110,19 +112,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 3. 3D printer
 {
   id: 'printer', cat: 'machines', dur: 11, thumb: 0.62,
-  name: { ar: 'الطابعة ثلاثية الأبعاد', en: '3D printer' },
+  name: { ar: 'الطابعة ثلاثية الأبعاد', en: '3D printer', fr: "Imprimante 3D" },
   desc: {
     ar: 'تطبع النماذج والجبائر والتيجان المؤقتة من راتنج سائل يتصلّب بالضوء فوق البنفسجي.',
-    en: 'Prints models, splints and temporary crowns from liquid resin hardened by UV light.'
+    en: 'Prints models, splints and temporary crowns from liquid resin hardened by UV light.',
+    fr: "Imprime des modèles, des gouttières et des couronnes provisoires en résine liquide durcie par la lumière UV."
   },
-  task: { ar: 'طباعة نموذج من راتنج سائل', en: 'printing a model from liquid resin' },
+  task: { ar: 'طباعة نموذج من راتنج سائل', en: 'printing a model from liquid resin', fr: "imprimer un modèle en résine liquide" },
   steps: [
-    { at: 0.00, ar: 'يُملأ الحوض بالراتنج السائل', en: 'The vat is filled with liquid resin' },
-    { at: 0.15, ar: 'تنزل منصة البناء داخل الراتنج', en: 'The build plate dips into the resin' },
-    { at: 0.25, ar: 'ضوء UV يصلّب كل طبقة، والمنصة ترتفع قليلاً', en: 'UV light hardens each layer, the plate lifts a little' },
-    { at: 0.86, ar: 'يُغسل النموذج ويُصلَّب نهائياً بالضوء', en: 'The model is washed and post-cured' }
+    { at: 0.00, ar: 'يُملأ الحوض بالراتنج السائل', en: 'The vat is filled with liquid resin', fr: "Le bac est rempli de résine liquide" },
+    { at: 0.15, ar: 'تنزل منصة البناء داخل الراتنج', en: 'The build plate dips into the resin', fr: "Le plateau descend dans la résine" },
+    { at: 0.25, ar: 'ضوء UV يصلّب كل طبقة، والمنصة ترتفع قليلاً', en: 'UV light hardens each layer, the plate lifts a little', fr: "La lumière UV durcit chaque couche, le plateau remonte un peu" },
+    { at: 0.86, ar: 'يُغسل النموذج ويُصلَّب نهائياً بالضوء', en: 'The model is washed and post-cured', fr: "Le modèle est lavé puis polymérisé" }
   ],
-  tip: { ar: 'الراتنج السائل يهيّج الجلد: استعمل القفازات دائماً.', en: 'Liquid resin irritates skin: always wear gloves.' },
+  tip: { ar: 'الراتنج السائل يهيّج الجلد: استعمل القفازات دائماً.', en: 'Liquid resin irritates skin: always wear gloves.', fr: "La résine liquide irrite la peau : portez toujours des gants." },
   anim(c, p, t) {
     table(c);
     rr(c, 120, 172, 160, 60, 8, '#2b3a55');
@@ -155,19 +158,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 4. Scanner
 {
   id: 'scanner', cat: 'machines', dur: 10, thumb: 0.6,
-  name: { ar: 'الماسح الضوئي', en: 'Lab scanner' },
+  name: { ar: 'الماسح الضوئي', en: 'Lab scanner', fr: "Scanner de laboratoire" },
   desc: {
     ar: 'يصوّر النموذج الجبسي من كل الجهات ويحوّله إلى نموذج رقمي ثلاثي الأبعاد في الحاسوب.',
-    en: 'Captures the plaster model from every side and turns it into a 3D digital model.'
+    en: 'Captures the plaster model from every side and turns it into a 3D digital model.',
+    fr: "Capture le modèle en plâtre sous tous les angles et le transforme en modèle numérique 3D."
   },
-  task: { ar: 'تحويل نموذج جبسي إلى ملف رقمي', en: 'turning a plaster model into a digital file' },
+  task: { ar: 'تحويل نموذج جبسي إلى ملف رقمي', en: 'turning a plaster model into a digital file', fr: "transformer un modèle en plâtre en fichier numérique" },
   steps: [
-    { at: 0.00, ar: 'ضع النموذج على قاعدة الماسح', en: 'Place the model on the scanner plate' },
-    { at: 0.20, ar: 'القاعدة تدور وتميل لرؤية كل الجهات', en: 'The plate turns and tilts to see every side' },
-    { at: 0.30, ar: 'الكاميرات تلتقط خطوط الضوء على السطح', en: 'Cameras capture light patterns on the surface' },
-    { at: 0.78, ar: 'يظهر النموذج الرقمي في الحاسوب جاهزاً للتصميم', en: 'The digital model appears, ready for design' }
+    { at: 0.00, ar: 'ضع النموذج على قاعدة الماسح', en: 'Place the model on the scanner plate', fr: "Placer le modèle sur le plateau du scanner" },
+    { at: 0.20, ar: 'القاعدة تدور وتميل لرؤية كل الجهات', en: 'The plate turns and tilts to see every side', fr: "Le plateau tourne et s'incline pour voir toutes les faces" },
+    { at: 0.30, ar: 'الكاميرات تلتقط خطوط الضوء على السطح', en: 'Cameras capture light patterns on the surface', fr: "Les caméras captent les motifs lumineux sur la surface" },
+    { at: 0.78, ar: 'يظهر النموذج الرقمي في الحاسوب جاهزاً للتصميم', en: 'The digital model appears, ready for design', fr: "Le modèle numérique apparaît, prêt pour la conception" }
   ],
-  tip: { ar: 'نظّف النموذج من الغبار والفقاعات قبل المسح لنتيجة دقيقة.', en: 'Clean dust and bubbles off the model before scanning for an accurate result.' },
+  tip: { ar: 'نظّف النموذج من الغبار والفقاعات قبل المسح لنتيجة دقيقة.', en: 'Clean dust and bubbles off the model before scanning for an accurate result.', fr: "Enlevez la poussière et les bulles du modèle avant de scanner pour un résultat précis." },
   anim(c, p, t) {
     table(c);
     rr(c, 24, 36, 190, 196, 14, '#e9eef4', '#9aa8b8');
@@ -206,19 +210,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 5. Sandblaster
 {
   id: 'sandblaster', cat: 'machines', dur: 10, thumb: 0.6,
-  name: { ar: 'جهاز السفع الرملي', en: 'Sandblaster' },
+  name: { ar: 'جهاز السفع الرملي', en: 'Sandblaster', fr: "Sableuse" },
   desc: {
     ar: 'يرشّ بودرة أكسيد الألومنيوم بضغط الهواء لتنظيف القطعة وجعل سطحها خشناً ليلتصق جيداً.',
-    en: 'Blasts aluminium-oxide powder with air pressure to clean the piece and roughen it for better bonding.'
+    en: 'Blasts aluminium-oxide powder with air pressure to clean the piece and roughen it for better bonding.',
+    fr: "Projette de la poudre d'oxyde d'aluminium sous pression d'air pour nettoyer la pièce et la rendre rugueuse pour une meilleure adhésion."
   },
-  task: { ar: 'تخشين سطح الهيكل المعدني', en: 'roughening a metal framework' },
+  task: { ar: 'تخشين سطح الهيكل المعدني', en: 'roughening a metal framework', fr: "rendre rugueuse une armature métallique" },
   steps: [
-    { at: 0.00, ar: 'أدخل القطعة داخل الصندوق', en: 'Put the piece inside the cabinet' },
-    { at: 0.20, ar: 'اضبط الضغط (حوالي 2–4 بار)', en: 'Set the pressure (about 2–4 bar)' },
-    { at: 0.35, ar: 'رُشّ البودرة على السطح كله', en: 'Blast the powder over the whole surface' },
-    { at: 0.80, ar: 'السطح أصبح مطفياً وخشناً: جاهز للسيراميك', en: 'The surface is matte and rough: ready for ceramic' }
+    { at: 0.00, ar: 'أدخل القطعة داخل الصندوق', en: 'Put the piece inside the cabinet', fr: "Mettre la pièce dans le caisson" },
+    { at: 0.20, ar: 'اضبط الضغط (حوالي 2–4 بار)', en: 'Set the pressure (about 2–4 bar)', fr: "Régler la pression (environ 2 à 4 bars)" },
+    { at: 0.35, ar: 'رُشّ البودرة على السطح كله', en: 'Blast the powder over the whole surface', fr: "Sabler toute la surface" },
+    { at: 0.80, ar: 'السطح أصبح مطفياً وخشناً: جاهز للسيراميك', en: 'The surface is matte and rough: ready for ceramic', fr: "La surface est mate et rugueuse : prête pour la céramique" }
   ],
-  tip: { ar: 'لا تُشغّل الجهاز إلا والغطاء مغلق والشفط شغّال: الغبار مضرّ للرئتين.', en: 'Only blast with the lid closed and suction on: the dust harms your lungs.' },
+  tip: { ar: 'لا تُشغّل الجهاز إلا والغطاء مغلق والشفط شغّال: الغبار مضرّ للرئتين.', en: 'Only blast with the lid closed and suction on: the dust harms your lungs.', fr: "Sablez uniquement couvercle fermé et aspiration en marche : la poussière est nocive pour les poumons." },
   anim(c, p, t) {
     table(c);
     rr(c, 40, 28, 290, 204, 12, '#d7dee7', '#8b98a8');
@@ -253,19 +258,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 6. Vibrator
 {
   id: 'vibrator', cat: 'machines', dur: 10, thumb: 0.5,
-  name: { ar: 'الهزّاز', en: 'Plaster vibrator' },
+  name: { ar: 'الهزّاز', en: 'Plaster vibrator', fr: "Vibreur" },
   desc: {
     ar: 'يهزّ طبعة الأسنان أثناء صبّ الجبس كي يخرج الهواء ويملأ الجبس كل التفاصيل.',
-    en: 'Shakes the impression while plaster is poured so air escapes and plaster fills every detail.'
+    en: 'Shakes the impression while plaster is poured so air escapes and plaster fills every detail.',
+    fr: "Fait vibrer l'empreinte pendant la coulée du plâtre pour chasser l'air et remplir chaque détail."
   },
-  task: { ar: 'صبّ الجبس في الطبعة بدون فقاعات', en: 'pouring plaster into an impression without bubbles' },
+  task: { ar: 'صبّ الجبس في الطبعة بدون فقاعات', en: 'pouring plaster into an impression without bubbles', fr: "couler le plâtre dans une empreinte sans bulles" },
   steps: [
-    { at: 0.00, ar: 'ضع الطبعة فوق الهزّاز وشغّله', en: 'Put the impression on the vibrator and switch it on' },
-    { at: 0.22, ar: 'صُبّ الجبس ببطء من جهة واحدة', en: 'Pour the plaster slowly from one side' },
-    { at: 0.60, ar: 'الاهتزاز يُخرج فقاعات الهواء', en: 'Vibration pushes the air bubbles out' },
-    { at: 0.86, ar: 'اتركه يتصلّب (حوالي 45–60 دقيقة)', en: 'Let it set (about 45–60 minutes)' }
+    { at: 0.00, ar: 'ضع الطبعة فوق الهزّاز وشغّله', en: 'Put the impression on the vibrator and switch it on', fr: "Poser l'empreinte sur le vibreur et l'allumer" },
+    { at: 0.22, ar: 'صُبّ الجبس ببطء من جهة واحدة', en: 'Pour the plaster slowly from one side', fr: "Couler le plâtre lentement par un côté" },
+    { at: 0.60, ar: 'الاهتزاز يُخرج فقاعات الهواء', en: 'Vibration pushes the air bubbles out', fr: "La vibration fait sortir les bulles d'air" },
+    { at: 0.86, ar: 'اتركه يتصلّب (حوالي 45–60 دقيقة)', en: 'Let it set (about 45–60 minutes)', fr: "Laisser durcir (environ 45 à 60 minutes)" }
   ],
-  tip: { ar: 'اهتزاز قوي جداً قد يحرّك الطبعة: ابدأ بسرعة متوسطة.', en: 'Too strong a vibration can move the impression: start at medium speed.' },
+  tip: { ar: 'اهتزاز قوي جداً قد يحرّك الطبعة: ابدأ بسرعة متوسطة.', en: 'Too strong a vibration can move the impression: start at medium speed.', fr: "Une vibration trop forte peut déplacer l'empreinte : commencez à vitesse moyenne." },
   anim(c, p, t) {
     table(c);
     const on = p > 0.1 && p < 0.86;
@@ -301,19 +307,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 7. Vacuum mixer
 {
   id: 'vacuum', cat: 'machines', dur: 10, thumb: 0.6,
-  name: { ar: 'خلّاط الفراغ', en: 'Vacuum mixer' },
+  name: { ar: 'خلّاط الفراغ', en: 'Vacuum mixer', fr: "Malaxeur sous vide" },
   desc: {
     ar: 'يخلط الجبس أو مادة الكسوة مع الماء ويسحب الهواء لتحصل على خليط ناعم بلا فقاعات.',
-    en: 'Mixes plaster or investment with water while removing air for a smooth, bubble-free mix.'
+    en: 'Mixes plaster or investment with water while removing air for a smooth, bubble-free mix.',
+    fr: "Mélange le plâtre ou le revêtement avec l'eau en retirant l'air, pour un mélange lisse et sans bulles."
   },
-  task: { ar: 'خلط الجبس بدون فقاعات هواء', en: 'mixing plaster without air bubbles' },
+  task: { ar: 'خلط الجبس بدون فقاعات هواء', en: 'mixing plaster without air bubbles', fr: "mélanger le plâtre sans bulles d'air" },
   steps: [
-    { at: 0.00, ar: 'ضع الماء ثم البودرة في الوعاء', en: 'Put water, then powder, into the bowl' },
-    { at: 0.20, ar: 'ركّب الغطاء ذا المروحة على الجهاز', en: 'Attach the lid with the paddle to the machine' },
-    { at: 0.35, ar: 'الخلط مع سحب الهواء (الفراغ)', en: 'Mixing while air is sucked out (vacuum)' },
-    { at: 0.82, ar: 'خليط ناعم جاهز للصبّ', en: 'A smooth mix, ready to pour' }
+    { at: 0.00, ar: 'ضع الماء ثم البودرة في الوعاء', en: 'Put water, then powder, into the bowl', fr: "Mettre l'eau, puis la poudre, dans le bol" },
+    { at: 0.20, ar: 'ركّب الغطاء ذا المروحة على الجهاز', en: 'Attach the lid with the paddle to the machine', fr: "Fixer le couvercle à pale sur l'appareil" },
+    { at: 0.35, ar: 'الخلط مع سحب الهواء (الفراغ)', en: 'Mixing while air is sucked out (vacuum)', fr: "Malaxage pendant que l'air est aspiré (vide)" },
+    { at: 0.82, ar: 'خليط ناعم جاهز للصبّ', en: 'A smooth mix, ready to pour', fr: "Un mélange lisse, prêt à couler" }
   ],
-  tip: { ar: 'احترم نسبة الماء/البودرة التي يحددها المصنّع لضمان صلابة الجبس.', en: "Follow the maker's water/powder ratio so the plaster sets hard." },
+  tip: { ar: 'احترم نسبة الماء/البودرة التي يحددها المصنّع لضمان صلابة الجبس.', en: "Follow the maker's water/powder ratio so the plaster sets hard.", fr: "Respectez le rapport eau/poudre du fabricant pour que le plâtre durcisse bien." },
   anim(c, p, t) {
     table(c);
     rr(c, 240, 28, 110, 204, 10, '#e5ebf2', '#9aa8b8');
@@ -350,19 +357,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 8. Model trimmer
 {
   id: 'trimmer', cat: 'machines', dur: 10, thumb: 0.55,
-  name: { ar: 'مشذّب النماذج', en: 'Model trimmer' },
+  name: { ar: 'مشذّب النماذج', en: 'Model trimmer', fr: "Taille-plâtre" },
   desc: {
     ar: 'قرص كاشط يدور مع الماء ليقصّ قاعدة النموذج الجبسي ويجعل جوانبه مستوية ومرتبة.',
-    en: 'A wet abrasive wheel that trims the base of a plaster model to neat, flat sides.'
+    en: 'A wet abrasive wheel that trims the base of a plaster model to neat, flat sides.',
+    fr: "Une meule abrasive arrosée d'eau qui taille le socle du modèle en plâtre pour obtenir des côtés plats et nets."
   },
-  task: { ar: 'تسوية قاعدة النموذج الجبسي', en: 'flattening the base of a plaster model' },
+  task: { ar: 'تسوية قاعدة النموذج الجبسي', en: 'flattening the base of a plaster model', fr: "aplanir le socle d'un modèle en plâtre" },
   steps: [
-    { at: 0.00, ar: 'افتح الماء وشغّل القرص', en: 'Turn on the water and start the wheel' },
-    { at: 0.15, ar: 'ضع النموذج على الطاولة', en: 'Place the model on the table' },
-    { at: 0.30, ar: 'ادفعه بلطف نحو القرص', en: 'Push it gently against the wheel' },
-    { at: 0.80, ar: 'قاعدة مستوية ونظيفة', en: 'A flat, clean base' }
+    { at: 0.00, ar: 'افتح الماء وشغّل القرص', en: 'Turn on the water and start the wheel', fr: "Ouvrir l'eau et démarrer la meule" },
+    { at: 0.15, ar: 'ضع النموذج على الطاولة', en: 'Place the model on the table', fr: "Poser le modèle sur la table" },
+    { at: 0.30, ar: 'ادفعه بلطف نحو القرص', en: 'Push it gently against the wheel', fr: "Le pousser doucement contre la meule" },
+    { at: 0.80, ar: 'قاعدة مستوية ونظيفة', en: 'A flat, clean base', fr: "Un socle plat et propre" }
   ],
-  tip: { ar: 'أبعد أصابعك عن القرص ولا تشغّله أبداً بدون ماء.', en: 'Keep fingers away from the wheel and never run it without water.' },
+  tip: { ar: 'أبعد أصابعك عن القرص ولا تشغّله أبداً بدون ماء.', en: 'Keep fingers away from the wheel and never run it without water.', fr: "Gardez les doigts loin de la meule et ne la faites jamais tourner sans eau." },
   anim(c, p, t) {
     table(c);
     rr(c, 30, 120, 200, 112, 10, '#d7dee7', '#8b98a8');
@@ -395,19 +403,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 9. Steam cleaner
 {
   id: 'steam', cat: 'machines', dur: 9, thumb: 0.55,
-  name: { ar: 'منظّف البخار', en: 'Steam cleaner' },
+  name: { ar: 'منظّف البخار', en: 'Steam cleaner', fr: "Nettoyeur vapeur" },
   desc: {
     ar: 'يُطلق بخاراً ساخناً بضغط عالٍ لإزالة بقايا الشمع والجبس والبودرة عن القطع.',
-    en: 'Shoots hot, high-pressure steam to remove wax, plaster and powder residue from pieces.'
+    en: 'Shoots hot, high-pressure steam to remove wax, plaster and powder residue from pieces.',
+    fr: "Projette de la vapeur chaude sous haute pression pour enlever les restes de cire, de plâtre et de poudre."
   },
-  task: { ar: 'إزالة بقايا الشمع عن القطعة', en: 'removing wax residue from a piece' },
+  task: { ar: 'إزالة بقايا الشمع عن القطعة', en: 'removing wax residue from a piece', fr: "enlever les restes de cire d'une pièce" },
   steps: [
-    { at: 0.00, ar: 'يسخن الماء في الخزان ويرتفع الضغط', en: 'Water heats in the tank and pressure builds' },
-    { at: 0.25, ar: 'وجّه الفوهة نحو القطعة', en: 'Aim the nozzle at the piece' },
-    { at: 0.35, ar: 'البخار يزيل البقايا', en: 'The steam blasts the residue away' },
-    { at: 0.85, ar: 'قطعة نظيفة جاهزة للمرحلة التالية', en: 'A clean piece, ready for the next step' }
+    { at: 0.00, ar: 'يسخن الماء في الخزان ويرتفع الضغط', en: 'Water heats in the tank and pressure builds', fr: "L'eau chauffe dans la cuve et la pression monte" },
+    { at: 0.25, ar: 'وجّه الفوهة نحو القطعة', en: 'Aim the nozzle at the piece', fr: "Diriger la buse vers la pièce" },
+    { at: 0.35, ar: 'البخار يزيل البقايا', en: 'The steam blasts the residue away', fr: "La vapeur chasse les résidus" },
+    { at: 0.85, ar: 'قطعة نظيفة جاهزة للمرحلة التالية', en: 'A clean piece, ready for the next step', fr: "Une pièce propre, prête pour l'étape suivante" }
   ],
-  tip: { ar: 'البخار ساخن جداً: أمسك القطعة بملقط لا بيدك.', en: 'Steam is very hot: hold the piece with tweezers, not your fingers.' },
+  tip: { ar: 'البخار ساخن جداً: أمسك القطعة بملقط لا بيدك.', en: 'Steam is very hot: hold the piece with tweezers, not your fingers.', fr: "La vapeur est très chaude : tenez la pièce avec une pince, pas avec les doigts." },
   anim(c, p, t) {
     table(c);
     rr(c, 30, 120, 120, 112, 10, '#e5ebf2', '#9aa8b8');
@@ -435,19 +444,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 10. Polishing lathe
 {
   id: 'polisher', cat: 'machines', dur: 10, thumb: 0.7,
-  name: { ar: 'آلة التلميع', en: 'Polishing lathe' },
+  name: { ar: 'آلة التلميع', en: 'Polishing lathe', fr: "Tour à polir" },
   desc: {
     ar: 'محرّك بفرشاة أو قرص قماش يدور بسرعة لتلميع الأجهزة والتيجان حتى تلمع.',
-    en: 'A motor with spinning brushes or cloth wheels that polishes dentures and crowns to a shine.'
+    en: 'A motor with spinning brushes or cloth wheels that polishes dentures and crowns to a shine.',
+    fr: "Un moteur avec des brosses ou des disques en tissu qui tournent pour polir les prothèses et les couronnes jusqu'à ce qu'elles brillent."
   },
-  task: { ar: 'إعطاء القطعة لمعاناً نهائياً', en: 'giving a piece its final shine' },
+  task: { ar: 'إعطاء القطعة لمعاناً نهائياً', en: 'giving a piece its final shine', fr: "donner le brillant final à une pièce" },
   steps: [
-    { at: 0.00, ar: 'ركّب الفرشاة أو قرص القماش', en: 'Mount the brush or cloth wheel' },
-    { at: 0.20, ar: 'ضع معجون التلميع على القرص', en: 'Apply polishing paste to the wheel' },
-    { at: 0.35, ar: 'لمّع بضغط خفيف مع تحريك القطعة', en: 'Polish with light pressure, keep the piece moving' },
-    { at: 0.82, ar: 'سطح أملس ولامع', en: 'A smooth, shiny surface' }
+    { at: 0.00, ar: 'ركّب الفرشاة أو قرص القماش', en: 'Mount the brush or cloth wheel', fr: "Monter la brosse ou le disque en tissu" },
+    { at: 0.20, ar: 'ضع معجون التلميع على القرص', en: 'Apply polishing paste to the wheel', fr: "Appliquer la pâte à polir sur le disque" },
+    { at: 0.35, ar: 'لمّع بضغط خفيف مع تحريك القطعة', en: 'Polish with light pressure, keep the piece moving', fr: "Polir avec une légère pression en bougeant la pièce" },
+    { at: 0.82, ar: 'سطح أملس ولامع', en: 'A smooth, shiny surface', fr: "Une surface lisse et brillante" }
   ],
-  tip: { ar: 'أمسك القطعة بقوة تحت مستوى المحور حتى لا يقذفها القرص.', en: 'Hold the piece firmly below the spindle so the wheel cannot throw it.' },
+  tip: { ar: 'أمسك القطعة بقوة تحت مستوى المحور حتى لا يقذفها القرص.', en: 'Hold the piece firmly below the spindle so the wheel cannot throw it.', fr: "Tenez la pièce fermement sous l'axe pour que le disque ne puisse pas la projeter." },
   anim(c, p, t) {
     table(c);
     rr(c, 150, 140, 100, 64, 10, '#2b3a55'); rr(c, 140, 204, 120, 28, 6, '#3a4a5c'); circ(c, 200, 172, 8, p > 0.05 ? '#80ffdb' : '#1b4332');
@@ -476,19 +486,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 11. Micromotor
 {
   id: 'micromotor', cat: 'hand', dur: 10, thumb: 0.6,
-  name: { ar: 'المحرّك الدقيق (ميكروموتور)', en: 'Micromotor' },
+  name: { ar: 'المحرّك الدقيق (ميكروموتور)', en: 'Micromotor', fr: "Micromoteur" },
   desc: {
     ar: 'قبضة يدوية تدير سنابل (فريزات) بسرعة عالية لقصّ وتعديل وتشطيب القطع.',
-    en: 'A handpiece that spins burs at high speed to cut, adjust and finish pieces.'
+    en: 'A handpiece that spins burs at high speed to cut, adjust and finish pieces.',
+    fr: "Une pièce à main qui fait tourner des fraises à grande vitesse pour couper, ajuster et finir les pièces."
   },
-  task: { ar: 'تعديل وتشطيب حواف التاج', en: 'adjusting and finishing crown edges' },
+  task: { ar: 'تعديل وتشطيب حواف التاج', en: 'adjusting and finishing crown edges', fr: "ajuster et finir les bords d'une couronne" },
   steps: [
-    { at: 0.00, ar: 'اختر السنبلة المناسبة وثبّتها', en: 'Choose the right bur and lock it in' },
-    { at: 0.20, ar: 'اضبط السرعة من جهاز التحكم', en: 'Set the speed on the control box' },
-    { at: 0.38, ar: 'عدّل القطعة بضغط خفيف', en: 'Adjust the piece with light pressure' },
-    { at: 0.85, ar: 'ارتدِ النظارة والكمامة: الغبار ناعم جداً', en: 'Wear glasses and a mask: the dust is very fine' }
+    { at: 0.00, ar: 'اختر السنبلة المناسبة وثبّتها', en: 'Choose the right bur and lock it in', fr: "Choisir la bonne fraise et la verrouiller" },
+    { at: 0.20, ar: 'اضبط السرعة من جهاز التحكم', en: 'Set the speed on the control box', fr: "Régler la vitesse sur le boîtier de commande" },
+    { at: 0.38, ar: 'عدّل القطعة بضغط خفيف', en: 'Adjust the piece with light pressure', fr: "Ajuster la pièce avec une légère pression" },
+    { at: 0.85, ar: 'ارتدِ النظارة والكمامة: الغبار ناعم جداً', en: 'Wear glasses and a mask: the dust is very fine', fr: "Porter lunettes et masque : la poussière est très fine" }
   ],
-  tip: { ar: 'السرعة العالية ليست دائماً أفضل: الزركونيا والسيراميك يحتاجان سرعة وسنبلة مناسبتين.', en: 'Faster is not always better: zirconia and ceramic need the right speed and bur.' },
+  tip: { ar: 'السرعة العالية ليست دائماً أفضل: الزركونيا والسيراميك يحتاجان سرعة وسنبلة مناسبتين.', en: 'Faster is not always better: zirconia and ceramic need the right speed and bur.', fr: "Plus vite n'est pas toujours mieux : la zircone et la céramique demandent la bonne vitesse et la bonne fraise." },
   anim(c, p, t) {
     table(c);
     rr(c, 24, 150, 116, 82, 10, '#2b3a55');
@@ -528,19 +539,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 12. Wax knife
 {
   id: 'waxknife', cat: 'hand', dur: 11, thumb: 0.62,
-  name: { ar: 'سكين الشمع', en: 'Wax knife' },
+  name: { ar: 'سكين الشمع', en: 'Wax knife', fr: "Couteau à cire" },
   desc: {
     ar: 'أداة معدنية تُسخَّن لتذويب الشمع وبناء شكل السن عليه قطرة بقطرة ثم نحت تفاصيله.',
-    en: 'A metal tool heated to melt wax, build up the tooth shape drop by drop, then carve the details.'
+    en: 'A metal tool heated to melt wax, build up the tooth shape drop by drop, then carve the details.',
+    fr: "Un instrument métallique que l'on chauffe pour faire fondre la cire, monter la forme de la dent goutte à goutte, puis sculpter les détails."
   },
-  task: { ar: 'بناء شكل السن بالشمع', en: 'building a tooth shape in wax' },
+  task: { ar: 'بناء شكل السن بالشمع', en: 'building a tooth shape in wax', fr: "monter la forme d'une dent en cire" },
   steps: [
-    { at: 0.00, ar: 'سخّن طرف السكين على اللهب', en: 'Heat the tip in the flame' },
-    { at: 0.24, ar: 'التقط الشمع الذائب', en: 'Pick up the melted wax' },
-    { at: 0.36, ar: 'ابنِ الشكل فوق الدعامة قطرة بقطرة', en: 'Build the shape on the die, drop by drop' },
-    { at: 0.80, ar: 'انحت الأخاديد والتفاصيل بعد أن يبرد', en: 'Carve the grooves and details once cool' }
+    { at: 0.00, ar: 'سخّن طرف السكين على اللهب', en: 'Heat the tip in the flame', fr: "Chauffer la pointe dans la flamme" },
+    { at: 0.24, ar: 'التقط الشمع الذائب', en: 'Pick up the melted wax', fr: "Prendre la cire fondue" },
+    { at: 0.36, ar: 'ابنِ الشكل فوق الدعامة قطرة بقطرة', en: 'Build the shape on the die, drop by drop', fr: "Monter la forme sur le moignon, goutte à goutte" },
+    { at: 0.80, ar: 'انحت الأخاديد والتفاصيل بعد أن يبرد', en: 'Carve the grooves and details once cool', fr: "Sculpter les sillons et les détails une fois refroidi" }
   ],
-  tip: { ar: 'شمع ساخن جداً ينكمش أكثر عند التبريد: سخّن بما يكفي فقط.', en: 'Overheated wax shrinks more as it cools: heat only as much as needed.' },
+  tip: { ar: 'شمع ساخن جداً ينكمش أكثر عند التبريد: سخّن بما يكفي فقط.', en: 'Overheated wax shrinks more as it cools: heat only as much as needed.', fr: "Une cire trop chauffée se rétracte davantage en refroidissant : chauffez juste ce qu'il faut." },
   anim(c, p, t) {
     table(c);
     // burner
@@ -576,19 +588,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 13. Ceramic brush
 {
   id: 'brush', cat: 'hand', dur: 12, thumb: 0.55,
-  name: { ar: 'فرشاة السيراميك', en: 'Ceramic brush' },
+  name: { ar: 'فرشاة السيراميك', en: 'Ceramic brush', fr: "Pinceau à céramique" },
   desc: {
     ar: 'فرشاة ناعمة لوضع طبقات عجينة السيراميك فوق الهيكل لإعطاء السن لونه الطبيعي.',
-    en: 'A fine brush used to layer ceramic paste onto the framework to give the tooth its natural colour.'
+    en: 'A fine brush used to layer ceramic paste onto the framework to give the tooth its natural colour.',
+    fr: "Un pinceau fin pour monter les couches de pâte céramique sur l'armature et donner à la dent sa teinte naturelle."
   },
-  task: { ar: 'وضع طبقات السيراميك على الهيكل', en: 'layering ceramic onto a framework' },
+  task: { ar: 'وضع طبقات السيراميك على الهيكل', en: 'layering ceramic onto a framework', fr: "monter la céramique sur une armature" },
   steps: [
-    { at: 0.00, ar: 'طبقة معتمة تُخفي لون المعدن', en: 'An opaque layer hides the metal colour' },
-    { at: 0.30, ar: 'طبقة العاج (دنتين) تعطي اللون الأساسي', en: 'The dentine layer gives the main shade' },
-    { at: 0.60, ar: 'طبقة المينا على الحافة للشفافية', en: 'An enamel layer at the edge adds translucency' },
-    { at: 0.88, ar: 'يذهب التاج إلى فرن السيراميك', en: 'The crown goes to the ceramic furnace' }
+    { at: 0.00, ar: 'طبقة معتمة تُخفي لون المعدن', en: 'An opaque layer hides the metal colour', fr: "Une couche d'opaque masque la couleur du métal" },
+    { at: 0.30, ar: 'طبقة العاج (دنتين) تعطي اللون الأساسي', en: 'The dentine layer gives the main shade', fr: "La couche de dentine donne la teinte principale" },
+    { at: 0.60, ar: 'طبقة المينا على الحافة للشفافية', en: 'An enamel layer at the edge adds translucency', fr: "Une couche d'émail au bord apporte la translucidité" },
+    { at: 0.88, ar: 'يذهب التاج إلى فرن السيراميك', en: 'The crown goes to the ceramic furnace', fr: "La couronne part au four à céramique" }
   ],
-  tip: { ar: 'اسحب الماء الزائد بمنديل ورقي لتصبح الطبقة متماسكة.', en: 'Blot excess water with a tissue to condense the layer.' },
+  tip: { ar: 'اسحب الماء الزائد بمنديل ورقي لتصبح الطبقة متماسكة.', en: 'Blot excess water with a tissue to condense the layer.', fr: "Absorbez l'excès d'eau avec un papier pour condenser la couche." },
   anim(c, p, t) {
     table(c);
     rr(c, 24, 196, 170, 36, 6, '#e8f1f8', '#9aa8b8');
@@ -622,19 +635,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 14. Bowl & spatula
 {
   id: 'spatula', cat: 'hand', dur: 10, thumb: 0.6,
-  name: { ar: 'الطاسة والملعقة', en: 'Mixing bowl & spatula' },
+  name: { ar: 'الطاسة والملعقة', en: 'Mixing bowl & spatula', fr: "Bol et spatule" },
   desc: {
     ar: 'طاسة مطاطية مرنة وملعقة معدنية لخلط الجبس مع الماء يدوياً.',
-    en: 'A flexible rubber bowl and a metal spatula for mixing plaster with water by hand.'
+    en: 'A flexible rubber bowl and a metal spatula for mixing plaster with water by hand.',
+    fr: "Un bol en caoutchouc souple et une spatule métallique pour mélanger le plâtre et l'eau à la main."
   },
-  task: { ar: 'خلط الجبس بالماء يدوياً', en: 'hand-mixing plaster with water' },
+  task: { ar: 'خلط الجبس بالماء يدوياً', en: 'hand-mixing plaster with water', fr: "mélanger le plâtre et l'eau à la main" },
   steps: [
-    { at: 0.00, ar: 'قِس كمية الماء', en: 'Measure the water' },
-    { at: 0.18, ar: 'أضف البودرة ببطء إلى الماء', en: 'Add the powder slowly into the water' },
-    { at: 0.38, ar: 'اخلط بالملعقة حوالي دقيقة حتى يصبح ناعماً', en: 'Mix with the spatula about a minute until smooth' },
-    { at: 0.85, ar: 'الخليط جاهز للصبّ على الهزّاز', en: 'The mix is ready to pour on the vibrator' }
+    { at: 0.00, ar: 'قِس كمية الماء', en: 'Measure the water', fr: "Mesurer l'eau" },
+    { at: 0.18, ar: 'أضف البودرة ببطء إلى الماء', en: 'Add the powder slowly into the water', fr: "Ajouter lentement la poudre dans l'eau" },
+    { at: 0.38, ar: 'اخلط بالملعقة حوالي دقيقة حتى يصبح ناعماً', en: 'Mix with the spatula about a minute until smooth', fr: "Mélanger à la spatule environ une minute, jusqu'à obtenir une pâte lisse" },
+    { at: 0.85, ar: 'الخليط جاهز للصبّ على الهزّاز', en: 'The mix is ready to pour on the vibrator', fr: "Le mélange est prêt à couler sur le vibreur" }
   ],
-  tip: { ar: 'ضع الماء أولاً ثم البودرة، وليس العكس، لتجنّب التكتّلات.', en: 'Water first, then powder, never the reverse, to avoid lumps.' },
+  tip: { ar: 'ضع الماء أولاً ثم البودرة، وليس العكس، لتجنّب التكتّلات.', en: 'Water first, then powder, never the reverse, to avoid lumps.', fr: "D'abord l'eau, puis la poudre, jamais l'inverse, pour éviter les grumeaux." },
   anim(c, p, t) {
     table(c);
     // measuring cylinder
@@ -675,19 +689,20 @@ const TOOLS = [
 // ---------------------------------------------------------------- 15. Articulator
 {
   id: 'articulator', cat: 'hand', dur: 11, thumb: 0.3,
-  name: { ar: 'المِفصل (أرتيكولاتور)', en: 'Articulator' },
+  name: { ar: 'المِفصل (أرتيكولاتور)', en: 'Articulator', fr: "Articulateur" },
   desc: {
     ar: 'جهاز يحاكي حركة الفك ليتأكد صانع الأسنان من أن الأسنان تُطبِق على بعضها بشكل صحيح.',
-    en: 'Simulates jaw movement so the technician can check that the teeth bite together correctly.'
+    en: 'Simulates jaw movement so the technician can check that the teeth bite together correctly.',
+    fr: "Simule les mouvements de la mâchoire pour vérifier que les dents s'engrènent correctement."
   },
-  task: { ar: 'فحص إطباق الأسنان', en: 'checking how the teeth bite together' },
+  task: { ar: 'فحص إطباق الأسنان', en: 'checking how the teeth bite together', fr: "vérifier l'occlusion des dents" },
   steps: [
-    { at: 0.00, ar: 'ثبّت النموذجين العلوي والسفلي بالجبس', en: 'Mount the upper and lower models with plaster' },
-    { at: 0.20, ar: 'حاكِ فتح الفم وإغلاقه', en: 'Simulate opening and closing' },
-    { at: 0.55, ar: 'حاكِ الحركات الأمامية والجانبية', en: 'Simulate forward and side movements' },
-    { at: 0.80, ar: 'ورق الإطباق يُظهر نقاط التلامس لتعديلها', en: 'Articulating paper marks the contacts to adjust' }
+    { at: 0.00, ar: 'ثبّت النموذجين العلوي والسفلي بالجبس', en: 'Mount the upper and lower models with plaster', fr: "Monter les modèles supérieur et inférieur avec du plâtre" },
+    { at: 0.20, ar: 'حاكِ فتح الفم وإغلاقه', en: 'Simulate opening and closing', fr: "Simuler l'ouverture et la fermeture" },
+    { at: 0.55, ar: 'حاكِ الحركات الأمامية والجانبية', en: 'Simulate forward and side movements', fr: "Simuler les mouvements de propulsion et de latéralité" },
+    { at: 0.80, ar: 'ورق الإطباق يُظهر نقاط التلامس لتعديلها', en: 'Articulating paper marks the contacts to adjust', fr: "Le papier à articuler marque les contacts à ajuster" }
   ],
-  tip: { ar: 'تأكد أن الدبوس الأمامي مضبوط على الصفر قبل التركيب.', en: 'Make sure the incisal pin is set to zero before mounting.' },
+  tip: { ar: 'تأكد أن الدبوس الأمامي مضبوط على الصفر قبل التركيب.', en: 'Make sure the incisal pin is set to zero before mounting.', fr: "Vérifiez que la tige incisive est réglée sur zéro avant le montage." },
   anim(c, p, t) {
     table(c);
     rr(c, 70, 206, 250, 14, 4, '#c0c7cf', '#8996a5', 1.5);
