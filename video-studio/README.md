@@ -32,7 +32,9 @@ To make a new video, model the object in a new `scenes/<name>.py`, then write a 
 python3 pipeline/build.py shots/dental_printer.json out/dental_printer.mp4 --jobs 2
 python3 pipeline/build.py shots/dental_printer.json out/shot5.mp4 --only 5   # preview one shot
 ```
-- Scene: `scenes/dental_printer.py`, a generic printer with no brand (resin tank, UV projector with LED + DMD mirror chip + lens, Z tower, build platform) and a dental arch built from metaballs that grows layer by layer upside down.
+- Scene: `scenes/dental_printer.py`, a generic printer with no brand (white body with rounded edges, orange UV lid that lifts, touchscreen with a live progress bar, light strip, tower, black tank, UV projector with LED + DMD + lens, a cutaway view with red cut edges) plus a lab with a tablet + hologram (scan/slice), a wash station (IPA), a UV curing box, a stand for the finished model, and a molecular (chemistry) view.
+- `mode` modes: print / scan / slice / micro / wash / cure / ready. `cam` can be `[from, to]` so the camera glides from one shot into the next.
+- Continuity: `dissolve` (a pixel transition between shots) + `stages` (the SCAN > SLICE > PRINT > WASH > CURE tracker at the bottom).
 - Each shot's settings (`scene_args`): `cam` (hook/platform/resin/projector/under/side/wide/finale), `p` = print progress [start, end], `cycles` = number of layers in the shot, `lift`, `glow`, `cutaway`, `raise`, `drips`.
 - The callout lines (`callouts`) follow 3D points (`anchor`: platform/teeth/resin/film/led/dmd/lens/glow ...) that Blender exports in `meta.json`.
 - The sounds (UV flash, stepper motor, ticks, drips) are generated from the events in `meta.json`.
