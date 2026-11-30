@@ -1,0 +1,9 @@
+<resources>
+    <style name="GameTheme" parent="android:Theme.DeviceDefault.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+    <color name="bg">#0d1330</color>
+    <color name="icon_bg">#2c2156</color>
+</resources>

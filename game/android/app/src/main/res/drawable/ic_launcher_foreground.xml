@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- ears -->
+    <path android:fillColor="#FF9F1C" android:pathData="M36,50 L30,28 L48,42 Z" />
+    <path android:fillColor="#FF9F1C" android:pathData="M72,50 L78,28 L60,42 Z" />
+    <!-- head -->
+    <path android:fillColor="#FF9F1C" android:pathData="M54,38 A22,20 0 1,1 53.99,38 Z" />
+    <!-- muzzle -->
+    <path android:fillColor="#FFD6A5" android:pathData="M54,60 m-12,0 a12,9 0 1,0 24,0 a12,9 0 1,0 -24,0" />
+    <!-- eyes -->
+    <path android:fillColor="#1B1B2F" android:pathData="M45,52 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path android:fillColor="#1B1B2F" android:pathData="M63,52 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <!-- nose -->
+    <path android:fillColor="#1B1B2F" android:pathData="M54,60 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <!-- star -->
+    <path android:fillColor="#FFE66D" android:pathData="M78,64 L80,69 L85,69 L81,72 L83,77 L78,74 L73,77 L75,72 L71,69 L76,69 Z" />
+</vector>
