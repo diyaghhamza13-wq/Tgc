@@ -1,18 +1,27 @@
-name: Build Android game (Qaffoz)
+name: Build Android apps
 
 on:
   push:
     paths:
       - 'game/**'
+      - 'lab-tools/**'
       - '.github/workflows/android-game.yml'
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: game
+            artifact: qaffoz-apk
+          - dir: lab-tools
+            artifact: dental-lab-tools-apk
     defaults:
       run:
-        working-directory: game/android
+        working-directory: ${{ matrix.dir }}/android
     steps:
       - uses: actions/checkout@v4
 
@@ -31,5 +40,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: qaffoz-apk
-          path: game/android/app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.dir }}/android/app/build/outputs/apk/debug/app-debug.apk

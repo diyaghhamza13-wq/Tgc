@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Molar with a small spatula, in the 108dp adaptive-icon grid (safe zone = central 66dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M36,40 Q34,30 42,30 Q48,30 54,34 Q60,30 66,30 Q74,30 72,40 Q71,50 68,58 L65,76 Q64,80 61,76 L57,62 Q54,58 51,62 L47,76 Q44,80 43,76 L40,58 Q37,50 36,40 Z" />
+    <path android:fillColor="#E9C46A" android:pathData="M64,70 L80,54 L83,57 L67,73 Z" />
+    <path android:fillColor="#0F4C5C" android:pathData="M78,52 L84,46 Q87,45 86,48 L81,54 Z" />
+</vector>

@@ -10,7 +10,7 @@
 
 ## كيفاش تجيب ملف APK
 كل مرة كيتبدّل شي حاجة فـ `game/`، GitHub Actions كيبني التطبيق أوتوماتيكيا:
-1. دخل لـ **Actions** فالريبو ← **Build Android game (Qaffoz)**.
+1. دخل لـ **Actions** فالريبو ← **Build Android apps**.
 2. حل آخر run ناجح، وتحت **Artifacts** نزّل `qaffoz-apk`.
 3. فكّ الـ zip وحط `app-debug.apk` فالتيليفون وثبّتو (خاصك تسمح بـ "تثبيت من مصادر غير معروفة").
 
