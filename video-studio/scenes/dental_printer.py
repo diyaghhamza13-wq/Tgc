@@ -408,7 +408,7 @@ wash_objs = [
     cyl("wash_rim", (WASH.x, WASH.y, 1.74), 0.75, 0.06, M["charcoal"], verts=40),
 ]
 basket = cyl("wash_basket", (WASH.x, WASH.y, 0.55), 0.52, 0.03, M["steel"], verts=32)
-wash_model = model_copy("wash_model", WASH + Vector((0, 0, 0.57)), 0.95); parent_keep(wash_model, basket)
+wash_model = model_copy("wash_model", WASH + Vector((0, 0.11, 0.57)), 0.95); parent_keep(wash_model, basket)
 bubbles = [sphere(f"bubble{i}", (0, 0, -10), 0.03, M["glass"], 10) for i in range(12)]
 
 cure_objs = [
@@ -423,7 +423,7 @@ cure_objs = [
     cuboid("cure_led_t", CURE.x - 0.82, CURE.x + 0.82, CURE.y - 0.85, CURE.y + 0.77, 1.61, 1.63, M["ledpanel"], 0),
 ]
 turntable = cyl("cure_turntable", (CURE.x, CURE.y, 0.18), 0.55, 0.06, M["steel"], verts=40)
-cure_model = model_copy("cure_model", CURE + Vector((0, 0, 0.21)), 1.0); parent_keep(cure_model, turntable)
+cure_model = model_copy("cure_model", CURE + Vector((0, 0.12, 0.21)), 1.0); parent_keep(cure_model, turntable)
 bpy.ops.object.light_add(type="POINT", location=(CURE.x, CURE.y, 1.0))
 cure_light = bpy.context.object; cure_light.data.color = (0.6, 0.3, 1.0); cure_light.data.energy = 0
 
