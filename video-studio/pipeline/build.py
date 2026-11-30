@@ -39,6 +39,15 @@ def shot_audio(shot, meta, dur):
         if e["type"] == "ticks": L.append((0, sfx.ticks(min(e["rate"], 140), dur)))
     if a.get("snips"): L.append((0, sfx.snips(a["snips"], dur, a.get("tone", 3200))))
     if a.get("hum"): L.append((0, sfx.hum(a["hum"], dur, 0.05)))
+    for e in (meta or {}).get("events", []):
+        if e["type"] == "bond": L.append((e["t"], sfx.pop()))
+    if a.get("scan"): L.append((0.1, sfx.scan_sweep(dur - 0.2)))
+    if a.get("slice_ticks"): L.append((0.1, sfx.ticks(a["slice_ticks"], dur - 0.2, 0.18)))
+    if a.get("swish"): L.append((0, sfx.swish(dur)))
+    if a.get("cure"): L.append((0, sfx.hum(110, dur, 0.06))); L.append((0.05, sfx.zap(1.0, 0.15)))
+    if a.get("chime"): L.append((a.get("chime_at", 0.3), sfx.chime()))
+    if a.get("zap_at") is not None: L.append((a["zap_at"], sfx.zap(1.2, 0.16)))
+    if a.get("whoosh_mid"): L.append((dur * 0.5, sfx.whoosh(0.4, 0.2)))
     if a.get("motor"): L.append((0.05, sfx.stepper(dur - 0.1, 300, 600, 0.1)))
     for k in range(int(a.get("plops", 0))): L.append((0.3 + k * dur / max(1, a["plops"]), sfx.plop()))
     return L
@@ -60,7 +69,8 @@ def main():
         dirs = dict(zip(idx, ex.map(lambda k: render(k, shots[k], tmp, o.force), idx)))
     # 2) pixel pass + HUD
     frames_dir = os.path.join(tmp, "frames"); shutil.rmtree(frames_dir, ignore_errors=True); os.makedirs(frames_dir)
-    n, t0, layers = 0, 0.0, []
+    n, t0, layers, prev_last = 0, 0.0, [], None
+    DISSOLVE = spec.get("dissolve", 0)
     for k in idx:
         shot = shots[k]; d = dirs[k]
         files = sorted(glob.glob(d + "/f_*.png"))
@@ -71,10 +81,15 @@ def main():
         scale = h.get("counter_scale", 1)
         for i, r in enumerate(raws):
             fm = meta["anchors"][i] if meta else {}
-            val = round(fm.get("p", 0) * scale) if "counter_scale" in h else None
+            val = h["counter_fixed"] if "counter_fixed" in h else \
+                round(fm.get("p", 0) * scale) if "counter_scale" in h else None
             im = hud.draw_hud(pixelate.pixelate(r, pal, spec.get("dither", 14), spec.get("outline", 0.45)),
                               h, i / FPS, fm.get("pts"), val)
+            if prev_last is not None and i < DISSOLVE:   # pixel dissolve from the previous shot
+                im = pixelate.dissolve(prev_last, im, (i + 1) / (DISSOLVE + 1))
+            if i == len(raws) - 1: last = im
             im.resize((720, 1280), Image.NEAREST).save(f"{frames_dir}/{n:05d}.png", compress_level=1); n += 1
+        prev_last = last
         dur = len(raws) / FPS
         layers += [(t0 + s, a) for s, a in shot_audio(shot, meta, dur)]
         layers.append((t0, sfx.whoosh(0.3, 0.18)))

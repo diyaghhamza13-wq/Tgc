@@ -26,3 +26,18 @@ def pixelate(frame, palette_img, dither=18.0, outline=0.55):
         mask = (e > 60)[..., None]
         out = np.where(mask, out * (1 - outline) + np.array([20, 18, 40]) * outline, out)
     return Image.fromarray(out.astype(np.uint8))
+
+
+BAYER8 = None
+def dissolve(a, b, k):
+    """Ordered-dither crossfade between two same-size images (retro pixel dissolve)."""
+    global BAYER8
+    if BAYER8 is None:
+        m = np.array([[0]])
+        for _ in range(3):
+            m = np.block([[4 * m, 4 * m + 2], [4 * m + 3, 4 * m + 1]])
+        BAYER8 = (m + 0.5) / 64.0
+    A = np.asarray(a.convert("RGB")); B = np.asarray(b.convert("RGB"))
+    h, w, _ = A.shape
+    mask = np.tile(BAYER8, (h // 8 + 1, w // 8 + 1))[:h, :w] < k
+    return Image.fromarray(np.where(mask[..., None], B, A))

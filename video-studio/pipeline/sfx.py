@@ -82,3 +82,36 @@ def bass(notes, step, gain=0.18):
         tri = 2 * np.abs(2 * ((t * f) % 1) - 1) - 1
         j = int(i * step * SR); out[j:j + n] += tri * np.exp(-t * 3) * gain
     return out
+
+
+def pop(gain=0.22):
+    """Bond forming: tiny bright pop."""
+    t = np.arange(int(SR * 0.06)) / SR
+    f = 1800 + np.random.uniform(-300, 300)
+    return np.sin(2 * np.pi * f * t) * np.exp(-t * 70) * gain
+
+def scan_sweep(dur, gain=0.1):
+    """Scanner: soft rising/falling sine sweeps + light beeps."""
+    n = int(SR * dur); t = np.arange(n) / SR
+    f = 900 + 500 * np.sin(2 * np.pi * 0.8 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4
+    beeps = (np.sin(2 * np.pi * 2400 * t) * ((t * 4) % 1 < 0.05)) * 0.6
+    env = np.minimum(1, np.minimum(t, dur - t) * 8)
+    return (x + beeps) * env * gain
+
+def swish(dur, gain=0.18):
+    """Liquid swirl: band-limited noise with slow amplitude waves."""
+    n = int(SR * dur); t = np.arange(n) / SR
+    x = np.random.uniform(-1, 1, n)
+    x = np.convolve(x, np.ones(12) / 12, "same") - np.convolve(x, np.ones(200) / 200, "same")
+    env = (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t)) * np.minimum(1, np.minimum(t, dur - t) * 6)
+    return x * env * gain * 3
+
+def chime(gain=0.25):
+    """Done/ready chime: two bell notes."""
+    out = np.zeros(int(SR * 1.4))
+    for k, (f, st) in enumerate([(1318.5, 0.0), (1975.5, 0.14)]):
+        t = np.arange(int(SR * 1.2)) / SR
+        b = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * f * 2.76 * t)) * np.exp(-t * 4)
+        i = int(st * SR); out[i:i + len(b)] += b
+    return out * gain

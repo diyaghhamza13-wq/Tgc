@@ -50,6 +50,7 @@ def gauge(d, cx, cy, frac):
     _panel(d, [cx - 34, cy, cx + 34, cy + 5], GOLD)
 
 def counter(d, label, value, digits=4):
+    value = max(0, min(10 ** digits - 1, int(value)))
     lw = int(d.textlength(label, font=SMALL(8)))
     vw = digits * 9 + 4
     x1 = W - 8; x0 = x1 - (lw + vw + 12); y = 32
@@ -117,6 +118,23 @@ def callout(d, text, anchor_xy, label_xy, t_in):
         _panel(d, [lx, ly - 6, lx + w, ly + 6], CREAM)
         _txt(d, (lx + 3, ly - 4), text, SMALL(8), INK)
 
+def tracker(d, stages, cur, t):
+    """Bottom progress strip: SCAN > SLICE > PRINT > WASH > CURE (current one blinks in)."""
+    f = SMALL(8)
+    ws = [int(d.textlength(x, font=f)) + 8 for x in stages]
+    total = sum(ws) + 9 * (len(stages) - 1)
+    x = (W - total) // 2; y = 612
+    _panel(d, [x - 5, y - 4, x + total + 5, y + 15], INK, GOLD)
+    for i, (st, w) in enumerate(zip(stages, ws)):
+        if i < cur: bg, fg = BLUE, CREAM
+        elif i == cur: bg, fg = (RED if (t > 0.25 or int(t * 16) % 2) else ORANGE), CREAM
+        else: bg, fg = (60, 56, 86), (150, 145, 170)
+        d.rectangle([x, y, x + w, y + 11], fill=bg, outline=SHADOW)
+        _txt(d, (x + 4, y + 2), st, f, fg)
+        x += w
+        if i < len(stages) - 1:
+            _txt(d, (x + 2, y + 2), ">", f, GOLD if i < cur else (120, 115, 140)); x += 9
+
 def watermark(d, handle):
     _txt(d, (7, 481), handle, SMALL(8), SHADOW)
     _txt(d, (6, 480), handle, SMALL(8), CREAM)
@@ -127,7 +145,8 @@ def draw_hud(base, spec, t, anchors=None, value=None):
     im = base.copy(); d = ImageDraw.Draw(im)
     speed_badge(d, spec.get("speed", "REAL SPEED"))
     gauge(d, W // 2, 56, spec.get("gauge", 0.5) + 0.025 * math.sin(t * 25))
-    counter(d, spec.get("counter_label", "RPM"), value if value is not None else spec.get("rpm", 0))
+    counter(d, spec.get("counter_label", "RPM"), value if value is not None else spec.get("rpm", 0),
+            spec.get("counter_digits", 4))
     bottom = 62
     if "title" in spec:
         y = 62 - max(0, int((0.12 - t) * 200))  # quick drop-in
@@ -145,5 +164,7 @@ def draw_hud(base, spec, t, anchors=None, value=None):
         off = c.get("off", [30, 40])
         lab = c.get("label") or [a[0] + off[0], a[1] + off[1]]
         callout(d, c["text"], (round(a[0]), round(a[1])), (round(lab[0]), round(lab[1])), t - at)
+    if spec.get("stages") and spec.get("stage") is not None:
+        tracker(d, spec["stages"], spec["stage"], t)
     if spec.get("handle"): watermark(d, spec["handle"])
     return im

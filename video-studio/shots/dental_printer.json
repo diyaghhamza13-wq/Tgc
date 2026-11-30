@@ -2,10 +2,18 @@
  "colors": 64,
  "dither": 14,
  "outline": 0.45,
+ "dissolve": 5,
  "hud": {
   "handle": "@YOUR_CHANNEL",
   "counter_label": "LAYER",
-  "counter_scale": 400
+  "counter_scale": 400,
+  "stages": [
+   "SCAN",
+   "SLICE",
+   "PRINT",
+   "WASH",
+   "CURE"
+  ]
  },
  "music": {
   "notes": [
@@ -40,7 +48,10 @@
    "scene": "scenes/dental_printer.py",
    "frames": 75,
    "scene_args": {
-    "cam": "hook",
+    "cam": [
+     "hook",
+     "hook_close"
+    ],
     "p": [
      1,
      1
@@ -49,8 +60,11 @@
      0.9,
      0.9
     ],
-    "push": 0.08,
-    "orbit": 6
+    "lid": [
+     0,
+     0
+    ],
+    "push": 0
    },
    "hud": {
     "speed": "REAL SPEED",
@@ -66,7 +80,7 @@
      "red",
      "ink"
     ],
-    "sub": "400 LAYERS OF LIGHT-CURED RESIN"
+    "sub": "FROM A SCAN TO A MODEL, LAYER BY LAYER"
    },
    "audio": {
     "hum": 60
@@ -74,42 +88,150 @@
   },
   {
    "scene": "scenes/dental_printer.py",
-   "frames": 60,
+   "frames": 75,
    "scene_args": {
-    "cam": "platform",
+    "mode": "scan",
+    "cam": [
+     "tablet_wide",
+     "tablet"
+    ],
     "p": [
-     0.6,
-     0.6
+     0,
+     1
+    ],
+    "lid": [
+     0,
+     0
     ],
     "raise": [
-     0.0,
-     0.4
+     0.9,
+     0.9
     ],
-    "push": 0.05
+    "part_removed": true,
+    "push": 0
    },
    "hud": {
     "speed": "REAL SPEED",
     "gauge": 0.1,
-    "title": "IT PRINTS UPSIDE DOWN",
-    "sub": "THE MODEL HANGS FROM A METAL PLATE",
+    "step": 1,
+    "title": "IT STARTS WITH A 3D SCAN",
+    "sub": "A WAND MAPS THE TEETH IN 3D",
+    "counter_label": "SCAN %",
+    "counter_digits": 3,
+    "counter_scale": 100,
+    "stage": 0,
     "callouts": [
      {
-      "text": "BUILD PLATFORM",
-      "anchor": "platform",
+      "text": "SCANNER WAND",
+      "anchor": "wand",
       "off": [
-       -40,
-       -60
+       -110,
+       -40
       ],
-      "at": 0.3
+      "at": 0.4
      },
      {
-      "text": "DENTAL MODEL",
-      "anchor": "teeth",
+      "text": "DIGITAL 3D MODEL",
+      "anchor": "holo",
       "off": [
-       -60,
-       70
+       -90,
+       110
       ],
-      "at": 0.8
+      "at": 1.2
+     }
+    ]
+   },
+   "audio": {
+    "scan": true
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "mode": "slice",
+    "cam": [
+     "tablet",
+     "tablet_close"
+    ],
+    "p": [
+     0,
+     1
+    ],
+    "lid": [
+     0,
+     0
+    ],
+    "raise": [
+     0.9,
+     0.9
+    ],
+    "part_removed": true,
+    "push": 0
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "step": 2,
+    "title": "THE COMPUTER SLICES IT",
+    "sub": "400 FLAT LAYERS, 0.05 MM EACH",
+    "counter_label": "SLICE",
+    "counter_scale": 400,
+    "stage": 1,
+    "note": "EACH SLICE BECOMES ONE UV IMAGE",
+    "callouts": [
+     {
+      "text": "SLICE PLANE",
+      "anchor": "slice",
+      "off": [
+       -170,
+       60
+      ],
+      "at": 0.5
+     }
+    ]
+   },
+   "audio": {
+    "slice_ticks": 60
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 60,
+   "scene_args": {
+    "cam": [
+     "lid_wide",
+     "vat_top"
+    ],
+    "p": [
+     0,
+     0
+    ],
+    "raise": [
+     0.9,
+     0.9
+    ],
+    "lid": [
+     0,
+     3.6
+    ],
+    "push": 0
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title": "INSIDE THE PRINTER",
+    "sub": "THE ORANGE LID BLOCKS STRAY UV LIGHT",
+    "stage": 2,
+    "callouts": [
+     {
+      "text": "UV-BLOCKING LID",
+      "anchor": "lid",
+      "off": [
+       -150,
+       30
+      ],
+      "at": 0.3
      }
     ]
    },
@@ -119,26 +241,39 @@
   },
   {
    "scene": "scenes/dental_printer.py",
-   "frames": 75,
+   "frames": 70,
    "scene_args": {
-    "cam": "resin",
+    "cam": [
+     "vat_top",
+     "resin"
+    ],
     "p": [
      0,
      0
     ],
     "raise": [
-     1.5,
-     0.9
+     0.9,
+     0.0
     ],
-    "push": 0.06
+    "push": 0
    },
    "hud": {
     "speed": "REAL SPEED",
     "gauge": 0.1,
-    "step": 1,
+    "step": 3,
     "title": "A TANK OF LIQUID RESIN",
-    "sub": "IT TURNS SOLID UNDER UV LIGHT",
+    "sub": "IT STAYS LIQUID IN THE DARK",
+    "stage": 2,
     "callouts": [
+     {
+      "text": "BUILD PLATFORM",
+      "anchor": "platform",
+      "off": [
+       -60,
+       -45
+      ],
+      "at": 0.2
+     },
      {
       "text": "LIQUID RESIN",
       "anchor": "resin",
@@ -146,7 +281,7 @@
        20,
        110
       ],
-      "at": 0.6
+      "at": 0.8
      },
      {
       "text": "CLEAR FILM FLOOR",
@@ -155,7 +290,7 @@
        -90,
        130
       ],
-      "at": 1.3
+      "at": 1.4
      }
     ]
    },
@@ -168,24 +303,28 @@
    "scene": "scenes/dental_printer.py",
    "frames": 90,
    "scene_args": {
-    "cam": "projector",
+    "cam": [
+     "resin",
+     "projector"
+    ],
     "p": [
-     0.0,
-     0.005
+     0,
+     0.0025
     ],
     "cycles": 1,
-    "expo": 0.75,
+    "expo": 0.72,
     "lift": 0.08,
     "glow": "cycle",
     "cutaway": true,
-    "push": 0.07
+    "push": 0
    },
    "hud": {
     "speed": "REAL SPEED",
     "gauge": 0.1,
-    "step": 2,
+    "step": 4,
     "title": "THE LIGHT COMES FROM BELOW",
     "sub": "A UV PROJECTOR (385 NM)",
+    "stage": 2,
     "callouts": [
      {
       "text": "UV LED",
@@ -194,7 +333,7 @@
        -20,
        60
       ],
-      "at": 0.3
+      "at": 0.9
      },
      {
       "text": "MIRROR CHIP",
@@ -203,7 +342,7 @@
        30,
        70
       ],
-      "at": 0.8
+      "at": 1.4
      },
      {
       "text": "LENS",
@@ -212,7 +351,7 @@
        60,
        -10
       ],
-      "at": 1.3
+      "at": 1.9
      }
     ]
    }
@@ -221,24 +360,84 @@
    "scene": "scenes/dental_printer.py",
    "frames": 90,
    "scene_args": {
-    "cam": "under",
-    "p": [
-     0.1,
-     0.9
+    "mode": "micro",
+    "cam": [
+     "micro_wide",
+     "micro"
     ],
-    "cycles": 320,
-    "glow": "flicker",
-    "push": 0.0
+    "p": [
+     0.0025,
+     0.0025
+    ],
+    "push": 0
    },
    "hud": {
-    "speed": "600x FASTER",
-    "gauge": 0.75,
-    "step": 3,
-    "title": "ONE IMAGE = ONE LAYER",
-    "sub": "EACH LAYER IS 0.05 MM THIN",
+    "speed": "1,000,000x ZOOM",
+    "gauge": 0.5,
+    "step": 5,
+    "title": "WHY DOES LIGHT HARDEN IT?",
+    "sub": "UV LINKS SMALL MOLECULES INTO CHAINS",
+    "counter_fixed": 1,
+    "stage": 2,
+    "note": "LIQUID TO SOLID IN A SPLIT SECOND",
     "callouts": [
      {
-      "text": "UV IMAGE OF THE SLICE",
+      "text": "RESIN MOLECULE",
+      "anchor": "mono",
+      "off": [
+       -120,
+       30
+      ],
+      "at": 0.3
+     },
+     {
+      "text": "PHOTOINITIATOR",
+      "anchor": "pinit",
+      "off": [
+       30,
+       45
+      ],
+      "at": 0.6
+     },
+     {
+      "text": "POLYMER CHAIN",
+      "anchor": "chain",
+      "off": [
+       50,
+       -40
+      ],
+      "at": 1.6
+     }
+    ]
+   },
+   "audio": {
+    "zap_at": 0.8
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 90,
+   "scene_args": {
+    "cam": "under",
+    "p": [
+     0.0025,
+     0.3
+    ],
+    "cycles": 119,
+    "glow": "flicker",
+    "push": 0
+   },
+   "hud": {
+    "speed": "240x FASTER",
+    "gauge": 0.65,
+    "step": 6,
+    "title": "ONE IMAGE = ONE LAYER",
+    "sub": "ONLY THE LIT PIXELS TURN SOLID",
+    "stage": 2,
+    "note": "THE REST STAYS LIQUID",
+    "callouts": [
+     {
+      "text": "UV IMAGE OF THE LAYER",
       "anchor": "glow",
       "off": [
        -60,
@@ -255,8 +454,8 @@
    "scene_args": {
     "cam": "side",
     "p": [
-     0.6,
-     0.605
+     0.3,
+     0.3025
     ],
     "cycles": 1,
     "expo": 0.3,
@@ -268,9 +467,11 @@
    "hud": {
     "speed": "REAL SPEED",
     "gauge": 0.1,
-    "step": 4,
+    "step": 7,
     "title": "LIFT, PEEL, REPEAT",
-    "sub": "UP, THEN BACK DOWN ONE LAYER HIGHER",
+    "sub": "THE NON-STICK FILM LETS GO",
+    "stage": 2,
+    "note": "UP, THEN DOWN 0.05 MM HIGHER",
     "callouts": [
      {
       "text": "PEELS OFF THE FILM",
@@ -295,80 +496,162 @@
   },
   {
    "scene": "scenes/dental_printer.py",
+   "frames": 60,
+   "scene_args": {
+    "cam": [
+     "side",
+     "platform"
+    ],
+    "p": [
+     0.3025,
+     0.3025
+    ],
+    "raise": [
+     0.0,
+     0.35
+    ],
+    "push": 0
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title": "WHY UPSIDE DOWN?",
+    "sub": "EACH LAYER STICKS TO THE ONE ABOVE",
+    "stage": 2,
+    "callouts": [
+     {
+      "text": "BUILD PLATFORM",
+      "anchor": "platform",
+      "off": [
+       -50,
+       -55
+      ],
+      "at": 0.3
+     },
+     {
+      "text": "FIRST LAYERS = BASE",
+      "anchor": "part",
+      "off": [
+       -80,
+       80
+      ],
+      "at": 0.8
+     }
+    ]
+   },
+   "audio": {
+    "motor": true
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
    "frames": 75,
    "scene_args": {
     "cam": "wide",
     "p": [
-     0.62,
-     0.68
+     0.3025,
+     0.3625
     ],
-    "cycles": 6,
-    "expo": 0.4,
-    "lift": 0.12,
+    "cycles": 24,
+    "expo": 0.45,
+    "lift": 0.05,
     "glow": "cycle",
     "cutaway": true,
-    "push": 0.04,
+    "push": 0.03,
     "orbit": 8
    },
    "hud": {
-    "speed": "15x FASTER",
-    "gauge": 0.35,
-    "step": 5,
-    "title": "LIGHT TO TOOTH",
+    "speed": "60x FASTER",
+    "gauge": 0.4,
+    "title": "THE PRINT LOOP",
     "chain": [
-     "RESIN",
+     "IMAGE",
      "UV",
      "SOLID",
      "LIFT",
      "REPEAT"
-    ]
+    ],
+    "stage": 2
    }
   },
   {
    "scene": "scenes/dental_printer.py",
    "frames": 60,
    "scene_args": {
-    "cam": "wide",
-    "p": [
-     0.68,
-     0.8
+    "cam": [
+     "wide",
+     "wide2"
     ],
-    "cycles": 48,
+    "p": [
+     0.3625,
+     0.4875
+    ],
+    "cycles": 50,
     "glow": "flicker",
     "cutaway": true,
-    "push": 0.03,
-    "orbit": -10
+    "push": 0
    },
    "hud": {
     "speed": "150x FASTER",
     "gauge": 0.6,
-    "title": "24 LAYERS A SECOND",
-    "sub": "EVERY LAYER GETS ITS OWN FLASH"
+    "title": "THE ARCH GROWS",
+    "sub": "25 LAYERS PER SECOND HERE",
+    "stage": 2,
+    "note": "REAL LIFE: ABOUT 6 SECONDS PER LAYER"
    }
   },
   {
    "scene": "scenes/dental_printer.py",
-   "frames": 45,
+   "frames": 60,
    "scene_args": {
-    "cam": "platform",
-    "p": [
-     0.8,
-     1.0
+    "cam": [
+     "wide2",
+     "platform_low"
     ],
-    "cycles": 80,
+    "p": [
+     0.4875,
+     0.7375
+    ],
+    "cycles": 100,
     "glow": "flicker",
-    "push": 0.06
+    "cutaway": true,
+    "push": 0
    },
    "hud": {
     "speed": "300x FASTER",
-    "gauge": 0.9,
-    "title": "53 LAYERS A SECOND",
-    "sub": "THE LAST TOOTH TIPS GO ON"
+    "gauge": 0.8,
+    "title": "THE TEETH APPEAR",
+    "sub": "50 LAYERS PER SECOND",
+    "stage": 2
    }
   },
   {
    "scene": "scenes/dental_printer.py",
-   "frames": 75,
+   "frames": 32,
+   "scene_args": {
+    "cam": [
+     "platform_low",
+     "finale"
+    ],
+    "p": [
+     0.7375,
+     1.0
+    ],
+    "cycles": 105,
+    "glow": "flicker",
+    "push": 0
+   },
+   "hud": {
+    "speed": "600x FASTER",
+    "gauge": 0.95,
+    "title": "LAST LAYERS",
+    "sub": "THE TOOTH TIPS",
+    "stage": 2
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 70,
    "scene_args": {
     "cam": "finale",
     "p": [
@@ -386,23 +669,163 @@
     "speed": "REAL SPEED",
     "gauge": 0.1,
     "title": "DONE: 400 LAYERS",
-    "chain": [
-     "WASH",
-     "UV CURE",
-     "READY"
-    ],
-    "note": "A FULL ARCH IN UNDER AN HOUR"
+    "sub": "ABOUT 40 MIN IN REAL TIME",
+    "stage": 2,
+    "callouts": [
+     {
+      "text": "FINISHED MODEL",
+      "anchor": "teeth",
+      "off": [
+       -80,
+       80
+      ],
+      "at": 0.6
+     }
+    ]
    },
    "audio": {
     "motor": true,
-    "plops": 3
+    "plops": 3,
+    "chime": true,
+    "chime_at": 1.7
    }
   },
   {
    "scene": "scenes/dental_printer.py",
    "frames": 75,
    "scene_args": {
-    "cam": "hook",
+    "mode": "wash",
+    "cam": [
+     "finale_out",
+     "wash_close"
+    ],
+    "p": [
+     1,
+     1
+    ],
+    "raise": [
+     0.75,
+     0.75
+    ],
+    "push": 0
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "step": 8,
+    "title": "WASH OFF THE STICKY RESIN",
+    "sub": "SPINNING IN ALCOHOL (IPA)",
+    "counter_fixed": 400,
+    "stage": 3,
+    "callouts": [
+     {
+      "text": "ALCOHOL BATH",
+      "anchor": "wash",
+      "off": [
+       -130,
+       70
+      ],
+      "at": 1.2
+     }
+    ]
+   },
+   "audio": {
+    "swish": true
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "mode": "cure",
+    "cam": [
+     "wash",
+     "cure_close"
+    ],
+    "p": [
+     1,
+     1
+    ],
+    "raise": [
+     0.75,
+     0.75
+    ],
+    "push": 0
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "step": 9,
+    "title": "UV POST-CURE",
+    "sub": "LIGHT FROM ALL SIDES = FULL STRENGTH",
+    "counter_fixed": 400,
+    "stage": 4,
+    "note": "MAKES IT HARD, STRONG AND SAFE",
+    "callouts": [
+     {
+      "text": "UV LEDS ALL AROUND",
+      "anchor": "cure",
+      "off": [
+       -40,
+       90
+      ],
+      "at": 1.6
+     }
+    ]
+   },
+   "audio": {
+    "cure": true,
+    "whoosh_mid": true
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 75,
+   "scene_args": {
+    "mode": "ready",
+    "cam": [
+     "cure",
+     "ready_close"
+    ],
+    "p": [
+     1,
+     1
+    ],
+    "raise": [
+     0.75,
+     0.75
+    ],
+    "lid": [
+     0,
+     0
+    ],
+    "push": 0
+   },
+   "hud": {
+    "speed": "REAL SPEED",
+    "gauge": 0.1,
+    "title": "READY FOR THE DENTIST",
+    "chain": [
+     "ALIGNERS",
+     "CROWNS",
+     "GUIDES"
+    ],
+    "counter_fixed": 400,
+    "stage": 5
+   },
+   "audio": {
+    "chime": true,
+    "chime_at": 1.3
+   }
+  },
+  {
+   "scene": "scenes/dental_printer.py",
+   "frames": 60,
+   "scene_args": {
+    "cam": [
+     "hook_close",
+     "hook"
+    ],
     "p": [
      1,
      1
@@ -411,8 +834,11 @@
      0.9,
      0.9
     ],
-    "push": 0.08,
-    "orbit": 6
+    "lid": [
+     0,
+     0
+    ],
+    "push": 0
    },
    "hud": {
     "speed": "REAL SPEED",
@@ -428,7 +854,7 @@
      "red",
      "ink"
     ],
-    "sub": "400 LAYERS OF LIGHT-CURED RESIN"
+    "sub": "FROM A SCAN TO A MODEL, LAYER BY LAYER"
    },
    "audio": {
     "hum": 60
