@@ -351,7 +351,7 @@ parent_keep(arch, plat)
 
 cured_zone = helper_box("cured_zone", -3, 3, -3, 3, ZF, 9, pivot=(0, 0, ZF))  # bottom = lowest printed layer
 boolean(arch, cured_zone)
-slab = helper_box("slab", -3, 3, -3, 3, ZF + 0.001, ZF + 0.028)
+slab = helper_box("slab", -3, 3, -3, 3, ZF - 0.004, ZF + 0.024)  # dips below the cured face so it shows from under
 glow = bpy.data.objects.new("layer_glow", ARCH_MESH.copy()); sc.collection.objects.link(glow)
 glow.data.materials.clear(); glow.data.materials.append(M["glow"])
 glow.matrix_world = arch.matrix_world.copy(); parent_keep(glow, plat)
