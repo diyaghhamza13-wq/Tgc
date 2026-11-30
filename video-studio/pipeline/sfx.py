@@ -48,3 +48,37 @@ def mix(length, layers):
         i = int(st * SR); a = a[:max(0, len(out) - i)]; out[i:i + len(a)] += a
     out /= max(1.0, np.abs(out).max() / 0.9)
     return np.stack([out, out], 1).astype(np.float32)
+
+# ---- printer sounds -------------------------------------------------------
+def zap(dur=0.5, gain=0.18):
+    """UV exposure: soft electric buzz with a bright attack."""
+    t = np.arange(int(SR * dur)) / SR
+    env = np.minimum(1, t / 0.01) * np.exp(-t * 2.5)
+    buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.3 + np.sin(2 * np.pi * 1760 * t) * np.exp(-t * 12)
+    return buzz * env * gain
+
+def stepper(dur=0.8, f0=420, f1=820, gain=0.12):
+    """Z-axis stepper motor: square whine sweeping in pitch, up then down."""
+    n = int(SR * dur); u = np.linspace(0, 1, n)
+    f = f0 + (f1 - f0) * np.sin(np.pi * u)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    env = np.minimum(1, np.minimum(u, 1 - u) * 12)
+    return np.sign(np.sin(ph)) * 0.35 * env * gain + np.sin(ph * 2) * 0.3 * env * gain
+
+def ticks(rate, dur, gain=0.3):
+    return snips(rate, dur, tone=2400, gain=gain)
+
+def plop(gain=0.35):
+    t = np.arange(int(SR * 0.18)) / SR
+    f = 900 * np.exp(-t * 18) + 250
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 22) * gain
+
+def bass(notes, step, gain=0.18):
+    """Soft triangle bass, one note per `step`."""
+    out = np.zeros(int(SR * step * len(notes) + SR))
+    for i, m in enumerate(notes):
+        if m is None: continue
+        f = 440 * 2 ** ((m - 69) / 12); n = int(SR * step * 0.95); t = np.arange(n) / SR
+        tri = 2 * np.abs(2 * ((t * f) % 1) - 1) - 1
+        j = int(i * step * SR); out[j:j + n] += tri * np.exp(-t * 3) * gain
+    return out

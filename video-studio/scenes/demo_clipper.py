@@ -1,8 +1,8 @@
 """Demo Blender scene: a stylised clipper blade (gold comb + sliding top blade
 + off-centre pin). Run headless:
-  xvfb-run -a blender -b -P scenes/demo_clipper.py -- OUT_DIR FRAMES ENGINE CYCLES
+  xvfb-run -a blender -b -P scenes/demo_clipper.py -- OUT_DIR FRAMES ENGINE '{"cycles": 3}'
 Renders small frames (360x640) that the pixel-art pipeline later upscales."""
-import bpy, sys, math
+import bpy, sys, math, json
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out = argv[0] if argv else "/tmp/render"
 frames = int(argv[1]) if len(argv) > 1 else 60
@@ -54,7 +54,7 @@ bpy.ops.mesh.primitive_cylinder_add(radius=0.15, depth=0.5, location=(0, -0.75, 
 pin = bpy.context.object; pin.rotation_euler[0] = math.pi / 2; pin.data.materials.append(RED)
 
 # Animate: off-centre pin goes round, top blade slides side to side (2 mm -> 4 mm slide)
-cycles = float(argv[3]) if len(argv) > 3 else 3
+cycles = float(json.loads(argv[3]).get("cycles", 3)) if len(argv) > 3 else 3
 for f in range(frames + 1):
     a = 2 * math.pi * cycles * f / frames
     top.location.x = 0.35 * math.sin(a); top.keyframe_insert("location", index=0, frame=f + 1)

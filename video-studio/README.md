@@ -26,3 +26,14 @@ python3 pipeline/build.py shots/demo.json out/demo.mp4
 - `pipeline/pixelate.py`, `pipeline/hud.py`, `pipeline/sfx.py`, `pipeline/build.py`: the pipeline itself.
 
 To make a new video, model the object in a new `scenes/<name>.py`, then write a storyboard in `shots/<name>.json`.
+
+## Video: dental 3D printer (DLP resin)
+```bash
+python3 pipeline/build.py shots/dental_printer.json out/dental_printer.mp4 --jobs 2
+python3 pipeline/build.py shots/dental_printer.json out/shot5.mp4 --only 5   # preview one shot
+```
+- Scene: `scenes/dental_printer.py`, a generic printer with no brand (resin tank, UV projector with LED + DMD mirror chip + lens, Z tower, build platform) and a dental arch built from metaballs that grows layer by layer upside down.
+- Each shot's settings (`scene_args`): `cam` (hook/platform/resin/projector/under/side/wide/finale), `p` = print progress [start, end], `cycles` = number of layers in the shot, `lift`, `glow`, `cutaway`, `raise`, `drips`.
+- The callout lines (`callouts`) follow 3D points (`anchor`: platform/teeth/resin/film/led/dmd/lens/glow ...) that Blender exports in `meta.json`.
+- The sounds (UV flash, stepper motor, ticks, drips) are generated from the events in `meta.json`.
+- Rendered shots are cached in `build/`; changing one shot re-renders only that shot.
