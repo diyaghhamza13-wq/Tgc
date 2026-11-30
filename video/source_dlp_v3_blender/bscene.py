@@ -95,24 +95,32 @@ def emat(name, hexcol, strength=2.0, alpha=None):
     MATS[name] = m; return m
 
 M = {k: pmat(k, v) for k, v in COL.items()}
-M['red'] = pmat('red', COL['red'], rough=0.28); M['gold'] = pmat('gold', COL['gold'], rough=0.25, metal=0.35)
-M['silver'] = pmat('silver', COL['silver'], rough=0.2, metal=0.6); M['slate'] = pmat('slate', COL['slate'], rough=0.3, metal=0.3)
-M['teal'] = pmat('teal', COL['teal'], rough=0.8); M['tealL'] = pmat('tealL', COL['tealL'], rough=0.8); M['tile'] = pmat('tile', COL['tile'], rough=0.6)
-M['glass'] = pmat('glass', 0xdfeeff, rough=0.05, alpha=0.18)
-M['lid'] = pmat('lid', 0xffb050, rough=0.3, alpha=0.26)
-M['resin'] = pmat('resin', COL['resin'], rough=0.15, alpha=0.38)
-M['fep'] = pmat('fep', 0xbdf2fa, rough=0.1, alpha=0.3)
+# realistic "pro device" look: gunmetal, black anodised, brushed steel, red UV hood, glowing violet resin
+M['gun'] = pmat('gun', 0x3b404c, rough=0.38, metal=0.55)
+M['black'] = pmat('black', 0x16181e, rough=0.3, metal=0.2)
+M['steel'] = pmat('steel', 0xb7bdc8, rough=0.28, metal=1.0)
+M['steelD'] = pmat('steelD', 0x6d7480, rough=0.32, metal=1.0)
+M['red'] = pmat('red', 0x8a1c18, rough=0.35)
+M['gold'] = M['steel']; M['silver'] = pmat('silver', 0xc9ced8, rough=0.22, metal=1.0)
+M['blue'] = M['gun']; M['cream'] = M['gun']; M['navy'] = M['black']; M['slate'] = M['steelD']; M['slateD'] = M['black']
+M['mint'] = pmat('pcb', 0x1d4d35, rough=0.5); M['copper'] = pmat('copper', 0xc87a3c, rough=0.3, metal=1.0)
+M['teal'] = M['gun']; M['tealL'] = M['gun']; M['tile'] = M['black']; M['tileD'] = M['black']; M['white'] = M['steel']
+M['glass'] = pmat('glass', 0xcfe4ff, rough=0.04, alpha=0.16)
+M['lid'] = pmat('lid', 0xe0281c, rough=0.32, alpha=0.4)
+M['resin'] = pmat('resin', 0xb44cff, rough=0.12, alpha=0.5, emit=0xb44cff, emit_str=0.9)
+M['fep'] = pmat('fep', 0xd8c8ff, rough=0.1, alpha=0.25)
 M['mirror'] = pmat('mirrorS', 0xeef8ff, rough=0.02, metal=1.0)
 M['lens'] = pmat('lensG', 0xcff6ff, rough=0.03, alpha=0.55)
-M['model'] = pmat('model', 0xfaf3e2, rough=0.35, clip=True)
-M['gum'] = pmat('gum', 0xf1b6a6, rough=0.45, clip=True)
-M['screen'] = emat('screen', 0x7ee3f0, 1.6)
-M['led'] = emat('led', 0x5a4a8a, 1.0)
-M['dmdwin'] = emat('dmdwin', 0x9a8acc, 0.8)
+M['model'] = pmat('model', 0xfbe9f2, rough=0.3, clip=True, emit=0xff9fd0, emit_str=0.25)
+M['gum'] = pmat('gum', 0xe88fb5, rough=0.4, clip=True, emit=0xff70b0, emit_str=0.2)
+M['screen'] = emat('screen', 0x6fd0ff, 1.8)
+M['led'] = emat('led', 0x7a4ad0, 2.0)
+M['dmdwin'] = emat('dmdwin', 0x9a7ae0, 1.2)
 M['bulb'] = emat('bulb', 0xfff2b8, 4.0); M['bulb2'] = emat('bulb2', 0xffc860, 2.0)
-M['cone'] = emat('cone', COL['violet'], 1.6, alpha=0.0)
-M['mOn'] = pmat('mOn', 0xd4d9e8, rough=0.05, metal=0.9); M['mOff'] = pmat('mOff', 0x5a5f7c, rough=0.15, metal=0.6)
-M['mGlow'] = pmat('mGlow', 0xf3eeff, rough=0.05, metal=0.5, emit=0xb090ff, emit_str=2.5)
+M['cone'] = emat('cone', COL['violet'], 2.2, alpha=0.0)
+M['mOn'] = pmat('mOn', 0xd4d9e8, rough=0.05, metal=1.0); M['mOff'] = pmat('mOff', 0x40444f, rough=0.15, metal=1.0)
+M['mGlow'] = pmat('mGlow', 0xf3eeff, rough=0.05, metal=0.5, emit=0xb090ff, emit_str=3.0)
+M['ledgrid'] = emat('ledgrid', 0x9b5cff, 3.0)
 
 ROOT = bpy.data.collections.new('root'); S.collection.children.link(ROOT)
 def empty(name, parent=None):
@@ -166,41 +174,50 @@ def torus(parent, R, r, mat, x, y, z):
     for p in ob.data.polygons: p.use_smooth = True
     return ob
 
-# ---------------- environment ----------------
-ENV = empty('env')
-rbox(ENV, -40, -1.6, -10, 40, 0, 10, M['tile'], 0.1)
-for i in range(-20, 21): rbox(ENV, i * 2 - 0.04, -0.02, -10, i * 2 + 0.04, 0.012, 10, M['tileD'], 0.0)
-for i in range(-5, 6): rbox(ENV, -40, -0.02, i * 2 - 0.04, 40, 0.012, i * 2 + 0.04, M['tileD'], 0.0)
-WALL = empty('wall')
-rbox(WALL, -40, -1.6, -10.6, 40, 44, -10, M['teal'], 0.05)
-for i in range(9): rbox(WALL, -40, 2 + i * 4.6, -10.05, 40, 2.2 + i * 4.6, -9.95, M['tealL'], 0.0)
-rbox(WALL, -9, 7, -10.0, 9, 30, -9.5, M['gold'], 0.4)
-rbox(WALL, -8.2, 7.8, -9.6, 8.2, 29.2, -9.3, pmat('mirrorWall', 0x9cc9d6, rough=0.08, metal=0.5), 0.2)
-BULBS = []
-for i in range(6):
-    for s in (-1, 1): BULBS.append(sphere(WALL, 0.55, M['bulb'], s * 8.9, 9 + i * 3.8, -9.2))
-rbox(WALL, -18, 15, -10, -10.5, 15.5, -7.4, M['gold'], 0.1)
-for x, c, h in [(-16.6, 'blue', 2.4), (-14.3, 'red', 3.0), (-12, 'mint', 2.2)]:
-    cyl(WALL, 0.85, h, M[c], x, 15.5 + h / 2, -8.7); cyl(WALL, 0.45, 0.7, M['navy'], x, 15.5 + h + 0.35, -8.7)
-    rbox(WALL, x - 0.86, 15.5 + h * 0.3, -8.7, x + 0.86, 15.5 + h * 0.62, -7.83, M['cream'], 0.05)
-rbox(WALL, 10.5, 15, -10, 18, 15.5, -7.4, M['gold'], 0.1)
-for x, c, h in [(12, 'gold', 2.0), (14.2, 'cream', 2.8), (16.4, 'blue', 2.2)]:
-    cyl(WALL, 0.85, h, M[c], x, 15.5 + h / 2, -8.7); cyl(WALL, 0.45, 0.7, M['navy'], x, 15.5 + h + 0.35, -8.7)
-rbox(WALL, 8.5, 0, -5, 15, 7.4, 2, M['blue'], 0.6); rbox(WALL, 9.3, 1.6, 1.8, 14.2, 5.8, 2.15, M['navy'], 0.3)
-cyl(WALL, 2.4, 3.2, pmat('wcglass', COL['amber'], rough=0.08, alpha=0.5), 11.75, 9.0, -1.5)
-rbox(WALL, -15, 0, -1.5, -8.5, 0.45, 4, M['navy'], 0.2)
+# ---------------- environment: dark blueprint grid ----------------
+ENV = empty('env'); WALL = empty('wall'); BULBS = []
+def grid_mat(name, cells, base, line, strength):
+    n = 512; img = bpy.data.images.new(name, n, n, alpha=False)
+    a = np.zeros((n, n, 4), np.float32); a[..., :3] = base; a[..., 3] = 1
+    step = n // cells
+    for k in range(0, n, step): a[k:k + 2, :, :3] = line; a[:, k:k + 2, :3] = line
+    for k in range(0, n, step * 4): a[k:k + 3, :, :3] = [c * 1.6 for c in line]; a[:, k:k + 3, :3] = [c * 1.6 for c in line]
+    img.pixels.foreach_set(a.ravel())
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img; tx.interpolation = 'Linear'
+    nt.links.new(tx.outputs[0], p.inputs['Base Color']); nt.links.new(tx.outputs[0], p.inputs['Emission Color'])
+    p.inputs['Emission Strength'].default_value = strength; p.inputs['Roughness'].default_value = 0.35; p.inputs['Metallic'].default_value = 0.2
+    return m
+def plane(parent, sx, sy, mat, loc, rot):
+    bpy.ops.mesh.primitive_plane_add(size=1); ob = bpy.context.object
+    for c in ob.users_collection: c.objects.unlink(ob)
+    ROOT.objects.link(ob); ob.parent = parent; ob.scale = (sx, sy, 1); ob.location = loc; ob.rotation_euler = rot
+    ob.data.materials.append(mat); return ob
+floorM = grid_mat('gridFloor', 16, (0.012, 0.02, 0.05), (0.05, 0.12, 0.3), 0.6)
+wallM = grid_mat('gridWall', 16, (0.01, 0.018, 0.045), (0.04, 0.1, 0.26), 0.8)
+plane(ENV, 64, 64, floorM, Vector((0, 0, 0.0)), (0, 0, 0))
+plane(WALL, 64, 64, wallM, B(0, 20, -16), (math.pi / 2, 0, 0))
+rbox(ENV, -7.5, -0.4, -6.5, 7.5, 0.0, 6.5, pmat('plinth', 0x1a1f2e, rough=0.25, metal=0.4), 0.4)
 
 # ---------------- printer ----------------
 SHELL = empty('shell')
-shellR = pmat('shellR', COL['red'], rough=0.28); shellG = pmat('shellG', COL['gold'], rough=0.25, metal=0.35)
-shellN = pmat('shellN', COL['navy']); shellW = pmat('shellW', COL['white'])
+shellR = pmat('shellR', 0x3b404c, rough=0.35, metal=0.55); shellG = pmat('shellG', 0x16181e, rough=0.25, metal=0.2)
+shellN = pmat('shellN', 0x0f1116, rough=0.3); shellW = pmat('shellW', 0xb7bdc8, rough=0.25, metal=1.0)
+shellGlass = pmat('shellGlass', 0x6a5aa0, rough=0.06, alpha=0.14)
 SHELL_MATS = [shellR, shellG, shellN, shellW]
-rbox(SHELL, -5, 0, -4.6, 5, 7.6, 4.6, shellR, 0.6)
-rbox(SHELL, -5.08, 6.2, -4.68, 5.08, 7.0, 4.68, shellG, 0.4)
-rbox(SHELL, 1.4, 2.2, 4.4, 4.0, 4.8, 4.72, shellN, 0.3)
-rbox(SHELL, -3.9, 2.6, 4.45, -2.9, 3.6, 4.72, shellW, 0.45)
-SCREEN = rbox(SHELL, 1.65, 2.45, 4.6, 3.75, 4.55, 4.76, M['screen'], 0.15)
-for x, z in [(-4.2, -3.8), (4.2, -3.8), (-4.2, 3.8), (4.2, 3.8)]: cyl(None, 0.4, 0.3, M['navy'], x, -0.05, z)
+rbox(SHELL, -5, 0, -4.6, 5, 7.6, -3.9, shellR, 0.5)                      # back
+rbox(SHELL, -5, 0, -4.6, -4.2, 7.6, 4.6, shellR, 0.5)                    # left
+rbox(SHELL, 4.2, 0, -4.6, 5, 7.6, 4.6, shellR, 0.5)                      # right
+rbox(SHELL, -5, 0, -4.6, 5, 0.6, 4.6, shellR, 0.3)                       # bottom
+rbox(SHELL, -5, 6.6, 3.9, 5, 7.6, 4.6, shellR, 0.3)                      # front top rail
+rbox(SHELL, -5, 0, 3.9, 5, 0.9, 4.6, shellR, 0.3)                        # front bottom rail
+rbox(SHELL, -4.3, 0.9, 4.25, 4.3, 6.6, 4.35, shellGlass, 0.0)            # dark glass window
+rbox(SHELL, -5.06, 6.2, -4.66, 5.06, 6.5, 4.66, shellG, 0.12)            # black seam band
+rbox(SHELL, 2.2, 7.0, 4.5, 4.4, 7.45, 4.7, shellN, 0.1)                  # status display bezel
+SCREEN = rbox(SHELL, 2.3, 7.07, 4.62, 4.3, 7.38, 4.74, M['screen'], 0.05)
+rbox(SHELL, -4.3, 7.05, 4.55, -3.9, 7.4, 4.72, shellW, 0.15)             # power button
+for i in range(6): rbox(SHELL, 4.95, 1.5 + i * 0.7, -3.2, 5.05, 1.75 + i * 0.7, 3.2, shellN, 0.05)   # side vents
+for x, z in [(-4.2, -3.8), (4.2, -3.8), (-4.2, 3.8), (4.2, 3.8)]: cyl(None, 0.4, 0.3, M['black'], x, -0.05, z)
 DECK = empty('deck')
 rbox(DECK, -5.15, 7.62, -4.75, -2.8, 8.0, 4.75, M['cream'], 0.15); rbox(DECK, 2.8, 7.62, -4.75, 5.15, 8.0, 4.75, M['cream'], 0.15)
 rbox(DECK, -2.9, 7.62, 2.0, 2.9, 8.0, 4.75, M['cream'], 0.15); rbox(DECK, -2.9, 7.62, -4.75, 2.9, 8.0, -2.0, M['cream'], 0.15)
@@ -356,9 +373,8 @@ PX, PZ = np.meshgrid(-2.4 + 4.8 * (np.arange(120) + 0.5) / 120, -1.6 + 3.2 * (np
 
 LIDP = empty('lidPivot'); LIDP.location = B(0, 25.0, -4.7)
 LID = empty('lid', LIDP); LID.location = B(0, -25.0, 4.7)   # cancels the pivot offset
-rbox(LID, -5.0, 8.2, -4.65, 5.0, 25.0, 4.65, M['lid'], 0.6)
-rbox(LID, -5.05, 24.8, -4.7, 5.05, 25.2, 4.7, M['gold'], 0.15)
-rbox(LID, -1.6, 25.2, 3.1, 1.6, 25.55, 4.0, M['cream'], 0.15)
+rbox(LID, -5.1, 8.05, -4.7, 5.1, 25.0, 4.7, M['lid'], 1.5)
+rbox(LID, -5.15, 8.0, -4.75, 5.15, 8.35, 4.75, pmat('lidRim', 0x5a1210, rough=0.3), 0.12)
 
 # DMD macro (far away)
 MX = 90.0
@@ -400,15 +416,17 @@ def add_light(kind, loc, energy, color=(1, 1, 1), size=1.0, rot=(0, 0, 0)):
     if kind == 'AREA': L.data.size = size
     if kind == 'SUN': L.data.angle = math.radians(size)
     L.rotation_euler = rot; return L
-KEY = add_light('SUN', B(9, 20, 14), 4.0, (1.0, 0.95, 0.87), 8, (math.radians(40), math.radians(-25), math.radians(30)))
-FILL = add_light('AREA', B(-16, 14, 14), 2500, (0.75, 0.82, 1.0), 14)
+KEY = add_light('SUN', B(9, 20, 14), 2.2, (0.9, 0.93, 1.0), 6, (math.radians(40), math.radians(-25), math.radians(30)))
+FILL = add_light('AREA', B(-16, 14, 14), 1800, (0.55, 0.7, 1.0), 14)
 FILL.rotation_euler = (math.radians(50), math.radians(-40), math.radians(-40))
-RIM = add_light('AREA', B(10, 18, -14), 1800, (0.8, 0.85, 1.0), 10)
+RIM = add_light('AREA', B(10, 18, -14), 3500, (0.35, 0.6, 1.0), 10)
 RIM.rotation_euler = (math.radians(-60), math.radians(30), 0)
 for _L in (KEY, FILL, RIM):
     try: _L.data.shadow_buffer_bias = 0.6
     except Exception: pass
-INNER = add_light('POINT', B(1.5, 5.0, 3.0), 120, (1.0, 0.95, 0.9)); INNER.data.shadow_soft_size = 1.5
+INNER = add_light('POINT', B(0.5, 4.5, 1.5), 650, (0.62, 0.38, 1.0)); INNER.data.shadow_soft_size = 2.5
+RIM2 = add_light('AREA', B(-12, 12, -10), 2500, (0.9, 0.25, 0.3), 10); RIM2.rotation_euler = (math.radians(-55), math.radians(-35), 0)
+VATL = add_light('POINT', B(0, 9.0, 0), 90, (0.75, 0.4, 1.0)); VATL.data.shadow_soft_size = 2.0
 UVL = add_light('POINT', B(0, 8.4, 0), 0, (0.62, 0.42, 1.0)); UVL.data.shadow_soft_size = 1.5
 
 # camera
@@ -470,20 +488,20 @@ def apply(t):
         m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = op
         m.blend_method = 'OPAQUE' if op > 0.98 else 'BLEND'; m.shadow_method = 'OPAQUE' if op > 0.98 else 'NONE'; m.show_transparent_back = False
     for ob in SHELL.children: ob.visible_shadow = op > 0.98
+    shellGlass.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.14 * op
     lid_open = ease(3.7, 4.7, t) * (1 - ease(52.6, 54.0, t)) if t < SEG['loop'][0] else 0.0
     LIDP.rotation_euler = (-lid_open * 1.75, 0, 0)
     CAR.location = B(0, st['plateY'], 0)
     clipz = st['plateY'] - st['printed'] - 0.002
     for k in ('model', 'gum'): M[k].node_tree.nodes['clipZ'].outputs[0].default_value = clipz
     uv = st['expose'] * (0.85 + 0.15 * math.sin(t * 50))
-    UVL.data.energy = uv * 260
+    UVL.data.energy = uv * 420
     M['cone'].node_tree.nodes['mix'].inputs[0].default_value = uv * 0.12
-    M['led'].node_tree.nodes['Emission'].inputs[0].default_value = lin(0xf2eaff if uv > 0.3 else 0x5a4a8a)
-    M['led'].node_tree.nodes['Emission'].inputs[1].default_value = 6.0 if uv > 0.3 else 0.8
+    M['led'].node_tree.nodes['Emission'].inputs[0].default_value = lin(0xf2eaff if uv > 0.3 else 0x7a4ad0)
+    M['led'].node_tree.nodes['Emission'].inputs[1].default_value = 8.0 if uv > 0.3 else 2.0
+
     M['dmdwin'].node_tree.nodes['Emission'].inputs[0].default_value = lin(0xd9c8ff if uv > 0.3 else 0x9a8acc)
-    M['screen'].node_tree.nodes['Emission'].inputs[0].default_value = lin(0xc6a8ff if uv > 0.3 else 0x7ee3f0)
     BLADES.rotation_euler = (0, 0, t * 14)
-    for i, b in enumerate(BULBS): b.data.materials[0] = M['bulb'] if (int(t * 3) + i) % 4 else M['bulb2']
     # FEP film flex
     co = FEP_BASE.copy(); X = co[:, 0]; Y = co[:, 1]
     co[:, 2] = st['fepD'] * np.exp(-(X * X / 6 + Y * Y / 3))
@@ -510,10 +528,7 @@ def apply(t):
     CAMO.data.angle_y = eff
     CAMO.data.shift_y = -k / LOW_H
     wide = t < SEG['title'][1] - 0.3 or t > SEG['loop'][0] + 0.1 or (SEG['real'][0] + 0.3 < t < SEG['loop'][0])
-    WALL.hide_render = not wide
-    for ob in WALL.children: ob.hide_render = not wide
-    wbg.inputs[0].default_value = lin(0x8fa6c8) if wide else lin(0x232745)
-    wbg.inputs[1].default_value = 0.6 if wide else 0.55
+    wbg.inputs[0].default_value = lin(0x1a2546); wbg.inputs[1].default_value = 0.5
     CAMO.data.dof.use_dof = not wide
     CAMO.data.dof.focus_distance = d; CAMO.data.dof.aperture_fstop = 1.4
     return st
