@@ -1,0 +1,21 @@
+{
+  "colors": 48,
+  "hud": {"handle": "@YOUR_CHANNEL"},
+  "music": {"notes": [72, 76, 79, 76, 74, 77, 81, 77], "step": 0.18, "gain": 0.18},
+  "shots": [
+    {"scene": "scenes/demo_clipper.py", "frames": 45, "args": [0.5],
+     "hud": {"speed": "64x SLOWER", "rpm": 112, "gauge": 0.15, "step": 1,
+             "title": "TWO BLADES", "sub": "ONE SLIDES OVER THE OTHER",
+             "callouts": [{"text": "TOP BLADE: SLIDES", "anchor": [180, 330], "label": [40, 430], "at": 0.4}]},
+     "audio": {"snips": 4}},
+    {"scene": "scenes/demo_clipper.py", "frames": 45, "args": [2],
+     "hud": {"speed": "8x SLOWER", "rpm": 900, "gauge": 0.45, "step": 2,
+             "title": "THE PIN GOES ROUND", "sub": "THE BLADE GOES SIDE TO SIDE",
+             "callouts": [{"text": "OFF-CENTER PIN", "anchor": [180, 395], "label": [220, 470], "at": 0.3}]},
+     "audio": {"snips": 30, "hum": 60}},
+    {"scene": "scenes/demo_clipper.py", "frames": 45, "args": [12],
+     "hud": {"speed": "REAL SPEED", "real": true, "rpm": 7200, "gauge": 0.95,
+             "title": "240 SNIPS A SECOND", "sub": "REAL SPEED"},
+     "audio": {"snips": 120, "hum": 120, "tone": 4200}}
+  ]
+}
