@@ -9,6 +9,8 @@
   --y: #ffcd75; --o: #ef7d57; --r: #b13e53; --t: #38b764; --l: #a7f070; --T: #257179; --c: #73eff7; --b: #3b5dc9;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* iPhone: no double-tap zoom, no text selection or long-press menu during play */
+html, body, button { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
 html, body { margin: 0; min-height: 100%; background: var(--n); color: var(--w); overscroll-behavior: none;
   font-family: "Pixelify", "Lalezar", system-ui, sans-serif; -webkit-font-smoothing: none; font-smooth: never; }
 body { background-color: var(--n);
