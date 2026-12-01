@@ -2,6 +2,8 @@
 
 An original 2D pixel-art sword action game for Android (and any browser).
 
+![screenshot](screenshot.png)
+
 ## Play
 - **Android:** download `CrimsonDusk.apk` from the latest *Crimson Dusk* release (built automatically by GitHub Actions) and install it.
 - **Browser:** open `www/index.html`.
