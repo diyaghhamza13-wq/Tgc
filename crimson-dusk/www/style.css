@@ -1,0 +1,69 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0c14; touch-action: none; overscroll-behavior: none; }
+body { font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif; color: #f1e9f0; }
+#wrap { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#bars { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); width: 32vw; max-width: 300px; }
+.bar { height: 12px; background: #1a1424; border: 2px solid #f1e9f0; margin-bottom: 5px; position: relative; box-shadow: 0 2px 0 #000; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(#ff5a72, #c4213b); transition: width .12s; }
+.bar.mp { height: 8px; width: 75%; }
+.bar.mp i { background: linear-gradient(#d88bff, #7b2cd6); }
+.bar.mp.full { animation: glow .5s infinite alternate; }
+@keyframes glow { to { box-shadow: 0 0 10px #c86bff, 0 2px 0 #000; border-color: #e7c4ff; } }
+#topR { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(70px, calc(env(safe-area-inset-right) + 60px)); text-align: right; font-weight: bold; text-shadow: 2px 2px 0 #000; }
+#score { font-size: 22px; letter-spacing: 1px; }
+#wave { font-size: 12px; color: #ff9aa9; letter-spacing: 2px; }
+#combo { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 22%; text-align: right; opacity: 0; transition: opacity .2s; text-shadow: 3px 3px 0 #000; }
+#combo.on { opacity: 1; }
+#combo b { display: block; font-size: 44px; line-height: 1; color: #fff; font-style: italic; }
+#combo span { font-size: 14px; letter-spacing: 3px; color: #ff4d6a; font-weight: bold; }
+#combo.pop b { animation: pop .15s; }
+@keyframes pop { from { transform: scale(1.5); color: #ff4d6a; } }
+#bossbar { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 50%; width: 30vw !important; transform: translateX(-50%); width: 46vw; text-align: center; font-size: 11px; letter-spacing: 3px; font-weight: bold; color: #ff9aa9; text-shadow: 2px 2px 0 #000; }
+#bossbar .bar { margin-top: 3px; height: 8px; }
+#pauseBtn { position: absolute; pointer-events: auto; top: max(8px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: 42px; height: 42px; border-radius: 8px; border: 2px solid #f1e9f0; background: rgba(20,16,30,.6); color: #fff; font-weight: bold; font-size: 16px; }
+
+#banner { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-size: 34px; font-weight: bold; letter-spacing: 6px; color: #fff; text-shadow: 0 0 12px #c4213b, 3px 3px 0 #000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#banner.on { opacity: 1; }
+#banner small { display: block; font-size: 14px; letter-spacing: 3px; color: #ff9aa9; }
+
+/* ---------- touch controls ---------- */
+#controls { position: absolute; inset: 0; pointer-events: none; }
+#dpad { position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; gap: 10px; pointer-events: auto; touch-action: none; }
+.pad { width: 78px; height: 78px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: rgba(20,16,30,.35); display: flex; align-items: center; justify-content: center; font-size: 26px; color: rgba(255,255,255,.75); }
+.pad.on { background: rgba(196,33,59,.55); border-color: #ff9aa9; }
+#btns { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 220px; height: 170px; pointer-events: none; }
+#btns button { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); background: rgba(20,16,30,.4); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+#btns button span { font-size: 22px; }
+#btns button small { font-size: 10px; opacity: .8; margin-top: 2px; }
+#btns button.on { background: rgba(196,33,59,.6); border-color: #ff9aa9; transform: scale(.94); }
+#bAtk { right: 0; bottom: 0; width: 92px; height: 92px; border-color: rgba(255,90,114,.8) !important; }
+#bAtk span { font-size: 34px !important; }
+#btns [data-k=jump] { right: 98px; bottom: 0; width: 68px; height: 68px; }
+#btns [data-k=dash] { right: 20px; bottom: 100px; width: 62px; height: 62px; }
+#bSkill { right: 96px; bottom: 78px; width: 58px; height: 58px; opacity: .45; }
+#bSkill.ready { opacity: 1; border-color: #e7c4ff; background: rgba(123,44,214,.55); animation: glow .5s infinite alternate; }
+
+/* ---------- screens ---------- */
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(ellipse at center, rgba(12,10,20,.35), rgba(12,10,20,.85)); text-align: center; }
+.screen h1 { font-size: 56px; line-height: .95; letter-spacing: 8px; color: #fff; text-shadow: 0 0 18px #c4213b, 4px 4px 0 #5b0f1e; font-style: italic; }
+.screen h2 { font-size: 34px; color: #fff; text-shadow: 0 0 14px #c4213b, 3px 3px 0 #000; }
+.screen .ar { font-size: 20px; color: #ff9aa9; margin-top: -6px; }
+.screen button { min-width: 200px; padding: 10px 20px; font-size: 17px; font-weight: bold; color: #fff; background: rgba(30,22,40,.85); border: 2px solid #f1e9f0; border-radius: 6px; box-shadow: 0 3px 0 #000; font-family: inherit; }
+.screen button.big { background: linear-gradient(#d12a47, #8e1430); border-color: #ffb3c0; font-size: 20px; }
+.screen button:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+.hint { font-size: 11px; opacity: .55; }
+#best, #finalScore { font-size: 15px; color: #ffd0da; }
+
+#rotate { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #0c0c14; font-size: 22px; color: #ff9aa9; z-index: 10; }
+
+@media (max-height: 380px) {
+  .screen h1 { font-size: 40px; }
+  .screen { gap: 8px; }
+  .pad { width: 66px; height: 66px; }
+  #btns { transform: scale(.86); transform-origin: right bottom; }
+}
