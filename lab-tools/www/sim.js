@@ -70,21 +70,23 @@ const Sim = (() => {
 
   // ---------------------------------------------------------------- pixel lab scene
   const TECH = ['...kkkk...', '..kkkkkk..', '..kssssk..', '..skssks..', '..ssssss..', '...srrs...', '.wwwccwww.', 'wwwwccwwww', 'swwwwwwwws', 'swwwwwwwws', '.wwwwwwww.', '..wwwwww..', '..nn..nn..', '..nn..nn..', '..kk..kk..'];
-  // 112 × 72 pixel scene: shelf row (machines 5–8) above, bench row (machines 1–4), technician in front.
+  // 84 × 88 pixel scene, three per row: two wall shelves, then the bench with the technician.
   function sceneURL(owned) {
-    return pixelURL(112, 72, P => {
+    return pixelURL(84, 88, P => {
       P.clear('n');
-      for (let y = 0, r = 0; y < 52; y += 8, r++) { P.rect(0, y, 112, 1, 'd'); for (let x = (r % 2) * 8; x < 112; x += 16) P.rect(x, y, 1, 8, 'd'); }
-      if (owned.length <= 4) { P.box(78, 3, 28, 18, 'c', 'k'); P.rect(91, 4, 1, 16, 'k'); P.rect(79, 11, 26, 1, 'k'); P.rect(80, 5, 4, 2, 'w'); }
-      P.rect(0, 52, 112, 3, 'I'); P.rect(0, 55, 112, 17, 'm'); P.rect(0, 55, 112, 1, 'k');
-      for (let x = 4; x < 112; x += 36) P.rect(x, 58, 2, 14, 'k');
+      for (let y = 0, r = 0; y < 82; y += 8, r++) { P.rect(0, y, 84, 1, 'd'); for (let x = (r % 2) * 8; x < 84; x += 16) P.rect(x, y, 1, 8, 'd'); }
+      P.rect(0, 82, 84, 2, 'I'); P.rect(0, 84, 84, 4, 'm'); P.rect(0, 84, 84, 1, 'k');
       const at = (x, y) => Object.assign(Object.create(P), { ox: x, oy: y });
-      owned.slice(0, 8).forEach((id, k) => {
-        if (k < 4) ICONS[id](at(2 + k * 27, 28));
-        else ICONS[id](at(2 + (k - 4) * 27, 1));
-      });
-      if (owned.length > 4) P.rect(0, 25, 112, 2, 'm');
-      P.sprite(TECH, 4, 56);
+      const list = owned.slice(0, 8);
+      // bench: technician + first two machines; shelves above hold the rest
+      P.sprite(TECH, 8, 67);
+      list.slice(0, 2).forEach((id, k) => ICONS[id](at(29 + k * 27, 58)));
+      const shelf2 = list.slice(2, 5), shelf1 = list.slice(5, 8);
+      shelf2.forEach((id, k) => ICONS[id](at(1 + k * 27, 30)));
+      if (shelf2.length) P.rect(0, 54, 84, 2, 'm');
+      shelf1.forEach((id, k) => ICONS[id](at(1 + k * 27, 2)));
+      if (shelf1.length) P.rect(0, 26, 84, 2, 'm');
+      else { P.box(26, 4, 32, 18, 'c', 'k'); P.rect(41, 5, 1, 16, 'k'); P.rect(27, 12, 30, 1, 'k'); P.rect(28, 6, 5, 2, 'w'); }
     });
   }
   // (icons draw through P.rect, which applies ox/oy, so a prototype copy with an offset moves them)

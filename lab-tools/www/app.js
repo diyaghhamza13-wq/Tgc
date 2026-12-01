@@ -127,7 +127,7 @@
       <canvas class="px stage" id="cv"></canvas>
       <div class="hint">${esc(x.play[lang])}</div>`;
     const cv = $app.querySelector('#cv');
-    const availW = Math.min($app.clientWidth - 32, 520), availH = window.innerHeight - 175;
+    const availW = Math.min($app.clientWidth - 8, 600), availH = window.innerHeight - 160;
     const w = Math.max(200, Math.min(availW, availH * 0.75));
     cv.style.width = Math.round(w) + 'px'; cv.style.height = Math.round(w / 0.75) + 'px';
     game = createGame(GAMES[x.id], cv, score => { stopGame(); onEnd(score); });
