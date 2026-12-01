@@ -57,15 +57,15 @@ function createGame(def, canvas, onEnd) {
     P.ox = G.shakeT > 0 ? Math.round((Math.random() - 0.5) * 4) : 0; P.oy = G.shakeT > 0 ? Math.round((Math.random() - 0.5) * 3) : 0;
     def.draw(P, G);
     for (const p of G.parts) P.rect(p.x, p.y, 2, 2, p.c);
-    for (const f of G.floats) P.otext(f.s, f.x, f.y, f.c, 1, 'center');
+    for (const f of G.floats) { const hw = f.s.length * 4; P.otext(f.s, clamp(f.x, hw + 1, GW - hw - 1), f.y, f.c, 2, 'center'); }
     P.ox = 0; P.oy = 0;
     // HUD
-    P.rect(0, 0, GW, 12, 'k');
+    P.rect(0, 0, GW, 14, 'k');
     const left = clamp(1 - G.t / G.dur);
-    P.rect(3, 3, 90, 6, 'd');
-    P.rect(3, 3, Math.round(90 * left), 6, left > 0.5 ? 't' : left > 0.2 ? 'y' : 'r');
-    P.rect(3, 3, Math.round(90 * left), 1, 'w');
-    P.text(Math.round(G.progress * 100) + '%', GW - 4, 4, 'y', 1, 'right');
+    P.rect(3, 3, 88, 8, 'd');
+    P.rect(3, 3, Math.round(88 * left), 8, left > 0.5 ? 't' : left > 0.2 ? 'y' : 'r');
+    P.rect(3, 3, Math.round(88 * left), 2, 'w');
+    P.text(Math.round(G.progress * 100) + '%', GW - 3, 2, 'y', 2, 'right');
     if (G.state === 'count') {
       const n = 3 - Math.floor(G.stateT / 0.55);
       P.rect(0, 80, GW, 34, 'k'); P.otext(n > 0 ? String(n) : 'GO!', GW / 2, 86, 'y', 4, 'center');
@@ -142,7 +142,7 @@ GAMES.spatula = {
     // speed meter
     P.rect(20, 166, 104, 10, 'k'); P.rect(21, 167, 66, 8, 't'); P.rect(87, 167, 22, 8, 'y'); P.rect(109, 167, 14, 8, 'r');
     const sx = 21 + clamp(G.speed / 18) * 101; P.rect(sx - 1, 162, 3, 18, 'w'); P.rect(sx - 2, 162, 5, 2, 'w');
-    P.text('SPEED', 20, 181, 'i');
+    P.text('SPEED', 20, 180, 'i', 2);
   }
 };
 
@@ -152,13 +152,13 @@ GAMES.vibrator = {
   init(G) { G.bub = []; G.holes = []; G.spawn = 0.5; G.pop = 0; G.miss = 0; },
   down(G, x, y) {
     let best = null, bd = 1e9;
-    for (const b of G.bub) { const d = dist(x, y, b.x, b.y); if (d < b.r + 7 && d < bd) { bd = d; best = b; } }
+    for (const b of G.bub) { const d = dist(x, y, b.x, b.y); if (d < b.r + 8 && d < bd) { bd = d; best = b; } }
     if (best) { best.dead = true; G.pop++; G.burst(best.x, best.y, 'c', 8, 40, 60); G.float('+1', best.x, best.y - 8, 'l'); SFX.pop(); }
   },
   update(G, dt) {
     G.spawn -= dt;
     if (G.spawn <= 0) {
-      G.bub.push({ x: 24 + Math.random() * 96, y: 100 + Math.random() * 40, r: 0, max: 3 + Math.random() * 2, life: 0, ttl: lerp(2.4, 1.3, G.t / G.dur) });
+      G.bub.push({ x: 24 + Math.random() * 96, y: 100 + Math.random() * 40, r: 0, max: 4 + Math.random() * 3, life: 0, ttl: lerp(2.4, 1.3, G.t / G.dur) });
       G.spawn = lerp(0.8, 0.38, G.t / G.dur);
     }
     for (const b of G.bub) {
@@ -290,7 +290,7 @@ GAMES.scanner = {
     // monitor
     P.box(36, 158, 72, 32, 'd', 'k'); P.rect(40, 162, 64, 24, 'k');
     for (let k = 0; k < 8; k++) P.rect(42 + k * 8, 166, 6, 16, G.sec[k] >= 1 ? 'B' : 'n');
-    if (G.vel >= 2.2 && G.ptr.down) P.otext('SLOW', 72, 138, 'o', 1, 'center');
+    if (G.vel >= 2.2 && G.ptr.down) P.otext('SLOW', 72, 134, 'o', 2, 'center');
   }
 };
 
@@ -461,9 +461,9 @@ GAMES.brush = {
     for (let k = 0; k < 3; k++) {
       const x = 14 + k * 40;
       P.box(x, 158, 36, 26, k === G.sel ? 'y' : 'k', 'k'); P.rect(x + 3, 161, 30, 20, this.COLS[k]);
-      P.text(String(k + 1), x + 17, 186, 'w', 1, 'center');
+      P.otext(String(k + 1), x + 18, 166, 'w', 2, 'center');
     }
-    if (G.hint > 0 && Math.floor(G.t * 6) % 2) P.otext('V', 32 + G.stage * 40, 150, 'l', 1, 'center');
+    if (G.hint > 0 && Math.floor(G.t * 6) % 2) P.otext('V', 32 + G.stage * 40, 146, 'l', 2, 'center');
     if (G.ptr.down && G.ptr.y < 150) {
       const x = G.ptr.x, y = G.ptr.y - 14;
       P.line(x + 4, y - 4, x + 36, y - 40, 'k', 4); P.line(x + 4, y - 4, x + 36, y - 40, 'n', 2);
@@ -493,8 +493,8 @@ GAMES.furnace = {
   draw(P, G) {
     labBg(P, 170);
     P.box(20, 116, 92, 54, 'g', 'k', 'w');
-    P.box(54, 126, 50, 14, 'k', 'k'); P.text(Math.round(G.T) + '°C', 100, 130, G.T > 1000 ? 'R' : G.T >= 900 ? 'l' : 'o', 1, 'right');
-    P.rect(28, 129, 6, 6, 't'); P.rect(38, 129, 6, 6, 'y'); P.rect(30, 152, 72, 4, 'G');
+    P.box(44, 124, 64, 16, 'k', 'k'); P.text(Math.round(G.T) + '°C', 105, 127, G.T > 1000 ? 'R' : G.T >= 900 ? 'l' : 'o', 2, 'right');
+    P.rect(26, 129, 6, 6, 't'); P.rect(35, 129, 6, 6, 'y'); P.rect(30, 152, 72, 4, 'G');
     P.box(26, 30, 80, 88, 'g', 'k', 'w'); P.rect(32, 38, 68, 6, 'd');
     P.box(42, 54, 48, 50, 'k', 'k');
     const heat = clamp((G.T - 400) / 600);
@@ -502,9 +502,9 @@ GAMES.furnace = {
     P.rect(43, 55, 46, 48, inner);
     if (heat > 0.5) for (let k = 0; k < 6; k++) P.px(48 + rnd(k + Math.floor(G.t * 8)) * 36, 60 + rnd(k * 3 + Math.floor(G.t * 8)) * 30, 'y');
     const cc = G.T > 1000 ? 'R' : G.fire > 0.5 ? 'w' : G.T >= 900 ? 'Y' : 'I';
-    crownSprite(P, 59, 76, cc, 1, 'k', G.fire > 0.5 ? 'w' : cc);
-    if (G.cracks) { P.line(62, 79, 66, 84, 'k'); P.line(66, 84, 64, 87, 'k'); }
-    P.rect(52, 88, 28, 3, 'G');
+    crownSprite(P, 52, 64, cc, 2, 'k', G.fire > 0.5 ? 'w' : cc);
+    if (G.cracks) { P.line(58, 70, 64, 80, 'k', 2); P.line(64, 80, 60, 86, 'k', 2); }
+    P.rect(48, 90, 36, 3, 'G');
     // thermometer
     P.box(118, 20, 14, 152, 'w', 'k'); const ty = T => 168 - ((T - 300) / 800) * 144;
     P.rect(121, ty(1000), 8, ty(300) - ty(1000), 'g'); P.rect(121, ty(1100), 8, ty(1000) - ty(1100), (Math.floor(G.t * 4) % 2) ? 'R' : 'r');
@@ -567,7 +567,7 @@ GAMES.micromotor = {
       if (t === 1) { const nb = (dx, dy) => { const xx = x + dx, yy = y + dy; return xx < 0 || yy < 0 || xx >= G.bw || yy >= G.bh ? 0 : G.typ[yy * G.bw + xx]; }; if (!nb(1, 0) || !nb(-1, 0) || !nb(0, 1) || !nb(0, -1)) c = 'G'; }
       P.px(G.bx + x, G.by + y, c);
     }
-    P.box(6, 158, 44, 26, 'd', 'k', 'G'); P.rect(10, 162, 36, 9, 'k'); P.text(G.ptr.down ? '35000' : '0', 44, 164, 'c', 1, 'right');
+    P.box(4, 156, 52, 30, 'd', 'k', 'G'); P.rect(7, 160, 46, 14, 'k'); P.text(G.ptr.down ? '35000' : '0', 51, 162, 'c', 2, 'right');
     if (G.ptr.down) {
       const x = G.ptr.x, y = G.ptr.y - 14;
       P.ring(x, y, 5, 'y');
@@ -583,7 +583,7 @@ GAMES.articulator = {
   init(G) { G.round = 0; G.fixed = 0; G.total = 0; G.phase = 'opening'; G.pt = 0; G.open = 0; G.spots = []; },
   down(G, x, y) {
     if (G.phase !== 'wait') return;
-    for (const s of G.spots) if (!s.done && dist(x, y, s.x, s.y) < 9) {
+    for (const s of G.spots) if (!s.done && dist(x, y, s.x, s.y) < 10) {
       s.hp--; G.burst(s.x, s.y, 'i', 4, 30); SFX.pop();
       if (s.hp <= 0) { s.done = true; G.fixed++; G.float('+1', s.x, s.y - 8, 'l'); }
       return;
@@ -620,7 +620,7 @@ GAMES.articulator = {
     P.box(118, 54, 8, 86, 'g', 'k', 'w');
     const lift = Math.round(G.open * 34);
     plasterPx(P, 28, 126, 84, 'w', 'i');
-    for (const s of G.spots) if (!s.done) { P.rect(s.x - 3, s.y, 7, 3, s.hp > 1 ? 'r' : 'R'); if (G.phase === 'wait' && Math.floor(G.t * 8) % 2) P.ring(s.x, s.y + 1, 6, 'R'); }
+    for (const s of G.spots) if (!s.done) { P.rect(s.x - 4, s.y - 1, 9, 5, s.hp > 1 ? 'r' : 'R'); P.rect(s.x - 3, s.y - 1, 7, 1, 'R'); if (G.phase === 'wait' && Math.floor(G.t * 8) % 2) P.ring(s.x, s.y + 1, 8, 'R'); }
     const uy = 111 - lift;
     P.line(122, 58, 22, uy - 16, 'k', 6); P.line(122, 58, 22, uy - 16, 'g', 4);
     P.box(20, uy - 16, 6, 6, 'G', 'k');
@@ -665,8 +665,8 @@ GAMES.polisher = {
     const ns = Math.floor(sh * 5);
     for (let k = 0; k < ns; k++) if ((Math.floor(G.t * 5) + k) % 3 === 0) { const x = G.cx - 10 + rnd(k) * 20, y = G.cy - 8 + rnd(k + 4) * 14; P.rect(x, y - 2, 1, 5, 'w'); P.rect(x - 2, y, 5, 1, 'w'); }
     P.rect(4, 94, 8, 76, 'k'); P.rect(5, 95 + Math.round(74 * (1 - G.heat)), 6, Math.round(74 * G.heat), G.heat > 0.7 ? 'R' : 'o');
-    P.text('HOT', 4, 172, 'o');
-    if (!G.ptr.down && G.t < 3) P.otext('DRAG UP', 72, 120, 'y', 1, 'center');
+    P.text('HOT', 2, 174, 'o', 2);
+    if (!G.ptr.down && G.t < 3) P.otext('DRAG UP', 72, 118, 'y', 2, 'center');
   }
 };
 

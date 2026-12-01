@@ -70,21 +70,21 @@ const Sim = (() => {
 
   // ---------------------------------------------------------------- pixel lab scene
   const TECH = ['...kkkk...', '..kkkkkk..', '..kssssk..', '..skssks..', '..ssssss..', '...srrs...', '.wwwccwww.', 'wwwwccwwww', 'swwwwwwwws', 'swwwwwwwws', '.wwwwwwww.', '..wwwwww..', '..nn..nn..', '..nn..nn..', '..kk..kk..'];
+  // 112 × 72 pixel scene: shelf row (machines 5–8) above, bench row (machines 1–4), technician in front.
   function sceneURL(owned) {
-    return pixelURL(160, 64, P => {
+    return pixelURL(112, 72, P => {
       P.clear('n');
-      for (let y = 0, r = 0; y < 44; y += 8, r++) { P.rect(0, y, 160, 1, 'd'); for (let x = (r % 2) * 8; x < 160; x += 16) P.rect(x, y, 1, 8, 'd'); }
-      P.box(6, 4, 26, 18, 'c', 'k'); P.rect(18, 5, 1, 16, 'k'); P.rect(7, 12, 24, 1, 'k'); P.rect(8, 6, 4, 2, 'w');
-      P.rect(0, 44, 160, 3, 'I'); P.rect(0, 47, 160, 17, 'm'); P.rect(0, 47, 160, 1, 'k');
-      for (let x = 6; x < 160; x += 40) P.rect(x, 50, 2, 14, 'k');
-      P.sprite(TECH, 36, 29);
-      // up to 4 machines on the bench, the rest on a wall shelf
+      for (let y = 0, r = 0; y < 52; y += 8, r++) { P.rect(0, y, 112, 1, 'd'); for (let x = (r % 2) * 8; x < 112; x += 16) P.rect(x, y, 1, 8, 'd'); }
+      if (owned.length <= 4) { P.box(78, 3, 28, 18, 'c', 'k'); P.rect(91, 4, 1, 16, 'k'); P.rect(79, 11, 26, 1, 'k'); P.rect(80, 5, 4, 2, 'w'); }
+      P.rect(0, 52, 112, 3, 'I'); P.rect(0, 55, 112, 17, 'm'); P.rect(0, 55, 112, 1, 'k');
+      for (let x = 4; x < 112; x += 36) P.rect(x, 58, 2, 14, 'k');
       const at = (x, y) => Object.assign(Object.create(P), { ox: x, oy: y });
       owned.slice(0, 8).forEach((id, k) => {
-        if (k < 4) ICONS[id](at(50 + k * 27, 20));
-        else ICONS[id](at(50 + (k - 4) * 27, -2));
+        if (k < 4) ICONS[id](at(2 + k * 27, 28));
+        else ICONS[id](at(2 + (k - 4) * 27, 1));
       });
-      if (owned.length > 4) P.rect(48, 22, 112, 2, 'm');
+      if (owned.length > 4) P.rect(0, 25, 112, 2, 'm');
+      P.sprite(TECH, 4, 56);
     });
   }
   // (icons draw through P.rect, which applies ox/oy, so a prototype copy with an offset moves them)
