@@ -23,7 +23,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'Laboratory: name, code, contact details, address and logo.',
         'Employees: full name, employee code, department, role, specialty, optional phone, email and profile photo, last login time. PINs are never stored in readable form: only a one-way bcrypt hash is kept.',
         'Doctors / clients: name, clinic and contact details entered by the laboratory.',
-        'Cases: patient name and optional reference, prescription details (teeth, restorations, materials, implant information, shade, notes), production history, quality-control results, delivery records and attached files (scans, images, videos, PDF prescriptions and other documents).',
+        'Cases (production work orders): case number, optional clinic order reference, technical work details (teeth, restorations, materials, implant components, shade, notes), production history, quality-control results, delivery records and 3D production files (STL, PLY, OBJ, 3MF, 3Shape DCM). The app does not ask for patient names and does not accept patient photos, videos, X-rays/DICOM or scanned prescriptions.',
+        'Older records: cases created before 10 December 2026 may still be linked to a patient name and to older files entered at that time. These are kept unchanged for the laboratory, but patient names can no longer be seen or changed in the app.',
         'Technical data: security and audit logs of actions performed in the app (who did what and when).',
       ] },
       { h: '3. Why we use it', p: [
@@ -35,8 +36,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'Each laboratory\'s data is isolated: employees of one laboratory can never access another laboratory\'s data. Inside a laboratory, access depends on each employee\'s role and permissions. Case files are private and can only be opened by authorised employees through temporary links. Laboratory logos and profile photos are stored in a public folder: anyone who has their exact web address can open them.',
         'All connections are encrypted (HTTPS).',
       ] },
-      { h: '5. Health data', p: [
-        'Patient names and prescription details can be health-related data. Laboratories must only enter the data they need for the work, and must have a lawful basis to process it under the laws that apply to them (for example the GDPR in Europe or law 09-08 in Morocco).',
+      { h: '5. No patient health data', p: [
+        'The app is a production tool for dental laboratories. It does not collect patient identities or health records, and it provides no diagnosis, treatment or patient monitoring. Free-text fields (notes, order references) must not contain patient names or health information.',
       ] },
       { h: '6. How long data is kept', p: [
         'Data is kept as long as the laboratory uses the service. An employee can delete their own account at any time (Profile → Delete my account). A laboratory administrator can delete the whole laboratory and all its data, including files and accounts (Lab profile → Delete this laboratory). Deletion is permanent. You can also request deletion without the app: https://dental-lab-manager.netlify.app/delete-account',
@@ -61,7 +62,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'المختبر: الاسم، الكود، معلومات الاتصال، العنوان والشعار.',
         'العمال: الاسم الكامل، كود العامل، القسم، الدور، التخصص، والهاتف والبريد والصورة اختياريًا، ووقت آخر دخول. الرموز السرية (PIN) لا تُخزّن أبدًا بشكل مقروء، بل تُحفظ مشفّرة تشفيرًا لا يمكن عكسه (bcrypt).',
         'الأطباء / العملاء: الاسم، العيادة ومعلومات الاتصال التي يُدخلها المختبر.',
-        'الطلبات: اسم المريض ومرجع اختياري، وتفاصيل الوصفة (الأسنان، التعويضات، المواد، معلومات الزرعات، اللون، الملاحظات)، وسجل الإنتاج، ونتائج مراقبة الجودة، وسجلات التسليم، والملفات المرفقة (ملفات المسح، الصور، الفيديوهات، وصفات PDF ووثائق أخرى).',
+        'الطلبات (أوامر الإنتاج): رقم الطلب، ومرجع اختياري من العيادة، والتفاصيل التقنية للعمل (الأسنان، التعويضات، المواد، مكونات الزرعات، اللون، الملاحظات)، وسجل الإنتاج، ونتائج مراقبة الجودة، وسجلات التسليم، وملفات الإنتاج ثلاثية الأبعاد (STL وPLY وOBJ و3MF و3Shape DCM). لا يطلب التطبيق أسماء المرضى ولا يقبل صورهم أو الفيديوهات أو الأشعة/DICOM أو الوصفات الممسوحة.',
+        'السجلات القديمة: الطلبات التي أُنشئت قبل 10 دجنبر 2026 قد تبقى مرتبطة باسم مريض وبملفات قديمة أُدخلت آنذاك. تُحفظ كما هي للمختبر، لكن لم يعد بالإمكان رؤية أسماء المرضى أو تعديلها في التطبيق.',
         'بيانات تقنية: سجلات الأمان والتدقيق للعمليات داخل التطبيق (من فعل ماذا ومتى).',
       ] },
       { h: '٣. لماذا نستعملها', p: [
@@ -73,8 +75,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'بيانات كل مختبر معزولة تمامًا: لا يستطيع عمال مختبر الوصول إلى بيانات مختبر آخر أبدًا. وداخل المختبر، يتحدد الوصول حسب دور وصلاحيات كل عامل. ملفات الطلبات خاصة ولا يفتحها إلا العمال المخوّلون عبر روابط مؤقتة. أما شعارات المختبرات وصور الملفات الشخصية فتُخزَّن في مجلد عام: يمكن لأي شخص يعرف عنوانها الدقيق على الإنترنت فتحها.',
         'كل الاتصالات مشفّرة (HTTPS).',
       ] },
-      { h: '٥. البيانات الصحية', p: [
-        'أسماء المرضى وتفاصيل الوصفات قد تُعتبر بيانات صحية. على المختبرات إدخال ما تحتاجه للعمل فقط، وأن يكون لها أساس قانوني لمعالجتها وفق القوانين المطبّقة عليها (مثل القانون 09-08 في المغرب أو اللائحة الأوروبية GDPR).',
+      { h: '٥. لا بيانات صحية للمرضى', p: [
+        'التطبيق أداة إنتاج لمختبرات الأسنان. لا يجمع هويات المرضى ولا سجلاتهم الصحية، ولا يقدّم أي تشخيص أو علاج أو متابعة للمرضى. يجب ألا تحتوي الحقول النصية (الملاحظات، مراجع الطلبات) على أسماء المرضى أو معلومات صحية.',
       ] },
       { h: '٦. مدة الاحتفاظ', p: [
         'تُحفظ البيانات ما دام المختبر يستعمل الخدمة. يستطيع العامل حذف حسابه في أي وقت (ملفي الشخصي ← حذف حسابي). ويستطيع مدير المختبر حذف المختبر بالكامل مع كل بياناته وملفاته وحساباته (ملف المختبر ← حذف هذا المختبر). الحذف نهائي. ويمكنك أيضًا طلب الحذف دون التطبيق: https://dental-lab-manager.netlify.app/delete-account',
@@ -99,7 +101,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'Laboratoire : nom, code, coordonnées, adresse et logo.',
         "Employés : nom complet, code employé, service, rôle, spécialité, téléphone, e-mail et photo facultatifs, date de dernière connexion. Les codes PIN ne sont jamais stockés en clair : seul un hachage bcrypt irréversible est conservé.",
         'Médecins / clients : nom, cabinet et coordonnées saisis par le laboratoire.',
-        'Cas : nom du patient et référence facultative, détails de la prescription (dents, restaurations, matériaux, informations implantaires, teinte, notes), historique de production, résultats du contrôle qualité, livraisons et fichiers joints (scans, images, vidéos, prescriptions PDF et autres documents).',
+        "Cas (fiches de production) : numéro du cas, référence de commande facultative du cabinet, détails techniques du travail (dents, restaurations, matériaux, composants implantaires, teinte, notes), historique de production, résultats du contrôle qualité, livraisons et fichiers 3D de production (STL, PLY, OBJ, 3MF, 3Shape DCM). L'application ne demande pas le nom des patients et n'accepte ni photos ou vidéos de patients, ni radiographies/DICOM, ni prescriptions scannées.",
+        "Anciens dossiers : les cas créés avant le 10 décembre 2026 peuvent rester liés à un nom de patient et à d'anciens fichiers saisis à l'époque. Ils sont conservés tels quels pour le laboratoire, mais les noms des patients ne sont plus visibles ni modifiables dans l'application.",
         "Données techniques : journaux de sécurité et d'audit des actions effectuées dans l'application.",
       ] },
       { h: '3. Finalités', p: [
@@ -111,8 +114,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         "Les données de chaque laboratoire sont isolées : les employés d'un laboratoire ne peuvent jamais accéder aux données d'un autre. Au sein d'un laboratoire, l'accès dépend du rôle et des autorisations de chacun. Les fichiers des cas sont privés et ne s'ouvrent que par des liens temporaires pour les employés autorisés. Les logos des laboratoires et les photos de profil sont stockés dans un dossier public : toute personne qui connaît leur adresse web exacte peut les ouvrir.",
         'Toutes les connexions sont chiffrées (HTTPS).',
       ] },
-      { h: '5. Données de santé', p: [
-        "Les noms des patients et les prescriptions peuvent constituer des données de santé. Les laboratoires ne doivent saisir que les données nécessaires et disposer d'une base légale pour les traiter selon la loi applicable (RGPD en Europe, loi 09-08 au Maroc).",
+      { h: '5. Aucune donnée de santé des patients', p: [
+        "L'application est un outil de production pour laboratoires dentaires. Elle ne collecte ni l'identité des patients ni de dossiers médicaux, et ne fournit aucun diagnostic, traitement ou suivi de patients. Les champs de texte libre (notes, références de commande) ne doivent pas contenir de noms de patients ni d'informations de santé.",
       ] },
       { h: '6. Durée de conservation', p: [
         "Les données sont conservées tant que le laboratoire utilise le service. Un employé peut supprimer son compte à tout moment (Mon profil → Supprimer mon compte). L'administrateur peut supprimer tout le laboratoire avec l'ensemble de ses données, fichiers et comptes (Profil du laboratoire → Supprimer ce laboratoire). La suppression est définitive. Vous pouvez aussi demander la suppression sans l'application : https://dental-lab-manager.netlify.app/delete-account",
