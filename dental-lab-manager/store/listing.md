@@ -27,9 +27,9 @@
 
 Dental Lab Manager connects everyone in your dental laboratory around one shared, secure system.
 
-Register each case once, with a complete digital prescription, and follow it from reception to delivery. Every technician sees the cases and tasks of their department, and moves the case to the next stage when their work is done.
+Register each case once, with a complete digital work order, and follow it from reception to delivery. Every technician sees the cases and tasks of their department, and moves the case to the next stage when their work is done.
 
-DIGITAL PRESCRIPTION
+DIGITAL WORK ORDER
 • Interactive FDI dental chart: single teeth, bridges, missing teeth and implant positions
 • 14 restoration types: crowns, veneers, inlays, onlays, bridges, telescopic, hybrid, bars, partials, custom abutments, surgical guides…
 • Materials: zirconia, E.max, PMMA, CoCr, titanium… with shade, translucency, block and lot numbers
@@ -68,9 +68,9 @@ Available in Arabic, French and English.
 
 Dental Lab Manager يربط كل العاملين في مختبر الأسنان بنظام واحد مشترك وآمن.
 
-سجّل كل طلب مرة واحدة بوصفة رقمية كاملة، وتابعه من الاستلام إلى التسليم. كل تقني يرى طلبات ومهام قسمه، ويحوّل الطلب إلى المرحلة التالية عندما ينهي عمله.
+سجّل كل طلب مرة واحدة بأمر عمل رقمي كامل، وتابعه من الاستلام إلى التسليم. كل تقني يرى طلبات ومهام قسمه، ويحوّل الطلب إلى المرحلة التالية عندما ينهي عمله.
 
-الوصفة الرقمية
+أمر العمل الرقمي
 • مخطط أسنان FDI تفاعلي: أسنان مفردة، جسور، أسنان مفقودة ومواضع الزرعات
 • 14 نوعًا من التعويضات: تيجان، قشور، Inlay وOnlay، جسور، تلسكوبي، هجين، قضبان، أطقم جزئية، دعامات مخصصة، أدلة جراحية…
 • المواد: زركونيا، E.max، PMMA، كوبالت كروم، تيتانيوم… مع اللون والشفافية ومرجع البلوك ورقم الدفعة
@@ -109,9 +109,9 @@ Dental Lab Manager يربط كل العاملين في مختبر الأسنان
 
 Dental Lab Manager réunit toute l'équipe de votre laboratoire de prothèse dentaire autour d'un système unique et sécurisé.
 
-Enregistrez chaque cas une seule fois, avec une prescription numérique complète, et suivez-le de la réception à la livraison. Chaque technicien voit les cas et les tâches de son service, et transfère le cas à l'étape suivante une fois son travail terminé.
+Enregistrez chaque cas une seule fois, avec une fiche de travail numérique complète, et suivez-le de la réception à la livraison. Chaque technicien voit les cas et les tâches de son service, et transfère le cas à l'étape suivante une fois son travail terminé.
 
-PRESCRIPTION NUMÉRIQUE
+FICHE DE TRAVAIL NUMÉRIQUE
 • Schéma dentaire FDI interactif : dents unitaires, bridges, dents absentes et positions implantaires
 • 14 types de restaurations : couronnes, facettes, inlays, onlays, bridges, télescopiques, hybrides, barres, partiels, piliers personnalisés, guides chirurgicaux…
 • Matériaux : zircone, E.max, PMMA, CoCr, titane… avec teinte, translucidité, référence du bloc et numéro de lot
