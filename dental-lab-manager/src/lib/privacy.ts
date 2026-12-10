@@ -4,7 +4,7 @@ import type { Lang } from './i18n';
  * Privacy policy shown at /privacy (linked from the stores).
  * Describes what the app actually does; keep it in sync with the code.
  */
-export const PRIVACY_UPDATED = '2026-11-07';
+export const PRIVACY_UPDATED = '2026-12-10';
 export const PRIVACY_CONTACT = 'diyaghhamza13@gmail.com';
 
 type Section = { h: string; p: string[] };
@@ -32,7 +32,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
       ] },
       { h: '4. Where data is stored and who can see it', p: [
         'Data is stored with Supabase (database, authentication and file storage) in the EU-West-2 (London) region, and the web version is served by Netlify.',
-        'Each laboratory\'s data is isolated: employees of one laboratory can never access another laboratory\'s data. Inside a laboratory, access depends on each employee\'s role and permissions. Files are private and can only be opened by authorised employees through temporary links.',
+        'Each laboratory\'s data is isolated: employees of one laboratory can never access another laboratory\'s data. Inside a laboratory, access depends on each employee\'s role and permissions. Case files are private and can only be opened by authorised employees through temporary links. Laboratory logos and profile photos are stored in a public folder: anyone who has their exact web address can open them.',
         'All connections are encrypted (HTTPS).',
       ] },
       { h: '5. Health data', p: [
@@ -70,7 +70,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
       ] },
       { h: '٤. أين تُخزَّن البيانات ومن يراها', p: [
         'تُخزَّن البيانات لدى Supabase (قاعدة البيانات، تسجيل الدخول وتخزين الملفات) في منطقة EU-West-2 (لندن)، ونسخة الويب مستضافة على Netlify.',
-        'بيانات كل مختبر معزولة تمامًا: لا يستطيع عمال مختبر الوصول إلى بيانات مختبر آخر أبدًا. وداخل المختبر، يتحدد الوصول حسب دور وصلاحيات كل عامل. الملفات خاصة ولا يفتحها إلا العمال المخوّلون عبر روابط مؤقتة.',
+        'بيانات كل مختبر معزولة تمامًا: لا يستطيع عمال مختبر الوصول إلى بيانات مختبر آخر أبدًا. وداخل المختبر، يتحدد الوصول حسب دور وصلاحيات كل عامل. ملفات الطلبات خاصة ولا يفتحها إلا العمال المخوّلون عبر روابط مؤقتة. أما شعارات المختبرات وصور الملفات الشخصية فتُخزَّن في مجلد عام: يمكن لأي شخص يعرف عنوانها الدقيق على الإنترنت فتحها.',
         'كل الاتصالات مشفّرة (HTTPS).',
       ] },
       { h: '٥. البيانات الصحية', p: [
@@ -108,7 +108,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
       ] },
       { h: '4. Hébergement et accès', p: [
         "Les données sont hébergées chez Supabase (base de données, authentification, stockage de fichiers) dans la région EU-West-2 (Londres) ; la version web est servie par Netlify.",
-        "Les données de chaque laboratoire sont isolées : les employés d'un laboratoire ne peuvent jamais accéder aux données d'un autre. Au sein d'un laboratoire, l'accès dépend du rôle et des autorisations de chacun. Les fichiers sont privés et ne s'ouvrent que par des liens temporaires pour les employés autorisés.",
+        "Les données de chaque laboratoire sont isolées : les employés d'un laboratoire ne peuvent jamais accéder aux données d'un autre. Au sein d'un laboratoire, l'accès dépend du rôle et des autorisations de chacun. Les fichiers des cas sont privés et ne s'ouvrent que par des liens temporaires pour les employés autorisés. Les logos des laboratoires et les photos de profil sont stockés dans un dossier public : toute personne qui connaît leur adresse web exacte peut les ouvrir.",
         'Toutes les connexions sont chiffrées (HTTPS).',
       ] },
       { h: '5. Données de santé', p: [
