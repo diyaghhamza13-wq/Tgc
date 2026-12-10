@@ -23,7 +23,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'Laboratory: name, code, contact details, address and logo.',
         'Employees: full name, employee code, department, role, specialty, optional phone, email and profile photo, last login time. PINs are never stored in readable form: only a one-way bcrypt hash is kept.',
         'Doctors / clients: name, clinic and contact details entered by the laboratory.',
-        'Cases: patient name and optional reference, prescription details (teeth, restorations, materials, implant information, shade, notes), production history, quality-control results, delivery records and attached files (scans, images, PDF prescriptions).',
+        'Cases: patient name and optional reference, prescription details (teeth, restorations, materials, implant information, shade, notes), production history, quality-control results, delivery records and attached files (scans, images, videos, PDF prescriptions and other documents).',
         'Technical data: security and audit logs of actions performed in the app (who did what and when).',
       ] },
       { h: '3. Why we use it', p: [
@@ -39,7 +39,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'Patient names and prescription details can be health-related data. Laboratories must only enter the data they need for the work, and must have a lawful basis to process it under the laws that apply to them (for example the GDPR in Europe or law 09-08 in Morocco).',
       ] },
       { h: '6. How long data is kept', p: [
-        'Data is kept as long as the laboratory uses the service. An employee can delete their own account at any time (Profile → Delete my account). A laboratory administrator can delete the whole laboratory and all its data, including files and accounts (Lab profile → Delete this laboratory). Deletion is permanent.',
+        'Data is kept as long as the laboratory uses the service. An employee can delete their own account at any time (Profile → Delete my account). A laboratory administrator can delete the whole laboratory and all its data, including files and accounts (Lab profile → Delete this laboratory). Deletion is permanent. You can also request deletion without the app: https://dental-lab-manager.netlify.app/delete-account',
       ] },
       { h: '7. Your rights', p: [
         'You can ask to access, correct or delete your personal data. Employees can do this through their laboratory administrator or directly in the app; patients and doctors should contact the laboratory that holds their data. You can also write to ' + PRIVACY_CONTACT + '.',
@@ -61,7 +61,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'المختبر: الاسم، الكود، معلومات الاتصال، العنوان والشعار.',
         'العمال: الاسم الكامل، كود العامل، القسم، الدور، التخصص، والهاتف والبريد والصورة اختياريًا، ووقت آخر دخول. الرموز السرية (PIN) لا تُخزّن أبدًا بشكل مقروء، بل تُحفظ مشفّرة تشفيرًا لا يمكن عكسه (bcrypt).',
         'الأطباء / العملاء: الاسم، العيادة ومعلومات الاتصال التي يُدخلها المختبر.',
-        'الطلبات: اسم المريض ومرجع اختياري، وتفاصيل الوصفة (الأسنان، التعويضات، المواد، معلومات الزرعات، اللون، الملاحظات)، وسجل الإنتاج، ونتائج مراقبة الجودة، وسجلات التسليم، والملفات المرفقة (ملفات المسح، الصور، وصفات PDF).',
+        'الطلبات: اسم المريض ومرجع اختياري، وتفاصيل الوصفة (الأسنان، التعويضات، المواد، معلومات الزرعات، اللون، الملاحظات)، وسجل الإنتاج، ونتائج مراقبة الجودة، وسجلات التسليم، والملفات المرفقة (ملفات المسح، الصور، الفيديوهات، وصفات PDF ووثائق أخرى).',
         'بيانات تقنية: سجلات الأمان والتدقيق للعمليات داخل التطبيق (من فعل ماذا ومتى).',
       ] },
       { h: '٣. لماذا نستعملها', p: [
@@ -77,7 +77,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'أسماء المرضى وتفاصيل الوصفات قد تُعتبر بيانات صحية. على المختبرات إدخال ما تحتاجه للعمل فقط، وأن يكون لها أساس قانوني لمعالجتها وفق القوانين المطبّقة عليها (مثل القانون 09-08 في المغرب أو اللائحة الأوروبية GDPR).',
       ] },
       { h: '٦. مدة الاحتفاظ', p: [
-        'تُحفظ البيانات ما دام المختبر يستعمل الخدمة. يستطيع العامل حذف حسابه في أي وقت (ملفي الشخصي ← حذف حسابي). ويستطيع مدير المختبر حذف المختبر بالكامل مع كل بياناته وملفاته وحساباته (ملف المختبر ← حذف هذا المختبر). الحذف نهائي.',
+        'تُحفظ البيانات ما دام المختبر يستعمل الخدمة. يستطيع العامل حذف حسابه في أي وقت (ملفي الشخصي ← حذف حسابي). ويستطيع مدير المختبر حذف المختبر بالكامل مع كل بياناته وملفاته وحساباته (ملف المختبر ← حذف هذا المختبر). الحذف نهائي. ويمكنك أيضًا طلب الحذف دون التطبيق: https://dental-lab-manager.netlify.app/delete-account',
       ] },
       { h: '٧. حقوقك', p: [
         'يمكنك طلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها. يستطيع العمال فعل ذلك عبر مدير المختبر أو مباشرة من التطبيق، أما المرضى والأطباء فيتواصلون مع المختبر الذي يحتفظ ببياناتهم. ويمكنك أيضًا المراسلة على ' + PRIVACY_CONTACT + '.',
@@ -99,7 +99,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         'Laboratoire : nom, code, coordonnées, adresse et logo.',
         "Employés : nom complet, code employé, service, rôle, spécialité, téléphone, e-mail et photo facultatifs, date de dernière connexion. Les codes PIN ne sont jamais stockés en clair : seul un hachage bcrypt irréversible est conservé.",
         'Médecins / clients : nom, cabinet et coordonnées saisis par le laboratoire.',
-        'Cas : nom du patient et référence facultative, détails de la prescription (dents, restaurations, matériaux, informations implantaires, teinte, notes), historique de production, résultats du contrôle qualité, livraisons et fichiers joints (scans, images, prescriptions PDF).',
+        'Cas : nom du patient et référence facultative, détails de la prescription (dents, restaurations, matériaux, informations implantaires, teinte, notes), historique de production, résultats du contrôle qualité, livraisons et fichiers joints (scans, images, vidéos, prescriptions PDF et autres documents).',
         "Données techniques : journaux de sécurité et d'audit des actions effectuées dans l'application.",
       ] },
       { h: '3. Finalités', p: [
@@ -115,7 +115,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; intro: stri
         "Les noms des patients et les prescriptions peuvent constituer des données de santé. Les laboratoires ne doivent saisir que les données nécessaires et disposer d'une base légale pour les traiter selon la loi applicable (RGPD en Europe, loi 09-08 au Maroc).",
       ] },
       { h: '6. Durée de conservation', p: [
-        "Les données sont conservées tant que le laboratoire utilise le service. Un employé peut supprimer son compte à tout moment (Mon profil → Supprimer mon compte). L'administrateur peut supprimer tout le laboratoire avec l'ensemble de ses données, fichiers et comptes (Profil du laboratoire → Supprimer ce laboratoire). La suppression est définitive.",
+        "Les données sont conservées tant que le laboratoire utilise le service. Un employé peut supprimer son compte à tout moment (Mon profil → Supprimer mon compte). L'administrateur peut supprimer tout le laboratoire avec l'ensemble de ses données, fichiers et comptes (Profil du laboratoire → Supprimer ce laboratoire). La suppression est définitive. Vous pouvez aussi demander la suppression sans l'application : https://dental-lab-manager.netlify.app/delete-account",
       ] },
       { h: '7. Vos droits', p: [
         "Vous pouvez demander l'accès, la rectification ou la suppression de vos données. Les employés passent par leur administrateur ou directement par l'application ; les patients et médecins s'adressent au laboratoire concerné. Vous pouvez aussi écrire à " + PRIVACY_CONTACT + '.',
