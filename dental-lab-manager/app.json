@@ -61,10 +61,14 @@
     "scheme": "dentallabmanager",
     "backgroundColor": "#050B15",
     "extra": {
-      "supportsRTL": true
+      "supportsRTL": true,
+      "eas": {
+        "projectId": "d6cad645-ce50-474f-b28b-82b127d69c22"
+      }
     },
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "owner": "winterzerolim"
   }
 }
