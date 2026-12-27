@@ -13,9 +13,14 @@ automatically; there is nothing to reinstall.
     npm install
     npx electron-builder --win portable zip --x64
 
-Output in `dist/`: `DentalLabManager-<version>-portable.exe` (one file, no installation)
-and a zip of the unpacked app. The NSIS installer target (`npm run dist:win`) needs a
-working Wine on Linux, or a Windows machine.
+Installer (recommended): `npm run dist:setup` builds the app, then compiles
+`installer/installer.nsi` with the native `makensis` (Linux: `apt-get install nsis`; no
+Wine needed). Output: `dist/DentalLabManager-Setup-<version>.exe`. It installs per user in
+`%LOCALAPPDATA%\Programs\Dental Lab Manager` (no administrator rights), adds Desktop and
+Start-menu shortcuts and an entry in Windows "Apps" for uninstalling.
+
+Portable: `npx electron-builder --win portable --x64` gives a single exe that runs without
+installation.
 
 The executable is not code-signed, so Windows SmartScreen shows "Windows protected your
 PC" on first launch (More info → Run anyway). Signing needs a code-signing certificate.
