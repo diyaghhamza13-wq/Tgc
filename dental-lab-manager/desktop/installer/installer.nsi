@@ -12,7 +12,6 @@ SetCompressor /SOLID lzma
 Name "${APPNAME}"
 OutFile "${OUT}"
 InstallDir "$LOCALAPPDATA\Programs\${APPNAME}"
-InstallDirRegKey HKCU "${UNINSTKEY}" "InstallLocation"
 RequestExecutionLevel user
 BrandingText "${APPNAME} ${VERSION}"
 
@@ -30,7 +29,6 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 ${PUBLISHER}"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -40,11 +38,21 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 ${PUBLISHER}"
 !insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_LANGUAGE "Arabic"
 
+; The folder is fixed on purpose: the uninstaller removes it completely, so it must
+; never be a folder that also holds the user's own files.
+!macro CloseApp
+  nsExec::Exec 'taskkill /F /IM "${EXE}"'
+  Pop $0
+  Sleep 800
+!macroend
+
 Function .onInit
+  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\${APPNAME}"
   !insertmacro MUI_LANGDLL_DISPLAY
 FunctionEnd
 
 Section "Install"
+  !insertmacro CloseApp
   SetOutPath "$INSTDIR"
   File /r "${SRC}\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -65,6 +73,10 @@ Section "Install"
 SectionEnd
 
 Section "Uninstall"
+  StrCmp $INSTDIR "$LOCALAPPDATA\Programs\${APPNAME}" +3
+    MessageBox MB_ICONSTOP "Unexpected folder: $INSTDIR" /SD IDOK
+    Abort
+  !insertmacro CloseApp
   Delete "$DESKTOP\${APPNAME}.lnk"
   RMDir /r "$SMPROGRAMS\${APPNAME}"
   RMDir /r "$INSTDIR"

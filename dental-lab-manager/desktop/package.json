@@ -1,7 +1,7 @@
 {
   "name": "dental-lab-manager-desktop",
   "productName": "Dental Lab Manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dental Lab Manager for Windows",
   "author": "Hamza Diyagh",
   "private": true,
@@ -9,7 +9,7 @@
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis --x64",
-    "dist:setup": "electron-builder --win dir --x64 && makensis -DVERSION=$npm_package_version -DSRC=../dist/win-unpacked -DOUT=../dist/DentalLabManager-Setup-$npm_package_version.exe installer/installer.nsi"
+    "dist:setup": "electron-builder --win dir --x64 --publish never && makensis -DVERSION=$npm_package_version -DSRC=../dist/win-unpacked -DOUT=../dist/DentalLabManager-Setup-$npm_package_version.exe installer/installer.nsi"
   },
   "build": {
     "appId": "app.dentallabmanager.desktop",

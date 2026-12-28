@@ -74,9 +74,31 @@ export async function exportExcel(fileBase: string, sheets: Sheet[]) {
   await shareText(toSpreadsheetXml(sheets), `${fileBase}.xls`, 'application/vnd.ms-excel');
 }
 
+/** Web: expo-print ignores `html` and prints the screen, so print the report from a hidden frame. */
+function printHtmlOnWeb(html: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    frame.onload = () => {
+      const w = frame.contentWindow;
+      if (!w) {
+        frame.remove();
+        reject(new Error('print_unavailable'));
+        return;
+      }
+      w.onafterprint = () => setTimeout(() => frame.remove(), 500);
+      w.focus();
+      w.print();
+      resolve();
+    };
+    frame.srcdoc = html;
+    document.body.appendChild(frame);
+  });
+}
+
 export async function exportPdf(fileBase: string, html: string) {
   if (Platform.OS === 'web') {
-    await Print.printAsync({ html });
+    await printHtmlOnWeb(html.replace('<head>', `<head><title>${esc(fileBase)}</title>`));
     return;
   }
   const { uri } = await Print.printToFileAsync({ html });

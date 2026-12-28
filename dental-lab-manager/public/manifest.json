@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Dental Lab Manager",
+  "short_name": "Dental Lab",
+  "description": "Production management for dental laboratories.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050B15",
+  "theme_color": "#050B15",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

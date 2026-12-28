@@ -1,0 +1,53 @@
+# Builds the Windows installer and tests it on a real Windows machine:
+# silent install, start, silent uninstall.
+name: Desktop installer
+on:
+  push:
+    paths:
+      - 'dental-lab-manager/desktop/**'
+      - '.github/workflows/desktop-installer.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: dental-lab-manager/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx electron-builder --win dir --x64 --publish never
+      - name: Compile installer
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress }
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          $src = (Resolve-Path dist/win-unpacked).Path
+          & $nsis /V2 "/DVERSION=$v" "/DSRC=$src" "/DOUT=$pwd\dist\Setup.exe" installer\installer.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Install silently
+        run: |
+          Start-Process dist\Setup.exe -ArgumentList '/S' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Dental Lab Manager"
+          foreach ($p in "$app\Dental Lab Manager.exe", "$app\Uninstall.exe", "$([Environment]::GetFolderPath('Desktop'))\Dental Lab Manager.lnk", "$([Environment]::GetFolderPath('Programs'))\Dental Lab Manager\Dental Lab Manager.lnk") {
+            if (-not (Test-Path $p)) { throw "Missing after install: $p" }
+          }
+      - name: Start the app
+        run: |
+          Start-Process "$env:LOCALAPPDATA\Programs\Dental Lab Manager\Dental Lab Manager.exe"
+          Start-Sleep 20
+          $w = Get-Process 'Dental Lab Manager' -ErrorAction Stop | Where-Object MainWindowTitle
+          if (-not $w) { throw 'No window opened' }
+          "Window title: $($w.MainWindowTitle)"
+      - name: Uninstall silently while the app is running
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Dental Lab Manager"
+          Start-Process "$app\Uninstall.exe" -ArgumentList '/S' -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path $app); $i++) { Start-Sleep 1 }
+          if (Test-Path $app) { throw 'Folder still present after uninstall' }
+          if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DentalLabManager') { throw 'Registry entry still present' }
