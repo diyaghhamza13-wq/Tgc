@@ -1,6 +1,15 @@
-# Status: distribution of Dental Lab Manager (paused, to continue)
+# Status: distribution of Dental Lab Manager 
 
-Updated: 27 Dec 2026.
+Updated: 30 Dec 2026.
+
+## Download page (live)
+- https://dental-lab-manager.netlify.app/download (EN/FR/AR), Netlify deploy 6b34e6add20ad1de1844467b.
+- Windows: `DentalLabManager-Setup-1.0.1.exe`; installed, started and uninstalled on Windows in CI.
+- Android: `DentalLabManager-1.0.0.apk`, EAS build 4956616e (versionCode 4, Android 7+).
+  Not yet tested on a phone.
+- iPhone: Add to Home Screen.
+- The two binaries are NOT in git. Every new Netlify deploy must include them in
+  `download/`, or the download links stop working.
 
 ## Google Play
 - Rejected again on 12 Dec 2026 for "Inaccurate Health Apps Declaration". Google
@@ -19,10 +28,9 @@ Updated: 27 Dec 2026.
 ## Windows desktop app (done)
 - Source: `desktop/` (Electron shell around the web app).
 - Artifacts:
-  - `DentalLabManager-Setup-1.0.0.exe`: NSIS installer, per-user, with shortcuts and uninstaller.
-  - Portable exe.
-- Neither file is code-signed (SmartScreen warning). The installer has not yet been
-  tested on a real Windows PC.
+  - `DentalLabManager-Setup-1.0.1.exe`: NSIS installer, per-user, with shortcuts and uninstaller.
+  - Do not use 1.0.0: its uninstaller could delete a folder chosen by the user.
+- The installer is not code-signed (SmartScreen warning).
 
 ## Microsoft Store (read 27 Dec 2026, policies v7.20)
 - There is no health-app rule like Google's. Policy 10.5.5 only restricts collecting health data.
