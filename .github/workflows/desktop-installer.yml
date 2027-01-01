@@ -1,0 +1,61 @@
+# Builds the Windows installer and tests it on a real Windows machine:
+# silent install, start, silent uninstall.
+name: Desktop installer
+on:
+  push:
+    paths:
+      - 'dental-lab-manager/desktop/**'
+      - '.github/workflows/desktop-installer.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: dental-lab-manager/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx electron-builder --win dir --x64 --publish never
+      - name: Compile installer
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress }
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          $src = (Resolve-Path dist/win-unpacked).Path
+          & $nsis /V2 "/DVERSION=$v" "/DSRC=$src" "/DOUT=$pwd\dist\Setup.exe" installer\installer.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Install the earlier "Dental Lab Manager" first (upgrade case)
+        run: |
+          Invoke-WebRequest https://dental-lab-manager.netlify.app/download/DentalLabManager-Setup-1.0.1.exe -OutFile dist\Old.exe
+          Start-Process dist\Old.exe -ArgumentList '/S' -Wait
+          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\Dental Lab Manager\Uninstall.exe")) { throw 'Old version did not install' }
+      - name: Install silently
+        run: |
+          Start-Process dist\Setup.exe -ArgumentList '/S' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Dental Manager"
+          foreach ($p in "$app\Dental Manager.exe", "$app\Uninstall.exe", "$([Environment]::GetFolderPath('Desktop'))\Dental Manager.lnk", "$([Environment]::GetFolderPath('Programs'))\Dental Manager\Dental Manager.lnk") {
+            if (-not (Test-Path $p)) { throw "Missing after install: $p" }
+          }
+          foreach ($p in "$env:LOCALAPPDATA\Programs\Dental Lab Manager", "$([Environment]::GetFolderPath('Desktop'))\Dental Lab Manager.lnk", 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DentalLabManager') {
+            if (Test-Path $p) { throw "Old version still present: $p" }
+          }
+      - name: Start the app
+        run: |
+          Start-Process "$env:LOCALAPPDATA\Programs\Dental Manager\Dental Manager.exe"
+          Start-Sleep 20
+          $w = Get-Process 'Dental Manager' -ErrorAction Stop | Where-Object MainWindowTitle
+          if (-not $w) { throw 'No window opened' }
+          if ($w.MainWindowTitle -ne 'Dental Manager') { throw "Unexpected title: $($w.MainWindowTitle)" }
+      - name: Uninstall silently while the app is running
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Dental Manager"
+          Start-Process "$app\Uninstall.exe" -ArgumentList '/S' -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path $app); $i++) { Start-Sleep 1 }
+          if (Test-Path $app) { throw 'Folder still present after uninstall' }
+          if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DentalManager') { throw 'Registry entry still present' }
