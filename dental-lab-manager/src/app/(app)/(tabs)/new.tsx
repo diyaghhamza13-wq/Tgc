@@ -8,7 +8,7 @@ export default function NewCase() {
   const { t } = useI18n();
   const { can } = useAuth();
   return (
-    <Screen title={t('wiz.title')} subtitle="New Case">
+    <Screen title={t('wiz.title')}>
       {can('cases.create') ? <CaseWizard /> : <EmptyState title={t('err.permission_denied')} />}
     </Screen>
   );

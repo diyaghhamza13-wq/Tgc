@@ -18,10 +18,10 @@ export function StatusBadge({ status, due }: { status: string; due?: string }) {
 
 /** Row of stage dots like the mockup: gold check = done, ring = current. */
 export function ProgressDots({ stages, currentId }: { stages: { id: string; position: number; status: string; kind: string }[]; currentId: string | null }) {
-  const { isRTL } = useI18n();
+  // 'row' already follows the layout direction (right to left in Arabic)
   const list = [...stages].filter((s) => s.kind !== 'delivered').sort((a, b) => a.position - b.position);
   return (
-    <View style={[styles.dotsRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+    <View style={styles.dotsRow}>
       {list.map((s, i) => {
         const done = s.status === 'completed';
         const current = s.id === currentId;
@@ -91,17 +91,17 @@ export function CaseCard({ c }: { c: CaseListItem }) {
 }
 
 export function StageTimeline({ stages, currentId }: { stages: Stage[]; currentId: string | null }) {
-  const { tx, isRTL } = useI18n();
+  const { tx } = useI18n();
   const list = [...stages].filter((s) => s.kind !== 'delivered').sort((a, b) => a.position - b.position);
   return (
-    <View style={{ flexDirection: isRTL ? 'row-reverse' : 'row', alignItems: 'flex-start' }}>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
       {list.map((s, i) => {
         const done = s.status === 'completed';
         const current = s.id === currentId;
         const bad = s.status === 'needs_revision' || s.status === 'rejected';
         return (
           <View key={s.id} style={{ flex: 1, alignItems: 'center' }}>
-            <View style={{ flexDirection: isRTL ? 'row-reverse' : 'row', alignItems: 'center', width: '100%' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', width: '100%', height: 40 }}>
               <View style={[styles.tlLine, { opacity: i === 0 ? 0 : 1 }, (done || current) && { backgroundColor: colors.gold }]} />
               <View style={[styles.tlNode, done && styles.dotDone, current && styles.tlCurrent, bad && { borderColor: colors.error }]}>
                 {done ? <Check size={14} color="#1A1206" strokeWidth={3} /> : current ? <ToothIcon size={16} color={colors.goldHi} /> : null}
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   ref: { color: colors.gold, fontSize: 14, fontWeight: '600', writingDirection: 'ltr' },
   small: { color: colors.muted, fontSize: 12 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: 160 },
-  dotsRow: { alignItems: 'center', marginTop: 12, paddingHorizontal: 6 },
+  dotsRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, paddingHorizontal: 6 },
   dot: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.faint, backgroundColor: colors.bg2, alignItems: 'center', justifyContent: 'center' },
   dotDone: { backgroundColor: colors.gold, borderColor: colors.goldHi },
   dotCurrent: { borderColor: colors.goldHi, borderWidth: 3, backgroundColor: 'rgba(255,211,107,0.25)' },
