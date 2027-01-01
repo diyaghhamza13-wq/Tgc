@@ -11,12 +11,14 @@ import { fetchCases, fetchStats } from '../../../lib/queries';
 import { useRealtimeRefresh } from '../../../lib/realtime';
 import { supabase } from '../../../lib/supabase';
 import { colors, glow, radius, statusColor } from '../../../lib/theme';
+import { useWide } from '../../../lib/useWide';
 import { useAsync } from '../../../lib/useAsync';
 
 export default function Dashboard() {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { me, unread, can } = useAuth();
+  const wide = useWide(); // the side menu already has the links below
   const { data, error, loading, reload } = useAsync(async () => {
     const [stats, cases] = await Promise.all([fetchStats(), fetchCases(300)]);
     return { stats, cases };
@@ -57,7 +59,8 @@ export default function Dashboard() {
   ].filter((q) => q.show);
 
   return (
-    <Screen refreshing={loading && !!data} onRefresh={reload}>
+    <Screen size="full" refreshing={loading && !!data} onRefresh={reload}>
+      {!wide ? (
       <View style={styles.top}>
         <Pressable onPress={() => router.push('/(app)/profile')} accessibilityRole="button" accessibilityLabel={t('set.profile')}>
           <Avatar name={me.full_name} path={me.avatar_path} size={40} />
@@ -74,6 +77,7 @@ export default function Dashboard() {
           ) : null}
         </Pressable>
       </View>
+      ) : null}
 
       {/* Name block uses the full card width; the date sits on its own row below,
           so long names wrap instead of being truncated on narrow phones. */}
@@ -98,6 +102,7 @@ export default function Dashboard() {
         </View>
       </Card>
 
+      {!wide ? (
       <View style={styles.tiles}>
         {tiles.map((tile) => (
           <Pressable key={tile.key} onPress={tile.onPress} style={[styles.tile, tile.highlight && styles.tileGold]} accessibilityRole="button">
@@ -109,6 +114,7 @@ export default function Dashboard() {
           </Pressable>
         ))}
       </View>
+      ) : null}
 
       <ErrorBanner code={error} onRetry={reload} />
       {!data && loading ? <Loading /> : null}
@@ -116,7 +122,7 @@ export default function Dashboard() {
       {s ? (
         <View style={styles.statsGrid}>
           {stats.map((x) => (
-            <View key={x.label} style={styles.stat}>
+            <View key={x.label} style={[styles.stat, wide && { width: 'auto', flexBasis: 0, padding: 18 }]}>
               <Text style={[styles.statValue, { color: x.color }]}>{x.value ?? 0}</Text>
               <Text style={styles.statLabel} numberOfLines={1}>
                 {x.label}
@@ -134,6 +140,8 @@ export default function Dashboard() {
         </Pressable>
       ) : null}
 
+      {!wide ? (
+        <>
       <SectionTitle>{t('dash.quick')}</SectionTitle>
       <View style={styles.quick}>
         {quick.map((q) => (
@@ -145,6 +153,8 @@ export default function Dashboard() {
           </Pressable>
         ))}
       </View>
+        </>
+      ) : null}
 
       <SectionTitle>{t('dash.recent')}</SectionTitle>
       {data ? <CaseBrowser cases={data.cases} limit={25} /> : null}

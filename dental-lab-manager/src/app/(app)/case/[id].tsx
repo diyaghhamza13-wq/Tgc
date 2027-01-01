@@ -11,6 +11,7 @@ import { FormModal, useFeedback } from '../../../components/feedback';
 import { Select } from '../../../components/pickers';
 import { type ChartValue, ToothChart } from '../../../components/ToothChart';
 import { Badge, Button, Card, Chip, Divider, EmptyState, ErrorBanner, Field, KV, Loading, Row, Screen, SectionTitle, Toggle } from '../../../components/ui';
+import { Columns } from '../../../components/wide';
 import { useAuth } from '../../../lib/auth';
 import { deleteCaseFile, displayFileName, isLegacySensitive, openCaseFile, pickFiles, type UploadCategory, uploadCaseFile } from '../../../lib/files';
 import { fmtDate, fmtDuration, fmtSize, isDelayed, secondsSince } from '../../../lib/format';
@@ -125,6 +126,7 @@ export default function CaseDetails() {
   return (
     <Screen
       back
+      size="full"
       title={t('det.title')}
       right={
         <View style={styles.caseNoPill}>
@@ -134,8 +136,9 @@ export default function CaseDetails() {
       refreshing={loading}
       onRefresh={reload}
     >
+      <Columns aside={['stages', 'technical', 'qc']}>
       {/* Header card: doctor / clinic order reference / dates */}
-      <Card>
+      <Card key="head">
         <Row style={{ alignItems: 'flex-start' }} gap={14}>
           <View style={styles.thumb}>
             <ToothIcon size={64} color={statusColor[c.status] ?? colors.gold} strokeWidth={1.2} />
@@ -181,7 +184,7 @@ export default function CaseDetails() {
       </Card>
 
       {/* Production status */}
-      <Card>
+      <Card key="production">
         <SectionTitle>{t('det.production')}</SectionTitle>
         <StageTimeline stages={data.stages} currentId={c.current_stage_id} />
         {current && !closed ? (
@@ -243,7 +246,7 @@ export default function CaseDetails() {
       </Card>
 
       {/* Stage table */}
-      <Card>
+      <Card key="stages">
         <SectionTitle icon={<ArrowRightLeft color={colors.gold} size={20} />}>{t('set.stages')}</SectionTitle>
         {data.stages.map((s: Stage) => (
           <View key={s.id} style={[styles.stageRow, s.id === c.current_stage_id && styles.stageRowOn]}>
@@ -270,7 +273,7 @@ export default function CaseDetails() {
       </Card>
 
       {/* Technical information */}
-      <Card>
+      <Card key="technical">
         <SectionTitle icon={<ToothIcon size={22} />}>{t('det.technical')}</SectionTitle>
         <ToothChart value={chart} readOnly />
         <Row style={{ flexWrap: 'wrap', marginTop: 10 }} gap={6}>
@@ -326,7 +329,7 @@ export default function CaseDetails() {
       </Card>
 
       {/* Attachments */}
-      <Card>
+      <Card key="files">
         <SectionTitle
           icon={<FileText color={colors.gold} size={20} />}
           right={!closed ? <Button small variant="outline" icon={<Upload color={colors.gold} size={16} />} title={uploading ?? t('det.uploadHere')} loading={!!uploading} onPress={uploadFiles} /> : null}
@@ -373,7 +376,7 @@ export default function CaseDetails() {
 
       {/* QC + delivery */}
       {data.qc.length || data.delivery ? (
-        <Card>
+        <Card key="qc">
           {data.qc.length ? <SectionTitle icon={<ShieldCheck color={colors.gold} size={20} />}>{t('det.qcHistory')}</SectionTitle> : null}
           {data.qc.map((q) => (
             <View key={q.id} style={styles.techBox}>
@@ -404,7 +407,7 @@ export default function CaseDetails() {
       ) : null}
 
       {/* History */}
-      <Card>
+      <Card key="history">
         <SectionTitle icon={<History color={colors.gold} size={20} />}>{t('det.history')}</SectionTitle>
         <HistoryList events={data.history} employees={empName} stages={stageName} />
         <Row style={{ alignItems: 'flex-end' }}>
@@ -418,6 +421,7 @@ export default function CaseDetails() {
           />
         </Row>
       </Card>
+      </Columns>
 
       {can('cases.cancel') && !closed ? (
         <Button

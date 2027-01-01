@@ -11,6 +11,12 @@ Updated: 30 Dec 2026.
 - The two binaries are NOT in git. Every new Netlify deploy must include them in
   `download/`, or the download links stop working.
 
+## Prepared, not live (1 Jan 2027)
+- Desktop app renamed to Dental Manager (1.2.0): start screen with clinic ("coming soon") or laboratory.
+- Web: side menu and multi-column pages on computers, stage order fixed in Arabic.
+- /download points to `DentalManager-Setup-1.2.0.exe`. Every deploy must contain in `download/`:
+  that file, `DentalLabManager-1.0.0.apk` and `DentalLabManager-Setup-1.0.1.exe` (used by the CI upgrade test).
+
 ## Google Play
 - Rejected again on 12 Dec 2026 for "Inaccurate Health Apps Declaration". Google
   considers dental-lab case management to be "Healthcare Services and Management",

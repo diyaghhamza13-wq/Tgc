@@ -8,6 +8,7 @@ import { fmtDate } from '../../../lib/format';
 import { useI18n } from '../../../lib/i18n';
 import { fetchDepartments, fetchEmployees, fetchRoles } from '../../../lib/queries';
 import { colors } from '../../../lib/theme';
+import { Grid } from '../../../components/wide';
 import { useAsync } from '../../../lib/useAsync';
 
 export default function Employees() {
@@ -22,6 +23,7 @@ export default function Employees() {
   return (
     <Screen
       back
+      size="full"
       title={t('set.employees')}
       refreshing={loading && !!data}
       onRefresh={reload}
@@ -38,6 +40,7 @@ export default function Employees() {
         <Chip label={t('c.all')} selected={showInactive} onPress={() => setShowInactive(true)} style={{ flex: 1 }} />
       </Row>
       {data && !list.length ? <EmptyState title={t('c.empty')} /> : null}
+      <Grid min={340}>
       {list.map((e) => {
         const dep = data!.departments.find((d) => d.id === e.department_id);
         const role = data!.roles.find((r) => r.id === e.role_id);
@@ -62,6 +65,7 @@ export default function Employees() {
           </Card>
         );
       })}
+      </Grid>
     </Screen>
   );
 }

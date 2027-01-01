@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../../lib/auth';
 import { useI18n } from '../../../lib/i18n';
 import { colors, glow, goldGradient } from '../../../lib/theme';
+import { useWide } from '../../../lib/useWide';
 
 const ICONS = { index: House, cases: ClipboardList, new: Plus, reports: ChartColumn, settings: Settings } as const;
 
@@ -14,10 +15,11 @@ export default function TabsLayout() {
   const { t } = useI18n();
   const { can } = useAuth();
   const insets = useSafeAreaInsets();
+  const wide = useWide();
   return (
     <Tabs
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}
-      tabBar={({ state, navigateToTab }) => (
+      tabBar={({ state, navigateToTab }) => wide ? null : (
         <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
           {state.routes.map((route, i) => {
             const name = route.name as keyof typeof ICONS;

@@ -23,6 +23,7 @@ import { useI18n } from '../lib/i18n';
 import { publicAssetUrl } from '../lib/supabase';
 import { colors, glow, goldGradient, radius } from '../lib/theme';
 import { initials } from '../lib/format';
+import { useWide } from '../lib/useWide';
 import { Image } from 'react-native';
 
 type Children = { children?: React.ReactNode };
@@ -49,6 +50,8 @@ export function Screen({
   onRefresh,
   contentStyle,
   edges = ['top'],
+  size = 'form',
+  inMenu = false,
 }: Children & {
   title?: string;
   subtitle?: string;
@@ -59,14 +62,19 @@ export function Screen({
   onRefresh?: () => void;
   contentStyle?: ViewStyle;
   edges?: ('top' | 'bottom')[];
+  /** On computers: 'form' keeps a readable width, 'full' uses the window. */
+  size?: 'form' | 'full';
+  /** The page has its own entry in the side menu, so computers need no back button. */
+  inMenu?: boolean;
 }) {
+  const wide = useWide();
   const router = useRouter();
   const { isRTL } = useI18n();
   const Arrow = isRTL ? ArrowRight : ArrowLeft;
   const header =
     title || back || right ? (
-      <View style={styles.header}>
-        {back ? (
+      <View style={[styles.header, wide && styles.headerWide, wide && size === 'full' && { maxWidth: FULL }]}>
+        {back && !(wide && inMenu) ? (
           <Pressable
             accessibilityRole="button"
             onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
@@ -78,11 +86,11 @@ export function Screen({
         ) : null}
         <View style={{ flex: 1 }}>
           {title ? (
-            <Text style={styles.headerTitle} numberOfLines={1}>
+            <Text style={[styles.headerTitle, wide && styles.headerTitleWide]} numberOfLines={1}>
               {title}
             </Text>
           ) : null}
-          {subtitle ? <Text style={styles.headerSub}>{subtitle}</Text> : null}
+          {subtitle ? <Text style={[styles.headerSub, wide && { textAlign: 'auto' }]}>{subtitle}</Text> : null}
         </View>
         {right}
       </View>
@@ -95,7 +103,7 @@ export function Screen({
           {header}
           {scroll ? (
             <ScrollView
-              contentContainerStyle={[styles.content, contentStyle]}
+              contentContainerStyle={[styles.content, wide && { paddingBottom: 40 }, wide && size === 'full' && { maxWidth: FULL }, contentStyle]}
               keyboardShouldPersistTaps="handled"
               refreshControl={
                 onRefresh ? <RefreshControl tintColor={colors.gold} refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined
@@ -117,7 +125,7 @@ export function Card({ children, style, glowing = false, onPress }: Children & {
   if (!onPress) return inner;
   return (
     <Pressable onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })} accessibilityRole="button">
-      {inner}
+      {(s) => <View style={[styles.card, glowing && styles.cardGlow, style as ViewStyle, (s as { hovered?: boolean }).hovered && styles.cardHover]}>{children}</View>}
     </Pressable>
   );
 }
@@ -364,15 +372,21 @@ export const T = {
   gold: { color: colors.gold, fontWeight: '700' } as TextStyle,
 };
 
+/** Widest content on large monitors. */
+const FULL = 1440;
+
 const styles = StyleSheet.create({
   waveA: { position: 'absolute', width: 600, height: 600, borderRadius: 300, borderWidth: 1, borderColor: 'rgba(214,173,85,0.10)', bottom: -420, left: -160 },
   waveB: { position: 'absolute', width: 420, height: 420, borderRadius: 210, borderWidth: 1, borderColor: 'rgba(214,173,85,0.07)', top: -260, right: -140 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10 },
   headerTitle: { color: colors.white, fontSize: 20, fontWeight: '800', textAlign: 'center' },
+  headerWide: { width: '100%', maxWidth: 820, alignSelf: 'center', paddingTop: 20, paddingBottom: 8 },
+  headerTitleWide: { textAlign: 'auto', fontSize: 24 },
   headerSub: { color: colors.muted, fontSize: 12, textAlign: 'center', marginTop: 2 },
   roundBtn: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
   content: { padding: 16, paddingBottom: 120, gap: 14, width: '100%', maxWidth: 820, alignSelf: 'center' },
   card: { backgroundColor: 'rgba(16,30,48,0.92)', borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: 16 },
+  cardHover: { borderColor: colors.borderHi, backgroundColor: colors.cardHi },
   cardGlow: { borderColor: colors.gold, ...glow },
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
   sectionTitle: { color: colors.gold, fontSize: 17, fontWeight: '800' },

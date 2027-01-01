@@ -15,7 +15,7 @@ export default function Cases() {
   const { data, error, loading, reload } = useAsync(() => fetchCases());
   useRealtimeRefresh('cases', ['cases'], reload);
   return (
-    <Screen title={t('dash.allCases')} refreshing={loading && !!data} onRefresh={reload}>
+    <Screen size="full" title={t('dash.allCases')} refreshing={loading && !!data} onRefresh={reload}>
       <ErrorBanner code={error} onRetry={reload} />
       {!data && loading ? <Loading /> : null}
       {data ? <CaseBrowser key={initial} cases={data} initialFilter={initial} /> : null}

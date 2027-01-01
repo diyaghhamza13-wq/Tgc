@@ -5,6 +5,7 @@ import { BarList, PairBars, StatTile } from '../../../components/charts';
 import { useFeedback } from '../../../components/feedback';
 import { DateField, Select } from '../../../components/pickers';
 import { Button, Card, EmptyState, ErrorBanner, Loading, Row, Screen, SectionTitle } from '../../../components/ui';
+import { Grid } from '../../../components/wide';
 import { useAuth } from '../../../lib/auth';
 import { exportExcel, exportPdf, type Sheet, toHtmlReport } from '../../../lib/export';
 import { fmtDate, todayISO } from '../../../lib/format';
@@ -80,7 +81,7 @@ export default function Reports() {
 
   const L = lists.data;
   return (
-    <Screen title={t('rep.title')} refreshing={rep.loading && !!r} onRefresh={rep.reload}>
+    <Screen size="full" title={t('rep.title')} refreshing={rep.loading && !!r} onRefresh={rep.reload}>
       <Card>
         <SectionTitle>{t('rep.filters')}</SectionTitle>
         <Row>
@@ -92,14 +93,14 @@ export default function Reports() {
           </View>
         </Row>
         {L ? (
-          <>
+          <Grid min={210} gap={10}>
             {can('reports.view') ? (
               <Select label={t('rep.employee')} value={filters.employee} allowClear onChange={(v) => setFilters((f) => ({ ...f, employee: v }))} options={L.employees.map((e) => ({ value: e.id, label: `${e.full_name} (${e.code})` }))} />
             ) : null}
             <Select label={t('set.department')} value={filters.department} allowClear onChange={(v) => setFilters((f) => ({ ...f, department: v }))} options={L.departments.map((d) => ({ value: d.id, label: d.name }))} />
             <Select label={t('case.doctor')} value={filters.doctor} allowClear onChange={(v) => setFilters((f) => ({ ...f, doctor: v }))} options={L.doctors.map((d) => ({ value: d.id, label: d.full_name }))} />
             <Select label={t('rep.caseType')} value={filters.type} allowClear onChange={(v) => setFilters((f) => ({ ...f, type: v }))} options={L.types.map((x) => ({ value: x.id, label: x.name }))} />
-          </>
+          </Grid>
         ) : null}
         <Button title={t('rep.apply')} onPress={() => setApplied(filters)} />
       </Card>
@@ -121,6 +122,7 @@ export default function Reports() {
             <Button style={{ flex: 1 }} variant="outline" icon={<FileDown color={colors.gold} size={18} />} title={t('rep.pdf')} onPress={() => doExport('pdf')} />
             <Button style={{ flex: 1 }} variant="outline" icon={<FileSpreadsheet color={colors.gold} size={18} />} title={t('rep.excel')} onPress={() => doExport('xls')} />
           </Row>
+          <Grid min={440}>
           <Card>
             <SectionTitle>{t('rep.monthly')}</SectionTitle>
             {r.monthly.length ? <PairBars labels={[t('rep.received'), t('status.delivered')]} rows={r.monthly.map((m) => ({ label: m.month, a: m.received, b: m.delivered }))} /> : <EmptyState title={t('c.empty')} />}
@@ -149,6 +151,7 @@ export default function Reports() {
             <SectionTitle>{t('rep.doctors')}</SectionTitle>
             {r.doctors.length ? <BarList items={r.doctors.map((x) => ({ label: x.name, value: x.count }))} /> : <EmptyState title={t('c.empty')} />}
           </Card>
+          </Grid>
         </>
       ) : null}
     </Screen>

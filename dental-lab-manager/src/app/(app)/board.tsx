@@ -30,7 +30,7 @@ export default function Board() {
       .filter((col) => col.cases.length > 0 || !['ADMIN'].includes(col.dep.code));
   }, [data]);
   return (
-    <Screen back title={t('board.title')} refreshing={loading && !!data} onRefresh={reload} contentStyle={{ maxWidth: 1400 }}>
+    <Screen back inMenu size="full" title={t('board.title')} refreshing={loading && !!data} onRefresh={reload}>
       <ErrorBanner code={error} onRetry={reload} />
       {!data && loading ? <Loading /> : null}
       <ScrollView horizontal contentContainerStyle={{ gap: 12 }} showsHorizontalScrollIndicator>

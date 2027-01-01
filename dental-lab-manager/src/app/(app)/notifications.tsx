@@ -38,6 +38,7 @@ export default function Notifications() {
   return (
     <Screen
       back
+      inMenu
       title={t('n.title')}
       refreshing={loading && !!data}
       onRefresh={reload}

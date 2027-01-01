@@ -2,6 +2,7 @@
 // Starts on a local page where the user picks clinic or laboratory (choose.html).
 // The laboratory is the hosted web app, so its updates arrive automatically.
 const { app, BrowserWindow, Menu, screen, session, shell } = require('electron');
+const fs = require('fs');
 const path = require('path');
 
 const APP_URL = 'https://dental-lab-manager.netlify.app/';
@@ -56,12 +57,37 @@ function buildMenu() {
   ]));
 }
 
+const stateFile = () => path.join(app.getPath('userData'), 'window.json');
+
+/** Last window size and place, if it is still on a connected screen. */
+function savedWindow() {
+  try {
+    const s = JSON.parse(fs.readFileSync(stateFile(), 'utf8'));
+    const { x, y, width, height } = s;
+    if (![x, y, width, height].every(Number.isInteger)) return {};
+    const a = screen.getDisplayMatching({ x, y, width, height }).workArea;
+    const visible = x + width > a.x + 100 && x < a.x + a.width - 100 && y >= a.y - 10 && y < a.y + a.height - 100;
+    const size = { width: Math.min(width, a.width), height: Math.min(height, a.height) };
+    return { bounds: visible ? { x, y, ...size } : size, maximized: s.maximized === true };
+  } catch {
+    return {}; // first start, or an unreadable file
+  }
+}
+
+function saveWindow() {
+  try {
+    fs.writeFileSync(stateFile(), JSON.stringify({ ...win.getNormalBounds(), maximized: win.isMaximized() }));
+  } catch { /* the size is only a convenience */ }
+}
+
 function createWindow() {
   // Never open larger than the screen (small laptops, 125–150 % scaling).
   const area = screen.getPrimaryDisplay().workAreaSize;
+  const saved = savedWindow();
   win = new BrowserWindow({
-    width: Math.min(1280, area.width),
+    width: Math.min(1366, area.width),
     height: Math.min(820, area.height),
+    ...saved.bounds,
     minWidth: 380,
     minHeight: Math.min(600, area.height),
     title: 'Dental Manager',
@@ -73,6 +99,7 @@ function createWindow() {
       spellcheck: false,
     },
   });
+  if (saved.maximized) win.maximize();
   const wc = win.webContents;
 
   // Links to other sites open in the default browser, never inside the app.
@@ -101,6 +128,7 @@ function createWindow() {
 
   // Keep the app's own name in the title bar, whatever page is open.
   win.on('page-title-updated', (event) => event.preventDefault());
+  win.on('close', saveWindow);
   win.on('closed', () => { win = null; });
 
   showHome();

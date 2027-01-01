@@ -8,6 +8,7 @@ import { colors, radius } from '../lib/theme';
 import type { CaseListItem } from '../lib/types';
 import { CaseCard } from './cases';
 import { Chip, EmptyState } from './ui';
+import { Grid } from './wide';
 
 /** Search bar + status filter chips + case cards. */
 export function CaseBrowser({ cases, limit, initialFilter = 'all' }: { cases: CaseListItem[]; limit?: number; initialFilter?: CaseFilter }) {
@@ -54,7 +55,7 @@ export function CaseBrowser({ cases, limit, initialFilter = 'all' }: { cases: Ca
           />
         ))}
       </ScrollView>
-      {shown.length === 0 ? <EmptyState title={t('c.noResults')} /> : shown.map((c) => <CaseCard key={c.id} c={c} />)}
+      {shown.length === 0 ? <EmptyState title={t('c.noResults')} /> : <Grid gap={12}>{shown.map((c) => <CaseCard key={c.id} c={c} />)}</Grid>}
       {limit && list.length > limit ? <Text style={{ color: colors.muted, textAlign: 'center' }}>+{list.length - limit}</Text> : null}
     </View>
   );
