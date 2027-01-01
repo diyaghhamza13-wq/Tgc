@@ -1,13 +1,16 @@
-; Dental Lab Manager — Windows installer (per-user, no administrator rights needed).
+; Dental Manager — Windows installer (per-user, no administrator rights needed).
 ; Build: makensis -DVERSION=1.0.0 -DSRC=<path to win-unpacked> -DOUT=<setup.exe> installer/installer.nsi
 Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 
-!define APPNAME "Dental Lab Manager"
-!define EXE "Dental Lab Manager.exe"
+!define APPNAME "Dental Manager"
+!define EXE "Dental Manager.exe"
 !define PUBLISHER "Hamza Diyagh"
-!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\DentalLabManager"
+!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\DentalManager"
+; Earlier name of this app (up to 1.0.1), always installed in this folder by default.
+!define OLDNAME "Dental Lab Manager"
+!define OLDDIR "$LOCALAPPDATA\Programs\${OLDNAME}"
 
 Name "${APPNAME}"
 OutFile "${OUT}"
@@ -53,6 +56,14 @@ FunctionEnd
 
 Section "Install"
   !insertmacro CloseApp
+  ; Replace the earlier "Dental Lab Manager" so that only one app remains.
+  IfFileExists "${OLDDIR}\${OLDNAME}.exe" 0 noOld
+    nsExec::Exec 'taskkill /F /IM "${OLDNAME}.exe"'
+    Pop $0
+    Sleep 800
+    ExecWait '"${OLDDIR}\Uninstall.exe" /S _?=${OLDDIR}'
+    RMDir /r "${OLDDIR}"
+  noOld:
   SetOutPath "$INSTDIR"
   File /r "${SRC}\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"

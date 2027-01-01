@@ -1,19 +1,19 @@
 {
   "name": "dental-lab-manager-desktop",
-  "productName": "Dental Lab Manager",
-  "version": "1.0.1",
-  "description": "Dental Lab Manager for Windows",
+  "productName": "Dental Manager",
+  "version": "1.1.0",
+  "description": "Dental Manager for Windows",
   "author": "Hamza Diyagh",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis --x64",
-    "dist:setup": "electron-builder --win dir --x64 --publish never && makensis -DVERSION=$npm_package_version -DSRC=../dist/win-unpacked -DOUT=../dist/DentalLabManager-Setup-$npm_package_version.exe installer/installer.nsi"
+    "dist:setup": "electron-builder --win dir --x64 --publish never && makensis -DVERSION=$npm_package_version -DSRC=../dist/win-unpacked -DOUT=../dist/DentalManager-Setup-$npm_package_version.exe installer/installer.nsi"
   },
   "build": {
     "appId": "app.dentallabmanager.desktop",
-    "productName": "Dental Lab Manager",
+    "productName": "Dental Manager",
     "copyright": "Copyright © 2026 Hamza Diyagh",
     "directories": {
       "output": "dist",
@@ -21,6 +21,7 @@
     },
     "files": [
       "main.js",
+      "choose.html",
       "offline.html",
       "package.json"
     ],
@@ -34,8 +35,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Dental Lab Manager",
-      "artifactName": "DentalLabManager-Setup-${version}.exe"
+      "shortcutName": "Dental Manager",
+      "artifactName": "DentalManager-Setup-${version}.exe"
     }
   },
   "devDependencies": {

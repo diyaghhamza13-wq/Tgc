@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Dental Manager</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 40px;background:#050b15;color:#e8edf3;font:16px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center}
+nav{position:absolute;top:16px;inset-inline-end:16px;display:flex;gap:4px}
+nav button{padding:8px 12px;border:0;border-radius:8px;background:none;color:#9fb0c4;font:inherit;font-size:14px;cursor:pointer}
+nav button[aria-pressed=true]{background:#13233a;color:#e8edf3}
+h1{margin:12px 0 4px;color:#d6ad55;font-size:34px;line-height:1.2}
+#ask{margin:0 0 32px;color:#9fb0c4;font-size:18px}
+.choices{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;width:100%;max-width:680px}
+.choice{flex:1 1 260px;max-width:330px;padding:32px 24px;border:1px solid #2a3b54;border-radius:16px;background:#0d1a2b;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.choice:hover{border-color:#d6ad55;background:#13233a}
+.choice strong{display:block;margin-top:14px;color:#f0c977;font-size:22px;font-weight:600}
+.choice span{color:#9fb0c4;font-size:15px}
+:focus-visible{outline:3px solid #e8edf3;outline-offset:3px}
+svg{fill:none;stroke:#d6ad55;stroke-linecap:round;stroke-linejoin:round}
+#soon p{max-width:440px;margin:0 auto 24px}
+#back{padding:12px 28px;border:0;border-radius:10px;background:#d6ad55;color:#0b1726;font:inherit;font-weight:600;cursor:pointer}
+#soon h2{margin:0 0 8px;color:#f0c977;font-size:24px}
+[hidden]{display:none!important}
+</style></head><body>
+<nav aria-label="Language"><button data-l="fr">Français</button><button data-l="en">English</button><button data-l="ar">العربية</button></nav>
+<svg width="72" height="72" viewBox="0 0 24 24" stroke-width="1.3" aria-hidden="true"><path d="M12 5.4C10.6 4.4 9.300 4 8 4 5.500 4 4 5.900 4 8.300c0 2.200.9 3.600 1.500 5.400.6 1.900.5 6.300 2.500 6.300 2.100 0 1.400-5 4-5s1.900 5 4 5c2 0 1.900-4.400 2.500-6.300.6-1.800 1.500-3.200 1.500-5.400C20 5.900 18.500 4 16 4c-1.300 0-2.600.4-4 1.400z"/></svg>
+<h1>Dental Manager</h1>
+<main id="pick">
+<p id="ask" data-t="ask"></p>
+<div class="choices">
+<button class="choice" id="clinic"><svg width="52" height="52" viewBox="0 0 24 24" stroke-width="1.4" aria-hidden="true"><path d="M3 21h18M5 21V6l7-3 7 3v15M12 8v5M9.500 10.500h5M10 21v-4h4v4"/></svg><strong data-t="clinic"></strong><span data-t="clinicSub"></span></button>
+<a class="choice" id="lab" href="https://dental-lab-manager.netlify.app/"><svg width="52" height="52" viewBox="0 0 24 24" stroke-width="1.4" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.500 9.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 14.500h9"/></svg><strong data-t="lab"></strong><span data-t="labSub"></span></a>
+</div>
+</main>
+<main id="soon" hidden><h2 data-t="soonTitle"></h2><p data-t="soonText"></p><button id="back" data-t="back"></button></main>
+<script>
+var T={
+fr:{ask:'Où travaillez-vous ?',clinic:'Clinique dentaire',clinicSub:'Bientôt disponible',lab:'Laboratoire dentaire',labSub:'Gérer la production du laboratoire',soonTitle:'Clinique dentaire',soonText:'L’espace clinique n’est pas encore disponible. Il arrivera dans une prochaine version.',back:'Retour'},
+en:{ask:'Where do you work?',clinic:'Dental clinic',clinicSub:'Coming soon',lab:'Dental laboratory',labSub:'Manage laboratory production',soonTitle:'Dental clinic',soonText:'The clinic area is not available yet. It will come in a later version.',back:'Back'},
+ar:{ask:'أين تعمل؟',clinic:'عيادة الأسنان',clinicSub:'قريبًا',lab:'مختبر الأسنان',labSub:'إدارة إنتاج المختبر',soonTitle:'عيادة الأسنان',soonText:'قسم العيادة غير متوفر بعد. سيأتي في إصدار قادم.',back:'رجوع'}};
+function $(i){return document.getElementById(i)}
+function lang(l){
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[l][e.dataset.t]});
+  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+function soon(on){$('pick').hidden=on;$('soon').hidden=!on;(on?$('back'):$('clinic')).focus()}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
+$('clinic').onclick=function(){soon(true)};$('back').onclick=function(){soon(false)};
+var s;try{s=localStorage.getItem('lang')}catch(e){}
+var n=(navigator.language||'fr').slice(0,2);
+lang(T[s]?s:T[n]?n:'fr');
+</script></body></html>

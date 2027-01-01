@@ -1,7 +1,8 @@
-# Dental Lab Manager for Windows
+# Dental Manager for Windows
 
-A small Electron shell that opens https://dental-lab-manager.netlify.app in its own
-window. The app itself stays on the web, so every web update reaches the desktop app
+A small Electron shell. It starts on `choose.html`, where the user picks dental clinic or
+dental laboratory. Laboratory opens https://dental-lab-manager.netlify.app in the same
+window; clinic shows "coming soon" until that area exists. The laboratory app itself stays on the web, so every web update reaches the desktop app
 automatically; there is nothing to reinstall.
 
 - External links open in the default browser; the window only shows the app's own site.
@@ -15,8 +16,8 @@ automatically; there is nothing to reinstall.
 
 Installer (recommended): `npm run dist:setup` builds the app, then compiles
 `installer/installer.nsi` with the native `makensis` (Linux: `apt-get install nsis`; no
-Wine needed). Output: `dist/DentalLabManager-Setup-<version>.exe`. It installs per user in
-`%LOCALAPPDATA%\Programs\Dental Lab Manager` (no administrator rights), adds Desktop and
+Wine needed). Output: `dist/DentalManager-Setup-<version>.exe`. It installs per user in
+`%LOCALAPPDATA%\Programs\Dental Manager` (no administrator rights), adds Desktop and
 Start-menu shortcuts and an entry in Windows "Apps" for uninstalling.
 
 Portable: `npx electron-builder --win portable --x64` gives a single exe that runs without

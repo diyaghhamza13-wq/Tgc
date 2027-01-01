@@ -1,5 +1,6 @@
-// Dental Lab Manager — Windows desktop shell.
-// Opens the hosted web app in its own window, so updates arrive automatically.
+// Dental Manager — Windows desktop shell.
+// Starts on a local page where the user picks clinic or laboratory (choose.html).
+// The laboratory is the hosted web app, so its updates arrive automatically.
 const { app, BrowserWindow, shell, Menu } = require('electron');
 const path = require('path');
 
@@ -23,8 +24,8 @@ function createWindow() {
     height: 820,
     minWidth: 380,
     minHeight: 600,
-    title: 'Dental Lab Manager',
-    backgroundColor: '#0b1220',
+    title: 'Dental Manager',
+    backgroundColor: '#050b15',
     icon: path.join(__dirname, 'build', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
@@ -55,7 +56,10 @@ function createWindow() {
     }
   });
 
-  win.loadURL(APP_URL);
+  // Keep the app's own name in the title bar, whatever page is open.
+  win.on('page-title-updated', (event) => event.preventDefault());
+
+  win.loadFile(path.join(__dirname, 'choose.html'));
 }
 
 // One window only: a second launch focuses the existing one.
